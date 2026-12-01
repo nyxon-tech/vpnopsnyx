@@ -14,6 +14,7 @@
 11. Relay headroom and exit assignment
 12. Relay quota exhaustion and single-relay dependency
 13. Host tuning baseline: BBR, conntrack on every exit, RPS, and reading the survey
+14. Judging a new split
 
 ## 1. The one-line snapshot
 
@@ -180,3 +181,17 @@ applies the missing ones without restarting anything.
   its siblings were busy. Do not call that "no users" until the relay-to-exit link, the DNS names that
   carry the location and the panel's node status have been checked (this one was still unexplained when
   the note was written).
+
+## 14. Judging A New Split, And Small-Host Housekeeping
+
+- A new exit linked to only one of several relays in DNS gets only that relay's fraction of its configured
+  share. Compute the effective split across all relays before judging it.
+- Right after a weight change, MB per connection on the new exit looks far lower only because its
+  connections are young. Compare after 10 to 30 minutes, or compare connections of similar age.
+- `ss` on a DNAT relay shows almost none of the user flows; count them in conntrack, or on the exits grouped
+  by relay address.
+- Switching to BBR and `fq` live keeps existing flows on the old algorithm and the NIC on its old queue
+  discipline until a reboot or `tc qdisc replace dev IFACE root fq`.
+- Disk pressure on a small host: save a tail of container logs and truncate them, vacuum and cap the journal,
+  clear the package cache, add size-limited rotation, and on a build host prune only unused build cache.
+  Re-check the growth rate the same day.

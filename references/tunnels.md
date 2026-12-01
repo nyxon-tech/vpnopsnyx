@@ -20,6 +20,7 @@
 17. When a relay gets a new IP
 18. Sharing port 443 between services (SNI router)
 19. Spotting a throttled relay-exit pair, and a stealth BackPack cutover
+21. Failover paths
 
 ## 1. Backhaul reverse tunnels
 
@@ -461,3 +462,28 @@ connected and the agent is quiet. The relay-side server log shows a "new control
 4. Record which unit was restarted and the minute of the blip; if it repeats, look for the cross-border
    event first (provider, route) before blaming the tunnel software.
 
+## 21. Failover Paths, Live Rule Changes And Retiring Links
+
+- **Replace a live nft table in one transaction.** Back up, then check and load the same pipe:
+  `{ echo "delete table ip NAME"; cat FILE; } | nft -c -f -`, then without `-c`. For one rule use
+  `nft -a list chain ...` and `nft replace rule ... handle H`, and edit the persisted file too.
+- **Write every `numgen` slot explicitly.** Interval keys in a replaced map crashed `nft` on one version;
+  the live rules survived, which is luck, not a guarantee.
+- **Blocked relay-exit pair.** `relay -> reachable foreign exit -> blocked exit` keeps the egress country.
+  The middle host's firewall may drop forwarded packets until narrow accept rules for exactly those
+  destinations exist. Bridged paths delivered much less data than direct ones: switch back when the direct
+  path works and compare MB per connection.
+- **Dead exit, emergency fallback.** Pointing its relay port at another exit serving the same inbound moves
+  users to another country; it needs the operator's approval, saved old rules and a revert. In one trial
+  synthetic tests passed while real data stayed very low, so confirm with real users.
+- **UDP services (WireGuard).** If every UDP name points at one relay, one outage stops WireGuard. Include
+  UDP records and forwards in failover plans. Delivered test packets are not a handshake; do not report UDP
+  restored before a client connects.
+- **Interrupted transport changes.** If a relay drops mid-change, write down which end was reverted and
+  reconcile both ends when it returns; otherwise a mismatched backup tunnel is found days later.
+- **Reconnect bursts.** Restarting a tunnel on an overloaded relay can drop your own SSH session. Check each
+  end's `ActiveEnterTimestamp` afterwards and repeat only the missing half.
+- **Probe with the right server name.** A Reality fallback may answer only for its own server name (a bare
+  address probe fails while real clients work), and another location's destination may answer only without
+  the configured name. Read each inbound's server name from the panel and pass it per location; do not
+  normalise a cell that always fails.

@@ -6,6 +6,7 @@
 3. The helper script
 4. Change patterns
 5. Verifying
+6. Brand domains, batches and token checks
 
 ## 1. Record layout
 
@@ -81,3 +82,19 @@ Proxied (orange-cloud) names behave differently inside Iran: in-country resolver
 `188.114.98.0` / `188.114.99.0` for them, and those paths were slow or dead from some datacenters.
 Resolve the name from an in-country server (`getent ahostsv4 NAME`) as well as from `1.1.1.1`. Keep the
 panel and subscription domains DNS-only on relays (`pasarguard.md` §20).
+
+## 6. Brand Domains, Batches And Token Checks
+
+- Keep reseller or brand names as CNAMEs of the main zone so one relay change reaches everyone
+  (`incidents.md` 84). Inventory them with `scripts/local/dns_brand_audit.sh`.
+- Swapping several records, or A records for a CNAME, one call at a time can leave a name empty. Use
+  `POST /zones/{zone_id}/dns_records/batch` with `deletes` and `posts` in one request, then check a public
+  and an in-country resolver.
+- In routine checks list zones and records read-only with **every** stored DNS token. A rotated or invalid
+  token returns an empty zone list and is otherwise discovered during an outage.
+- When writing a token file, use a silent prompt (`read -rs`) and a mode-600 file, and check its length
+  before calling the API; pasting a copied command replaces the token in the clipboard.
+- A DNS-only permission cannot read zone settings, rulesets or Pages projects. Verify the token's scope
+  before planning SSL, redirect or hosting changes.
+- After removing a relay from the busiest names, wait 20 to 30 minutes before judging the offload, and
+  re-measure every receiving relay: clients move slowly and unevenly.

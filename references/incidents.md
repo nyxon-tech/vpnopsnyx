@@ -350,3 +350,54 @@ destinations with a working baseline (1.1.1.1, domestic datacenters), state what
 new IP), and ask for a concrete fix (re-routing, another IP range, removing a bandwidth limit, moving off
 an overloaded host). For in-country providers, describe the problem as connectivity to foreign servers;
 do not describe the workload.
+
+84. **Relay DNS was changed on one zone only, and every reseller domain stayed on dead relays.** Resellers
+    had their own configuration domains (a per-admin variable in the panel). Each relay change was applied to
+    the main zone, so for brand users every location failed while the operator's checks passed. Lesson: read
+    each administrator's configuration domain from the panel, make those tunnel, direct, WireGuard and
+    subscription names CNAMEs of the main zone (list the names with no equivalent), and data-test every brand
+    in a full check. The panel certificate must cover the brand subscription names.
+85. **"Subscriptions are down" with a healthy panel.** A dead relay had been removed from the location names
+    but was still one of two addresses on several subscription names, so part of the fetches went nowhere.
+    Lesson: a relay-removal checklist covers location, subscription, WireGuard, direct, per-brand and
+    nameserver records; save the removed values; test each remaining address several times from in-country.
+86. **A relay lost only its international path.** It answered in-country and had not rebooted, but new
+    connections to and from every foreign server failed (DNS included), so monitoring showed it offline.
+    Old connections and kernel GRE links to some exits kept passing data. Lesson: test each location through
+    it separately; with the operator's approval keep it in DNS only for locations where real users move data,
+    and warn that the remaining links can be cut at any time. The opposite also happens: an agent keeps
+    reporting (outbound works) while ping, SSH and every port are closed from in-country. A green heartbeat is
+    not reachability.
+87. **A relay came back with the same host key and nothing on it.** After a provider outage the SSH key was
+    rejected and there were no tunnels, NAT rules or side services: the provider had reinstalled it from a
+    template (which can ship the same host key) and issued a new address. Lesson: confirm identity with
+    `ssh-copy-id -o HostKeyAlias=<old-ip>` (the operator types the password), rebuild tuning, tunnels, DNAT
+    and agent, repoint the exits, list what was lost (side services, nameserver records, IP certificates), and
+    add it to DNS only after every location passes.
+88. **A relay accepted connections and reset new ones.** A saturated userspace-tunnel relay kept thousands of
+    old connections while new ones sat in SYN-RECV and were reset after a few seconds. The probe alert was
+    first dismissed because users were connected. Lesson: never silence a path alert on the evidence of old
+    connections; open new ones, count SYN-RECV and listen drops, then offload.
+89. **Reverse mux tunnels degraded again and again.** One path passed 0 to 2 of 6 probes while its siblings
+    passed all: after several days of uptime, and every few hours on a relay short of CPU and memory. It also
+    showed up as an unexplained imbalance between two sibling exits. Restarting the exit client and then the
+    relay server relieved it each time; the cause was only inferred. Lesson: run the relay x location matrix
+    before changing split weights, alert per path, and treat restarts as relief while capacity is fixed
+    (`tunnels.md` §20).
+90. **A new exit stopped serving overnight on a shared host.** The panel reported an API key mismatch: another
+    tenant had re-created the default node install and replaced the key and port. At the same time a runtime
+    allowlist entry for the tunnel was wiped by the daemon that owns the set. A tenth of one location failed
+    for about 21 hours. Lesson: on a shared host use your own compose directory, container name and
+    non-default ports; after an `env_file` change use `docker compose up -d --force-recreate` (a plain restart
+    does not re-read it); edit the allowlist **file** and restart its daemon; re-check a new exit after a few
+    hours.
+91. **A public address was unreachable from the whole country while the server was healthy.** Ping, SSH and
+    the user port failed from every in-country relay; the exit was reachable through another foreign server,
+    and a packet capture on it showed that no packet from any relay arrived. Restarting both tunnel ends
+    changed nothing, and an ICMP-carried tunnel cannot pass such a block. Lesson: capture on the far end
+    before restarting anything. Options are a path through a relay that still has a working kernel or reverse
+    link, a bridge through a reachable foreign exit, or a new address; say which users change egress.
+92. **Root password logins from one of the fleet's own exits.** An audit found hundreds of failed and a few
+    accepted password logins whose source was an exit with no matching interactive session: someone came
+    through the VPN. The owner confirmed it was the team. Lesson: a familiar source address is not identity.
+    Review accepted logins, ask before removing anything, and move to keys once every team key is in place.
