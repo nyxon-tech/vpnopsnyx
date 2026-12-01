@@ -124,6 +124,8 @@ Use these labels in plans and docs:
 | Panel or subscription domain behind relays, broken subscription links, bot orders failing, failed admin logins | `references/pasarguard.md` §16–17, `scripts/relay/panel_path_check.sh` |
 | A location with zero users although paths work, adding a tunnel inbound/host/group | `references/pasarguard.md` §18, `scripts/panel/inbound_groups.py` |
 | Two services on one port 443 | `references/tunnels.md` §18 |
+| Brand domains, relay removal checklist, subscriptions failing after a relay died | `references/cloudflare.md` §6, `references/node-lifecycle.md` §17 |
+| Blocked relay-exit pair, failover paths, wedged reverse tunnels | `references/tunnels.md` §20–21, `references/incidents.md` 84–92 |
 
 ## Product Runbook Rule
 
@@ -191,6 +193,11 @@ Do not recommend the historical `185.199.108.133 raw.githubusercontent.com` host
 override. GitHub CDN addresses can change, the address may be wrong for the operator's
 network, and the override bypasses normal DNS answers. Treat it only as an incident
 artifact to detect and remove after restoring working DNS/routing.
+
+## Shell Pitfall
+
+The operator's shell may be zsh, which does not split a variable holding several SSH options. Write options
+out, use `${=VAR}`, or put the loop in a `bash` script file.
 
 ## Real Data Test
 

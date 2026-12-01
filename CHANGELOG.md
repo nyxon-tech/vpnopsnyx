@@ -4,6 +4,7 @@ All notable changes to VPNOpsNyx are documented here.
 
 ## Unreleased
 
+- Added field lessons from late November to 1 December 2026: incidents 84-92 (brand domains left on dead relays, subscription names keeping a dead address, a relay losing only its international path, a reinstalled relay, resets on a saturated relay, repeated reverse-tunnel degradation, a shared-host node overwrite, an exit unreachable from the whole country, logins arriving through the VPN), `tunnels.md` §21, `cloudflare.md` §6, `node-lifecycle.md` §17, `capacity.md` §14, `pasarguard.md` §23, and a zsh note in `SKILL.md`. All `operator-observed`.
 - Added late November 2026 field observations (`docs/field-observations-2026-11.md`): transport comparison and data-test limits, tunnel monitor and buffer pitfalls, balancing two sibling exits with a timed relay block, RPS result on a busy relay, snapshot clones and database moves, operator mistakes.
 - Added: field lessons from a fleet reboot and a cross-border blip: incidents 79-83 (relay-side tunnel server wedged while every status said healthy, reboot-time port self-connect on a shared exit, random-port alert noise, admin-id HTTP 400 notification failures, rebooting a split location and swap on exits), `tunnels.md` §20 (diagnosing and restarting a wedged tunnel server), `node-lifecycle.md` §16 (rebooting hosts one by one with drain and snapshot diff), `pasarguard.md` §22 (notification 400s); `relay/data_matrix.sh` gains `TRIES` sampling, and `SKILL.md` says one probe is not a verdict.
 

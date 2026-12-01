@@ -26,6 +26,7 @@ between releases.
 19. Database connection pool exhaustion
 20. A panel domain behind Cloudflare's proxy, and turning the proxy off
 21. Updating the panel image unattended, with a dump and an image rollback
+23. Cleanup and bulk changes
 
 ## 1. Layout and read-only DB access
 
@@ -397,3 +398,15 @@ and retried (`max_retries`, normally three lines per event) without saying why.
 3. Ask those administrators to start the notification bot. Do not clear the ids if a management bot looks
    administrators up by that field.
 
+## 23. Cleanup And Bulk Changes Through The API
+
+- Deleting a node whose host is unreachable can time out or return "Database temporarily unavailable".
+  Re-read the node list, then retry with a longer timeout.
+- Deleting administrators leaves their users with an empty `admin_id`, some of them active. List them with
+  status, usage and last online, export the full list, get explicit confirmation for that exact list, then
+  delete. This cannot be undone.
+- Before changing administrators' roles in bulk, check which groups their users are in: a role without one
+  group stops that administrator managing existing users. Save the old roles.
+- An automation that holds an administrator's data cap only slightly above billed usage can flip a fast
+  reseller to `limited` between two runs, so purchases fail. Give headroom well above one interval's burn.
+  (Diagnosed from status and usage; the fix was not observed.)

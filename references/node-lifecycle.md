@@ -16,6 +16,7 @@
 13. A server that was rebuilt, migrated or resized
 14. Removing a whole location (every trace)
 15. A relay received a new IP address
+17. Taking a relay out of service
 
 ## 1. First contact with a new server
 
@@ -283,3 +284,17 @@ Do it in a quiet window with the owner's yes, one host at a time, exits before r
 7. Hosts with no swap: add a swapfile (`fallocate -l 2G`, `mkswap`, `swapon`, fstab line,
    `vm.swappiness=10`) before the next busy period.
 
+## 17. Taking A Relay Out Of Service, And Reboot Checks
+
+1. Inventory every use first: location, subscription, WireGuard, direct, brand and nameserver records,
+   forwarding rules, tunnel units, and non-VPN services sharing the host.
+2. DNS removal alone leaves clients with cached or saved addresses. If the relay must stop carrying traffic,
+   also disable its forwarding and tunnel units, keep the configurations, and leave a restore note on the
+   host.
+3. Before any reboot, check the co-tenants and say what stops.
+4. After a reboot run `systemctl --failed`: a proxy that resolves a hostname at start can fail when name
+   resolution is not ready, while tunnels and DNAT look fine.
+
+If SSH "disappears" but forwarding works, suspect a moved port or a changed access rule: ask who changed it
+before reporting the service as down. Before reporting "no access" from a raw address, retry with the fleet
+key (`-i KEY -o IdentitiesOnly=yes`); an alias may carry it and the address does not.
