@@ -6,3 +6,9 @@
 
 # Previously reviewed community profile; currently returns HTTP 404. Attribution is retained.
 ^https://github\.com/erfjabplus$
+
+# Answers browsers but rejects automated checks with HTTP 403.
+^https://manual\.mikrotik\.com/
+^https://www\.esafety\.gov\.au/
+^https://www\.lexology\.com/
+^https://docs\.selectel\.ru/

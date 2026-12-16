@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Does a single UDP flow survive past its first packets on this path? (WireGuard/KCP/QUIC viability)
 
-Receiver (temporary echo, stop it afterwards):
-    ssh RELAY 'systemd-run --unit=udpecho -p RuntimeMaxSec=300 /usr/bin/python3 - --serve 51999' < scripts/relay/udp_survival.py
+Receiver (temporary echo; leave this command running, it stops by itself after 5 minutes):
+    ssh RELAY 'systemd-run --pipe --unit=udpecho -p RuntimeMaxSec=300 /usr/bin/python3 - --serve 51999' < scripts/relay/udp_survival.py
 Sender (from another in-country server, or from abroad to test that direction):
     ssh OTHER 'python3 - --probe RELAY_IP 51999' < scripts/relay/udp_survival.py
 

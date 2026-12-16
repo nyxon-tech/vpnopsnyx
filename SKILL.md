@@ -1,15 +1,20 @@
 ---
 name: vpnopsnyx
 description: >
-  Operate, install, verify, and troubleshoot VPN/proxy panels, nodes, tunnels, relays,
-  cores, subscriptions, SSL, DNS, and network paths for production VPN infrastructure.
-  Use when an operator asks about 3x-ui/Sanaei, PasarGuard, VPanel, Marzban, Marzneshin,
-  Hiddify, Xray, sing-box, WireGuard, Reality, Backhaul, GRE/6TO4/SIT/IPIP/Geneve,
-  Cloudflare DNS, relay fleets, server optimization, or related VPN operations.
+  Operate, install, secure and troubleshoot production VPN/proxy infrastructure in Iran, Russia, China and
+  elsewhere: panels, nodes, cores, relays, tunnels, direct methods, subscriptions, client apps, DNS and servers.
+  Use when an operator asks about 3x-ui, x-ui, PasarGuard, Marzban, Marzneshin, Remnawave, Hiddify, S-UI,
+  Xboard, V2Board, SSPanel, XrayR, Amnezia, WGDashboard, MikroTik, OpenVPN, L2TP, Xray, sing-box, mihomo,
+  Reality, XHTTP, Hysteria2, TUIC, AnyTLS, Shadowsocks, WireGuard, AmneziaWG, Backhaul, rathole, FRP, GOST,
+  realm, GRE, DNAT or IEPL relays, Cloudflare, DPI, TSPU, GFW or Iran filtering, apps such as Happ, Hiddify,
+  v2rayNG or Clash, a customer who cannot connect, a slow or dead location, DDoS, firewall, SSH hardening,
+  abuse tickets, backups, monitoring, capacity, or moving a server.
 license: MIT
 metadata:
   short-description: AI skill for VPN and network operations
   project: VPNOpsNyx
+  version: "1.0.0"
+  homepage: https://nyxon.tech/en/work/vpnopsnyx
   repository: https://github.com/nyxon-tech/vpnopsnyx
 ---
 
@@ -23,8 +28,8 @@ It is not itself a VPN, tunnel, or panel. It is an operating guide and source re
 
 Assume the operator may run a paid VPN/proxy service where one bad command can disconnect many users. Work in this order:
 
-1. Identify the target: panel, core, node, relay, tunnel, DNS record, certificate, subscription path, or server optimizer.
-2. Read the relevant reference or registry before proposing commands.
+1. Identify the target: panel, core, node, relay, tunnel, DNS record, certificate, subscription path, client app, or server.
+2. Read the relevant guide or reference before proposing commands. The routing tables below name it.
 3. Classify every external script as `official`, `third-party`, `community`, `unverified`, or `deprecated`.
 4. Stay read-only until the operator explicitly approves a change.
 5. Verify by real data flow after any networking change. Service status alone is not proof.
@@ -37,6 +42,9 @@ Assume the operator may run a paid VPN/proxy service where one bad command can d
 8. Treat a new or rebuilt network path as unproven for 24 hours. Re-check its tunnel
    health and real-user bytes the next day before reporting it as stable; some paths
    are filtered within an hour of carrying traffic.
+9. Keep at least two working relays behind every location name, also while moving load or testing.
+10. Answer in the operator's language, lead with the answer, and say plainly what customers feel. Most operators sell the
+   service and are not system administrators: do the approved work yourself instead of handing over commands.
 
 ## Live Fleet Data (optional: a DowntimeLess panel)
 
@@ -72,6 +80,10 @@ request replaces many checks and saves time and tokens.
   mode (for example `nft -c -f`), back up the live file, then apply after approval.
 - Read gist and pastebin scripts, explain their effects, and reproduce reviewed steps
   explicitly. Never pipe an unreviewed community script into a root shell.
+- Never weaken protection to make a test pass: no disabled host-key checks, no firewall flush, no password login "for a moment".
+  A changed SSH host key is a question for the operator, not an obstacle.
+- Every firewall or SSH change carries a timed undo, and is confirmed from a second session before it is kept.
+- Before blocking an address, check that it is not a relay, a probe, the bot server or a mobile carrier gateway.
 
 ## Source Trust Labels
 
@@ -88,111 +100,106 @@ Use these labels in plans and docs:
 
 ## Fast Routing
 
+Load one file for the problem, then follow its links. Do not load the whole repository.
+
+### Start from the symptom
+
+| The operator says | Do first | Read |
+|---|---|---|
+| "check everything" | Live Fleet Data, then `scripts/node/health.sh` and `scripts/relay/data_matrix.sh` | `guides/server/README.md` §11 |
+| "every location died at once" | panel host and its keep-alive, before any tunnel | `references/incidents.md` 93, `references/pasarguard.md` §24 |
+| "a location is slow or dead" | Real Data Test through every advertised relay | `references/tunnels.md` §20 to §24, `references/incidents.md` |
+| "it works for some and fails for others" | `scripts/relay/split_legs.sh`, then the customer's carrier | `references/tunnels.md` §23, the country's filtering page |
+| "everything through one relay is dead" | quota, then international path, then tunnel | `references/capacity.md` §12, the country's filtering page |
+| "the IP is blocked" | test from two in-country probes and one abroad | the country's filtering page, `guides/direct/README.md` |
+| "a customer cannot connect" | app, operator, time, one or all configs | `guides/clients/support-playbook.md` (Russia: `-ru`, China: `-zh`) |
+| "the subscription does not update" | fetch it through every address with the app's user agent | `guides/clients/subscriptions.md`, `references/pasarguard.md` §16 |
+| "are we under DDoS?" | `scripts/node/ddos_triage.sh` (read-only) | `guides/security/ddos.md` |
+| "we were hacked", leaked key, abuse ticket | contain and keep evidence | `guides/security/incident-response.md` |
+| "the bot cannot create or renew users" | test a POST from the bot's server | `references/bot-panel-integration.md` |
+| "a node is offline" | is the port listening on the node? | `references/pasarguard.md` §12, §15 |
+| "which panel or tunnel should I use?" | facts first, then the decision tables | `guides/panels/README.md`, `guides/tunnels/README.md`, `guides/direct/README.md` |
+
+### Start from the country
+
+Ask where the customers are when it is not clear. What is blocked, which relay works and which apps exist differ by country,
+so never carry a finding from one country to another without a test there.
+
+| Customers in | Filtering and diagnosis | Entry servers and relays | Panels and tools used there | Support replies |
+|---|---|---|---|---|
+| Iran | `references/iran-filtering.md` | `guides/tunnels/README.md` | `guides/panels/README.md` | `guides/clients/support-playbook.md` |
+| Russia | `references/russia-filtering.md` | `guides/tunnels/russia-entry-relays.md` | `guides/panels/russian-ecosystem.md` | `guides/clients/support-playbook-ru.md` |
+| China | `references/china-filtering.md` | `guides/tunnels/china-relays.md` | `guides/panels/xboard-v2board.md`, `guides/panels/sspanel-uim.md`, `guides/panels/node-backends.md`, `guides/panels/chinese-ecosystem.md` | `guides/clients/support-playbook-zh.md` |
+| Anywhere else, or a hotel, campus or office network | `references/filtering-worldwide.md` | `guides/tunnels/README.md`, only if the direct path fails | `guides/panels/README.md`, `guides/panels/self-hosted-classics.md` | `guides/clients/support-playbook.md` |
+
+### Panels, tunnels, direct methods, clients
+
+| Need | Read |
+|---|---|
+| Any panel: install, API, backup, upgrade, troubleshooting, migration between panels | `guides/panels/README.md`, then the product's file |
+| Any tunnel between relay and exit: choice by measured facts, configs for both ends | `guides/tunnels/README.md`, then the product's file |
+| Methods without a relay: Reality, XHTTP/CDN, Hysteria2, WireGuard, OpenVPN, L2TP, SSH, Workers, WARP, routing | `guides/direct/README.md` |
+| Client apps, deep links, subscription formats and headers, customer support replies | `guides/clients/README.md` |
+| Panel setup and API patterns for bots | `references/panels.md`, `references/bot-panel-integration.md` |
+| PasarGuard internals and node behaviour | `references/pasarguard.md` |
+| Gaming, smart DNS, DNS services | `references/gaming-and-dns.md` |
+
+### Network and operations
+
+| Need | Read |
+|---|---|
+| Relay-fleet architecture and port planning | `references/architecture.md` |
+| Field depth on Backhaul, DNAT, GRE, BackPack, WireGuard paths | `references/tunnels.md` |
+| Cloudflare DNS operations, brand domains, failover | `references/cloudflare.md` |
+| Adding, moving, rebooting, retiring servers; a relay whose IP changed | `references/node-lifecycle.md` |
+| Capacity, quotas, CPU steal, conntrack, host tuning | `references/capacity.md` |
+| Real incidents and how they were found | `references/incidents.md` |
+| DNS resolvers, IPv4/IPv6, BBR, mirrors, hosts-file cautions | `docs/networking-recipes.md` |
+
+### Security and servers
+
+| Need | Read |
+|---|---|
+| DDoS and overload, firewall, hardening, break-ins, abuse tickets | `guides/security/README.md` |
+| Everyday server commands, tools, weekly routine | `guides/server/README.md` |
+| Backups that restore, Telegram upload limits | `guides/server/backup.md` |
+| Monitoring and alarms | `guides/server/monitoring.md` |
+| Helper scripts, what each one changes | `scripts/README.md` |
+
+### Sources and evidence
+
 | Need | Read |
 |---|---|
 | Install commands and preflight checks | `docs/install-recipes.md` |
-| Product-specific panel operations | `guides/panels/README.md`, then the selected panel runbook |
-| Product-specific tunnel operations | `guides/tunnels/README.md`, then the selected tunnel runbook |
-| Validated sources and community profiles | `docs/sources.md` |
-| Every repository from the requested community profiles | `registries/community-repositories.json` |
-| Repo-by-repo community review and selection guidance | `docs/community-review.md` |
-| DNS, firewall, IPv4/IPv6, BBR, mirrors, and hosts-file cautions | `docs/networking-recipes.md` |
-| Panels and panel-adjacent projects | `registries/panels.json` |
-| Full panel/tunnel/client/routing/installer inventory | `registries/ecosystem.json` |
-| Ecosystem taxonomy and tool-selection rules | `docs/ecosystem-guide.md` |
-| Cores, engines, and supported protocols | `registries/cores.json` |
-| Tunnel and relay methods | `registries/tunnels.json` |
-| SSL, DNS, optimization, and support tooling | `registries/tools.json` |
-| Community GitHub profiles and public repos | `registries/community.json` |
-| Relay-fleet architecture and port planning | `references/architecture.md` |
-| Iran filtering/DPI diagnosis | `references/iran-filtering.md` |
-| Backhaul, DNAT, FOU, SSH reverse, WireGuard paths | `references/tunnels.md` |
-| PasarGuard internals and node behavior | `references/pasarguard.md` |
-| Panel setup and API patterns | `references/panels.md` |
-| Cloudflare DNS operations | `references/cloudflare.md` |
-| Node lifecycle, migration, retirement | `references/node-lifecycle.md` |
-| Capacity, bandwidth, CPU steal, conntrack | `references/capacity.md` |
-| Real incident patterns | `references/incidents.md` |
-| Agent runtime compatibility | `docs/agent-compatibility.md` |
-| Scheduled registry/source maintenance | `docs/maintenance.md` |
-| Version-specific API and restore evidence | `docs/api-restore-validation.md` |
-| Sanitized operator observations and evidence limits | `docs/field-observations-2026-09.md`, `docs/field-observations-2026-10.md`, `docs/field-observations-2026-11.md` |
-| Lab and datacenter evidence program | `docs/lab-and-benchmark-program.md` |
-| Operator helper scripts (real-user check, DNAT, BackPack, Cloudflare, reboots) | `scripts/README.md` |
-| Reverse xDi links, dead-link cleanup, moving nodes to a new IP | `references/tunnels.md` §15, `references/pasarguard.md` §14–15 |
-| GRE relay links, a relay whose IP changed | `references/tunnels.md` §16–17 |
-| Panel or subscription domain behind relays, broken subscription links, bot orders failing, failed admin logins | `references/pasarguard.md` §16–17, `scripts/relay/panel_path_check.sh` |
-| A location with zero users although paths work, adding a tunnel inbound/host/group | `references/pasarguard.md` §18, `scripts/panel/inbound_groups.py` |
-| Two services on one port 443 | `references/tunnels.md` §18 |
-| Brand domains, relay removal checklist, subscriptions failing after a relay died | `references/cloudflare.md` §6, `references/node-lifecycle.md` §17 |
-| Blocked relay-exit pair, failover paths, wedged reverse tunnels | `references/tunnels.md` §20–21, `references/incidents.md` 84–92 |
+| Tool inventories | `registries/panels.json`, `registries/tunnels.json`, `registries/clients.json`, `registries/cores.json`, `registries/tools.json`, `registries/ecosystem.json`, `registries/regional.json` |
+| Choosing between tools | `docs/ecosystem-guide.md` |
+| Validated sources, community profiles and reviews | `docs/sources.md`, `docs/community-review.md`, `registries/community.json`, `registries/community-repositories.json` |
+| Sanitized operator observations and their limits | `docs/field-observations-2026-09.md` to `docs/field-observations-2026-12.md` |
+| API and restore evidence, lab program | `docs/api-restore-validation.md`, `docs/lab-and-benchmark-program.md` |
+| Agent runtime compatibility, maintenance | `docs/agent-compatibility.md`, `docs/maintenance.md` |
 
 ## Product Runbook Rule
 
-For 3x-ui, Marzban, PasarGuard, Remnawave, Hiddify, S-UI, Backhaul, rathole,
-Paqet, GRE-family tunnels, WireGuard, FRP, DaggerConnect, or BackPack, read the matching
-file in `guides/` before answering. Use the upstream release documentation to
-confirm version-specific commands. Never substitute one panel's database, API,
+For every panel, tunnel, direct method or client app that has a file in `guides/`, read that file before answering.
+Use the upstream release documentation to confirm version-specific commands. Never substitute one panel's database, API,
 service, backup, or upgrade procedure for another product.
 
-## Verified Commands From Current Source Review
+## Installers
 
-These commands are documented as known upstream/user-requested recipes, not as permission to execute them. Before running, review the linked script, pin a version or commit when possible, and confirm the target OS.
-
-System update:
-
-```bash
-apt-get update -y && apt-get upgrade -y
-```
-
-3x-ui/Sanaei official installer:
+Install commands live in the product's runbook and in `docs/install-recipes.md`. A documented command is not permission to
+run it. For every installer: pick a release tag, download the script to a file, read it, then run that file.
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh)
+VER=vX.Y.Z   # a release tag you chose; 3x-ui as the example
+curl -fsSLo 3x-ui-install.sh "https://raw.githubusercontent.com/MHSanaei/3x-ui/${VER}/install.sh"
+less 3x-ui-install.sh
+bash 3x-ui-install.sh "$VER"
 ```
 
-PasarGuard node installer script:
+Reachable does not mean endorsed: third-party installers change networking and system state as root.
 
-```bash
-sudo bash -c "$(curl -sL https://github.com/PasarGuard/scripts/raw/main/pg-node.sh)" @ install --name node-eu-1
-```
-
-VPanel installer download and run:
-
-```bash
-wget -O vpanel-installer.sh https://raw.githubusercontent.com/vpaneladmin/vpanel-bash/main/vpanel-installer.sh
-chmod +x vpanel-installer.sh
-sudo ./vpanel-installer.sh
-```
-
-Certbot standalone certificate:
-
-```bash
-apt-get install certbot -y
-certbot certonly --standalone --agree-tos --register-unsafely-without-email -d yourdomain.com
-certbot renew --dry-run
-```
-
-Certificate paths:
-
-```text
-/etc/letsencrypt/live/YOURDOMAIN.COM/fullchain.pem
-/etc/letsencrypt/live/YOURDOMAIN.COM/privkey.pem
-```
-
-The Azumi67 `6TO4-GRE-IPIP-SIT` tunnel project is confirmed as a public third-party/community tunnel manager. Read `registries/tunnels.json` and the upstream README before using it.
-
-Additional user-provided projects were verified as reachable and are documented in
-`docs/install-recipes.md`: Azumi67 Backhaul, Paqet Tunnel Manager, Musixal Rathole v1/v2,
-OPIran VPS Optimizer, the `dev-ir` Ubuntu mirror selector, and DaggerConnect. Their
-installers modify privileged networking or system state, so availability is not a
-security endorsement. Inspect the downloaded script and prefer a pinned commit or
-release before execution.
-
-Do not recommend the historical `185.199.108.133 raw.githubusercontent.com` hosts-file
-override. GitHub CDN addresses can change, the address may be wrong for the operator's
-network, and the override bypasses normal DNS answers. Treat it only as an incident
-artifact to detect and remove after restoring working DNS/routing.
+Never recommend the old `185.199.108.133 raw.githubusercontent.com` hosts-file line. The address changes and the line bypasses
+DNS. Treat it as something to remove once DNS or routing works again.
 
 ## Shell Pitfall
 

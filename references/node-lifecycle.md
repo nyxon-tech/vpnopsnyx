@@ -16,7 +16,11 @@
 13. A server that was rebuilt, migrated or resized
 14. Removing a whole location (every trace)
 15. A relay received a new IP address
+16. Rebooting hosts one by one
 17. Taking a relay out of service
+18. Adding several exits to a live fleet
+19. Moving the panel to another host
+20. Rebuilding a relay under the same address
 
 ## 1. First contact with a new server
 
@@ -33,7 +37,7 @@
   private inventory, not in hostnames that other people see.
 - Suggest disabling SSH password authentication once key login works.
 - Take a baseline read-only snapshot: OS, kernel, cores, RAM, disk, NIC speed, free download
-  (`scripts/node/snapshot.sh`, `scripts/node/fleet_quick.sh`), plus what else already runs there
+  (`scripts/node/health.sh`, `scripts/node/security_audit.sh`), plus what else already runs there
   (`panels_scan.sh`). Resold servers often come with another admin's node installed.
 
 ## 2. Building an exit node (PasarGuard)
@@ -46,27 +50,29 @@
    service binary and its unit. Verify sha256 on both ends. Never copy another node's `.env` or tunnel
    registry, because they contain keys and tokens.
 4. Create the instance with a fresh self-signed cert (EC P-256; CN and SAN = the server IP) and a fresh
-   `API_KEY` (`scripts/node/install_extra_node.sh NAME SERVICE_PORT API_PORT TEMPLATE`).
+   `API_KEY`.
 5. Tuning (`/etc/sysctl.d/99-vpn-node.conf`): BBR + fq; larger socket buffers;
    `ip_local_reserved_ports` covering every fixed listener; **`tcp_mtu_probing = 0`**;
-   `nofile` limits raised. Add 2–4 GB of swap with `vm.swappiness=10` as a cushion against OOM kills
-   (`add_swap.sh`).
-6. Reverse-tunnel clients to each relay (`client_tunnel.sh`). Use a fresh token per tunnel, generated on
+   `nofile` limits raised. Add 2–4 GB of swap with `vm.swappiness=10` as a cushion against OOM kills.
+6. Reverse-tunnel clients to each relay (configs: `guides/tunnels/`). Use a fresh token per tunnel, generated on
    the relay and piped across, never printed.
 
 ## 3. Registering it in the panel
 
-- Write the node through the panel's own CRUD inside the panel container. Pass the key and cert through
+- Preferred: create it through the API, `POST /api/node`. The panel loads and connects it at once, with **no
+  panel restart** (source: panel v5.6.0; `pasarguard.md` §2).
+- Otherwise write the node through the panel's own CRUD inside the panel container. Pass the key and cert through
   environment variables or a temp file that gets deleted, never through stdout.
 - Choose the core deliberately. A node on a cloned core also listens on every port that core defines.
-- Restart the panel (announced, off-peak). The new node stays "connecting" until then.
+- Only after a direct database insert: restart the panel (announced, off-peak). Such a node stays "connecting"
+  until then.
 - Afterwards, check that the node shows "connected", that its users appear in `node_user_usages` within
   minutes, and that a data test from in-country passes through every relay that is supposed to reach it.
 
 ## 4. Adding a relay
 
 1. Baseline it (CPU steal, RAM, disk, NIC, and what the DC filters: inbound from abroad, egress to each
-   exit). Test it with `path_test.sh` from the relay toward every exit, and from abroad toward the relay.
+   exit). Test it with steps F1 to F7 of `guides/tunnels/README.md` from the relay toward every exit, and from abroad toward the relay.
 2. Pick the mode per location: reverse tunnel where inbound from abroad works, DNAT where only egress works.
 3. Mirror an existing relay's tunnel set with new tokens: same forwards, different bind ports if you like.
 4. On each node, add a client with the relay's token (piped).
@@ -217,6 +223,11 @@ rebuilt, migrated or resized them).
 - Re-take the baseline (`nproc`, RAM, disk, free download). The resized server ran at 85–95% CPU with
   the same users on half the cores.
 - After any such event, check that tunnels, DNAT and nodes came back (`scripts/local/reboot_verify.sh`).
+- A matching host key is not proof either. Provider templates can ship a fixed host key, so two machines can share
+  one. A key that is suddenly rejected behind a matching host key means "maybe another machine"
+  (`incidents.md` 87 and 103).
+- A disk or RAM upgrade bought in the provider panel may appear only after the machine is restarted from there.
+  Check with `lsblk` and `nproc` before you plan with the new size.
 
 ## 14. Removing A Whole Location (Every Trace)
 
@@ -298,3 +309,74 @@ Do it in a quiet window with the owner's yes, one host at a time, exits before r
 If SSH "disappears" but forwarding works, suspect a moved port or a changed access rule: ask who changed it
 before reporting the service as down. Before reporting "no access" from a raw address, retry with the fleet
 key (`-i KEY -o IdentitiesOnly=yes`); an alias may carry it and the address does not.
+
+## 18. Adding Several Exits To A Live Fleet
+
+`operator-observed`, December 2026: six new exits in four regions, joined to four live locations in one night without a
+panel restart and without a reported outage. The order that worked:
+
+1. **Survey, read-only:** cores, RAM, disk, virtualization, steal, kernel, open ports, addresses on the interface
+   (`ip -br addr`). A second address shown in the provider's panel may not exist on the interface (`incidents.md` 111).
+2. **Base:** Docker, BBR and `fq`, conntrack values loaded after the module, swap, reserved ports before the first
+   start of Xray (`scripts/node/host_tune.sh`, `capacity.md` §13).
+3. **Node:** the same image digest as the rest of the fleet, its own key and certificate, node ports open only to the
+   panel address. Write that rule to the persistent firewall file too.
+4. **Register through the API** with the core of its location. All exits of one location need the same core, or
+   at least the same Reality keys, because users do not know which exit they get.
+5. **Link every relay to every exit** and test each pair on a temporary port, 8 to 10 probes plus throughput. Expect
+   one relay to fail: GRE passed from three relays and lost everything from the fourth, which got reverse xDi links.
+6. **One location at a time**, 10 to 30% weight, worst location first. Back up the rule file, check, replace in one
+   transaction, read the counters, run the data matrix with 20 probes.
+7. **Remove the temporary ports**, add the hosts to monitoring, write the splits into the inventory.
+8. **Next day:** test every leg again. Four links of one relay were dead within two days (`tunnels.md` §22).
+
+Small traps of that night:
+
+- A large binary pushed from the operator's workstation through a filtered link arrived truncated. Compare the sha256
+  on both sides. Pulling it over HTTP from a sibling server worked.
+- `Text file busy` while replacing a binary: a dead upload still held the file. Find it with `fuser -v FILE`.
+- A public speed-test endpoint answered 403 to some datacenter addresses. Use the provider's own mirror or a file on a
+  sibling.
+- A relay tested from itself gives false zeros, because local traffic skips the DNAT rules. A server that becomes a
+  relay stops being a valid probe.
+
+## 19. Moving The Panel To Another Host
+
+For a planned move or after losing the host (`pasarguard.md` §24 and §25). Impact: administrators, bots and
+subscriptions are interrupted during the switch. Users stay connected if the nodes' `keep_alive` is longer than the
+switch. Rollback: start the old panel again on its unchanged database and point the names back; changes made on the new
+panel are then lost or need a merge.
+
+| Step | Check |
+|---|---|
+| Lower the DNS TTL and raise `keep_alive` the day before | nodes show the new value after their next start |
+| Copy the Compose file, `.env`, data directory, certificates; same image digests | `docker compose config -q` |
+| Import a fresh dump into the new database | user and node counts equal the old panel |
+| Add the new panel address to every node's firewall, live and in the file | from the new host, a TCP connect to each node port |
+| Block the old panel address on the nodes, then stop the old panel and turn off its restart policy | one caller address in each node log |
+| Start the new panel | all nodes connected |
+| Change the panel-port DNAT on the relays, the subscription and panel names | `GET` of a subscription and a wrong-password `POST` through every address |
+| Pins in `/etc/hosts` of bot servers, firewall lists of co-tenants, monitoring | one purchase test in the bot |
+| Backups: cron line, retry wrapper, destination | pieces delivered after the first run |
+
+The old host may return on its own weeks later. The restart policy and the node firewalls are what protect you.
+
+## 20. Rebuilding A Relay Under The Same Address
+
+`operator-observed`, December 2026. A relay whose SSH never came back was reinstalled by the provider.
+
+1. Save and remove its DNS records first: location, subscription, WireGuard, direct and brand names. The forwarding may
+   still work until the reinstall, so this costs nothing.
+2. After the reinstall the host key changes. Read the fingerprint in the provider console
+   (`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`), compare it with what two networks see, and only then
+   `ssh-keygen -R ADDRESS`. The owner does this, and installs the fleet key; never use a password from a chat.
+3. Compare `nproc` and RAM with the old server. This one came back with 1 core and 2 GB. Such a relay may carry kernel GRE
+   links and DNAT, not user-space tunnel servers.
+4. Rebuild: upgrade, tuning, GRE to every exit, the split map, the DNAT unit, modules at boot. The exits' GRE ends still
+   point at the same address and come up without a change; new exits need their end built.
+5. Test each location from two other in-country servers with 20 probes, then add only those names. Two locations were left
+   out because their exits were reachable from that relay only through tunnels it did not have.
+6. List what the old server did besides the VPN, and what is **not** restored: UDP and WireGuard rules, a
+   subscription forward, DNS services, certificates.
+7. Fix every SSH alias and `ProxyJump` that used it. Its SSH port had changed, so servers behind it looked dead. Keep a
+   second jump path at all times.

@@ -19,6 +19,17 @@ jobs:
       - name: Validate lab and benchmark evidence state
         run: python3 scripts/validate_evidence.py
 
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Lint every shell script
+        run: find scripts tests -name '*.sh' -print0 | xargs -0 shellcheck -S warning
+      - name: Compile every Python helper
+        run: python3 -m compileall -q scripts
+      - name: Test the firewall guards in network namespaces
+        run: sudo bash tests/guards.sh
+
   links:
     runs-on: ubuntu-latest
     steps:

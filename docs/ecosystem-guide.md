@@ -3,7 +3,9 @@
 ![VPNOpsNyx layered architecture](../assets/vpnopsnyx-architecture.png)
 
 VPNOpsNyx separates projects by operational role. Do not call every item a VPN
-or manage every item through the same interface.
+or manage every item through the same interface. Once you know the product, read its runbook:
+[panels](../guides/panels/README.md), [tunnels](../guides/tunnels/README.md),
+[direct methods](../guides/direct/README.md), [client apps](../guides/clients/README.md).
 
 ## Panels and control planes
 
@@ -45,8 +47,8 @@ identity, peer, and route models differ from proxy subscriptions.
 
 ## Clients and dashboards
 
-Clients consume configurations or subscriptions. Hiddify App, v2rayN, NekoBox,
-nekoray, Clash Verge Rev, MetaCubeXD, WireGuard clients, Tailscale, and Defguard
+Clients consume configurations or subscriptions. Hiddify App, v2rayN, Throne
+(NekoBox for Android and NekoRay are archived), Clash Verge Rev, MetaCubeXD, WireGuard clients, Tailscale, and Defguard
 Client must not receive server private keys or panel administrator credentials.
 Validate output format against the exact client version.
 

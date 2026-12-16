@@ -7,6 +7,7 @@
 4. Change patterns
 5. Verifying
 6. Brand domains, batches and token checks
+7. Dead relays, lockouts, delegated names and proxied names
 
 ## 1. Record layout
 
@@ -45,7 +46,7 @@
 ## 3. The helper script
 
 `scripts/local/cf.sh` wraps the API with the token handling above:
-```
+```text
 cf.sh zones                                 list zones: name id
 cf.sh records ZONE [name-substring]         name type content ttl proxied id
 cf.sh add-a ZONE NAME IP [ttl]              add a DNS-only A record
@@ -98,3 +99,51 @@ panel and subscription domains DNS-only on relays (`pasarguard.md` §20).
   before planning SSL, redirect or hosting changes.
 - After removing a relay from the busiest names, wait 20 to 30 minutes before judging the offload, and
   re-measure every receiving relay: clients move slowly and unevenly.
+
+## 7. Dead Relays, Lockouts, Delegated Names And Proxied Names
+
+`operator-observed`, December 2026.
+
+**A dead relay left in DNS is an outage for 1 in N connections.** Clients try the dead address first, wait for a timeout
+and then try the next one. Users report it as bad ping, not as a failure. Remove it within minutes and save the
+records first. If removal leaves a name with one relay, say so to the operator before doing it, because the next failure
+then takes the whole location (`incidents.md` 104).
+
+**Authentication lockout.** Repeated calls with a revoked token ended in error 10502 ("too many authentication failures",
+as observed; the code was not found in the Cloudflare docs). Every call was refused for a while. After that the API
+answered `Invalid API Token`.
+
+1. Stop. Further tries may extend the lockout **(verify)**. Do not test other tokens in a loop.
+2. `GET /user/tokens/verify` once, after 20 minutes or more.
+3. Meanwhile a person removes the record in the dashboard.
+4. Afterwards keep **one** token file per account. Two files with different ages caused this one: the helper used the
+   good token, another tool the revoked one.
+
+**Names under a delegated subdomain.** If `sub.example.com` has NS records to other servers, records for
+`x.sub.example.com` in the Cloudflare zone are stored and never served. Check before adding:
+
+```bash
+dig +short NS sub.example.com
+dig +trace x.sub.example.com | tail -n 5
+```
+
+Do not query the new name before the record exists. Resolvers keep the negative answer for minutes.
+
+**Proxied names**
+
+- Proxied records are for HTTP and HTTPS on the ports Cloudflare supports. VPN location names, WireGuard and SSH names
+  must stay DNS-only.
+- When an origin is hidden because of attacks, every DNS-only record that still shows its address undoes it: SSH, mail,
+  callback and tool names. List them with the zone export. A name that used to point at the origin is also in public DNS
+  history, so move the origin to a new address **after** the records are proxied.
+- A wildcard record catches every name without its own record. Export the zone before editing it, read it again just
+  before the write, and do not assume that yours was the last edit.
+- SSL mode Full needs an answer on the origin's port 443. If nothing listens, visitors get 521; 526 means the mode is
+  Full (strict) and the origin certificate is not valid for the name. Flexible with an origin that redirects to HTTPS
+  makes a redirect loop.
+- A token with only DNS rights cannot change the SSL mode or "Always Use HTTPS", and cannot read analytics or the firewall
+  rules. Say that to the operator instead of trying other tokens.
+
+**Reading the statistics.** Zone analytics count proxied HTTP requests only. DNS-only relay and panel names are not in
+them. "8 million requests" in a dashboard belonged to one unrelated proxied website, while the panel served about 3
+requests per second. Read host and path before blocking anything.

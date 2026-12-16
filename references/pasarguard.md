@@ -26,7 +26,12 @@ between releases.
 19. Database connection pool exhaustion
 20. A panel domain behind Cloudflare's proxy, and turning the proxy off
 21. Updating the panel image unattended, with a dump and an image rollback
+22. Notification failures: HTTP 400 to administrators' Telegram ids
 23. Cleanup and bulk changes
+24. Losing the panel host
+25. Backups to Telegram, and restoring from them
+26. Two panels, moving back, and which database is live
+27. What bots and scripts do to the panel
 
 ## 1. Layout and read-only DB access
 
@@ -62,11 +67,18 @@ between releases.
 
 - With NATS disabled (the default single-process setup), the running panel keeps nodes, cores and hosts
   **in memory**. A direct DB change takes effect only after `docker compose restart pasarguard`.
-- The node health checker skips nodes it does not have in memory. A newly inserted node therefore stays
-  "connecting" until the next restart.
+- The node health checker skips nodes it does not have in memory. A node inserted **directly in the
+  database** therefore stays "connecting" until the next restart. A node created through the API does not:
+  `POST /api/node` saves it, loads it into memory and connects it in the background (source: `create_node` in
+  panel v5.6.0). Six nodes were added this way on a live panel with no restart (`operator-observed`,
+  December 2026). A new node can show "Request timed out" for the first minute.
 - **Restarting the panel restarts Xray on every node**: on startup the panel calls `Start` on each node
   and resends the config and all users. Users drop for a few seconds; a slow or overloaded node can take
   1–2 minutes. Batch DB changes, restart once, off-peak, and tell the operator first.
+- **Newer versions can avoid that.** Read in the upstream source, not yet tested on a fleet: panel v5.6.0 has a
+  general setting `stop_nodes_on_shutdown` (default on), and pg-node v0.5.5 and later attach to a core that
+  already runs the same configuration instead of restarting it. With the setting off and all nodes on v0.5.5 or
+  later, a panel restart should leave Xray running **(verify on one node first)**.
 - Your SSH session to the panel host may drop briefly during the restart. That is harmless.
 - A panel container that someone stopped by hand stays stopped under `restart: always` **until the Docker
   daemon restarts**, so a reboot of that host starts it again. A stopped panel is not noticed by nodes
@@ -80,8 +92,16 @@ the panel for that long, **it stops Xray itself** and logs `disconnect automatic
 timeout`, even though the tunnels and the users are fine. So a one-minute network blip between panel
 and node becomes a full outage for that location.
 - Count these stops with `docker logs --since 168h <node> | grep "keep alive timeout"`.
-- Raising `keep_alive` (for example to 600) costs nothing and needs no restart; it applies at each node's
-  next `Start`. User changes made during a panel↔node gap are queued and flushed later.
+- Raising `keep_alive` (for example to 600) needs no panel restart; it applies at each node's next `Start`.
+  Changing it through the API in v5.6.0 makes the panel send that `Start` at once, so do it off-peak, one node at
+  a time. User changes made during a panel↔node gap are queued and flushed later.
+- `0` switches the stop off (pg-node source). A node then serves its last user list for as long as the panel is
+  gone: paying users stay online, and expired or disabled users do too. Choose the value by how long a panel
+  outage may last, not by the length of a network blip. One lost panel host stopped a whole fleet in about a
+  minute with the default of 60 (`incidents.md` 93).
+- Panel 5.5 and later send a separate heartbeat to each node, so a slow node no longer starves the others. That
+  helps on lossy links. It does nothing when the panel itself is gone.
+- pg-node does not start a stopped core by itself. The panel must come back and reconnect it.
 - When you migrate a node to a new server, the **old** server's Xray stops about `keep_alive` seconds
   after the panel repoints, so anything still aimed at the old IP dies at that moment (see `node-lifecycle.md`).
 
@@ -278,6 +298,10 @@ acting; to block, use `scripts/panel/blocklist.sh` (own nftables table and boot 
 addresses). Never block a relay or `127.0.0.1`: those addresses are shared by every user and bot that
 comes through a relay.
 
+A constant number per interval points to a program, not a person. 356 failures in every half hour were one
+bot with an old password on a timer (`incidents.md` 107). Compare the count of two intervals and the number of
+distinct usernames before calling it an attack.
+
 ## 18. Inbounds Without Groups, And Adding A Tunnel Inbound Through The API
 
 Users receive an inbound only through their groups. An inbound in no group is in nobody's subscription, even
@@ -324,7 +348,8 @@ thousands of subscription fetches, sales bots) needs more.
 - Set `SQLALCHEMY_POOL_SIZE = 20` and `SQLALCHEMY_MAX_OVERFLOW = 40` (back up `.env` first) and check the
   database allows it (`SHOW VARIABLES LIKE 'max_connections'`, 151 by default on MySQL).
 - Apply with `docker compose up -d --force-recreate pasarguard`. `docker compose restart` does not re-read
-  `env_file`, so the old pool stays. After the change the timeouts went to zero.
+  `env_file`, so the old pool stays, and neither does `docker start` (`incidents.md` 96). After the change the
+  timeouts went to zero.
 - A panel restart can take minutes: one panel failed twice with `[Errno 98] address already in use` on its
   own port (the previous process had not released it) and came up on the third attempt about three
   minutes later. Wait for `Uvicorn running` or a `401` from the login endpoint before declaring it broken.
@@ -410,3 +435,147 @@ and retried (`max_retries`, normally three lines per event) without saying why.
 - An automation that holds an administrator's data cap only slightly above billed usage can flip a fast
   reseller to `limited` between two runs, so purchases fail. Give headroom well above one interval's burn.
   (Diagnosed from status and usage; the fix was not observed.)
+
+## 24. Losing The Panel Host
+
+`operator-observed`, December 2026 (`incidents.md` 93). Nodes stop their cores after `keep_alive`, so a dead
+panel host becomes a full outage unless you prepared for it.
+
+**Recognise it.** All locations fail together. On any node:
+
+```bash
+docker logs --since 30m NODE_CONTAINER 2>&1 | grep -iE 'keep alive timeout|core stopped'
+```
+
+Impact of the next steps: users are already offline, so speed matters more than elegance. Do not restart tunnels or
+relays; they are healthy.
+
+1. Ask the provider whether the host is powered off, attacked or null-routed. If it returns within minutes, the
+   panel reconnects the nodes by itself.
+2. If not, restore on another host (section 25). Pick one with free RAM that is not an exit under heavy load.
+3. Before starting the panel there, count users and nodes in the imported database. **Never start it on an empty
+   database**: it would manage the nodes with no users.
+4. Allow the new panel address in every node's firewall, in the live rules and in the persisted file.
+5. Point the panel and subscription names, and the relays' panel-port DNAT, at the new host.
+6. Take the dead host out of every location map if it was also an exit.
+7. Check: all nodes connected, one subscription URL returns 200 directly and through each relay, and the relay x
+   location matrix passes.
+8. Make sure the old panel cannot start when its host returns (section 26).
+
+**Prepare for it.** Raise `keep_alive` (section 3). Publish the panel and subscription names through relays so the
+host address is not public (section 16). Keep a second host with Docker, the same images and a nightly restored copy
+of the database, with its panel container stopped. Rehearse the steps once and write down the time they took.
+
+## 25. Backups To Telegram, And Restoring From Them
+
+The upstream CLI (`pasarguard backup-service`) writes a cron line that dumps the database, adds `.env`, the Compose
+file and the data directory, and sends the archive to a Telegram chat in pieces below 50 MB. Read in
+`PasarGuard/scripts` on 16 December 2026:
+
+- The dump covers **all** databases in the container except the system ones. A leftover test copy doubles the upload.
+- The upload uses plain `curl` with no retry. An HTTP 429 loses that piece and the loop goes on.
+- The CLI downloads its `lib/*.sh` again on each run, so a patch made there disappears.
+- The pieces are raw cuts of one zip. One missing piece makes the archive unusable.
+- The archive holds `.env`, keys and certificates. Whoever can read the chat owns the panel. Keep the chat private,
+  and treat a leaked archive as a leaked panel: rotate the administrator passwords, API keys and node keys.
+
+**Check delivery.** Send the cron output to a file with logrotate, and compare two numbers after each run:
+
+```bash
+grep -c 'successfully sent to Telegram' /var/log/pasarguard-backup.log
+grep 'Failed to send backup part' /var/log/pasarguard-backup.log | tail
+```
+
+**Retry on 429** without touching the upstream files: a file named `curl`, in its own directory, that repeats only
+`sendDocument` calls.
+
+```bash
+install -d /usr/local/lib/curl-tg
+cat > /usr/local/lib/curl-tg/curl <<'EOF'
+#!/bin/bash
+# retries Telegram sendDocument on HTTP 429; every other call goes straight through
+real=/usr/bin/curl
+case "$*" in *"/sendDocument"*) ;; *) exec "$real" "$@" ;; esac
+for _ in 1 2 3 4 5 6 7 8; do
+  out=$("$real" "$@"); rc=$?
+  case "$out" in *'"error_code":429'*) ;; *) break ;; esac
+  wait_s=$(printf '%s' "$out" | sed -n 's/.*"retry_after":\([0-9][0-9]*\).*/\1/p' | head -n 1)
+  sleep $(( ${wait_s:-30} + 2 ))
+done
+printf '%s\n' "$out"
+exit "$rc"
+EOF
+chmod 755 /usr/local/lib/curl-tg/curl
+```
+
+Put `/usr/local/lib/curl-tg:` first in the `PATH=` of the panel's backup line in `crontab -e`. No user impact.
+Rollback: remove it from the line. Running `pasarguard backup-service` again rewrites the line, so check it
+afterwards.
+
+**Restore.** Collect every piece with the same timestamp, then use the upstream command. `--check` changes nothing:
+
+```bash
+pasarguard restore /root/restore/backup_TIMESTAMP.part01.zip --check
+pasarguard restore /root/restore/backup_TIMESTAMP.part01.zip --fresh   # empty server only
+```
+
+`--fresh` installs on an empty server with the image versions recorded in the backup. It needs recovery metadata,
+which archives made by scripts older than October 2026 do not have; for those install the same versions first, or
+restore by hand:
+
+```bash
+cat backup_TIMESTAMP.part*.zip > backup_TIMESTAMP.zip   # names sort in order: part01, part02, ...
+unzip -t backup_TIMESTAMP.zip                           # must report no errors
+```
+
+- Use the image digests of the old installation for the panel and the database. A newer panel migrates the schema
+  and the old host can then no longer use that database.
+- MySQL with GTID on writes `SET @@GLOBAL.GTID_PURGED` into the dump, and the import may stop there. Remove that
+  statement, or dump with `mysqldump --set-gtid-purged=OFF`.
+- Compare the user and node counts with the last known numbers before starting the panel.
+- Accounts created after the backup hour do not exist. Tell the bot operators, because their lookups return 404.
+  Payments of that period must be matched by hand.
+
+A backup counts when a restore from it worked. Rehearse one each month on a host with no route to the nodes, so that
+the copy cannot drive them.
+
+## 26. Two Panels, Moving Back, And Which Database Is Live
+
+- **Only one panel may reach the nodes.** Two panels with different user lists overwrite each other. Stop the old one
+  with `docker update --restart=no CONTAINER && docker stop CONTAINER`. Impact: with `stop_nodes_on_shutdown` on, a
+  stopping panel also stops the cores it can reach, so **block its address in the node firewalls first**.
+- **Find a second driver.** In a node's log, count the source addresses of API calls over 20 minutes. There must be
+  one.
+- **Changing `.env` needs a recreate**: `docker compose up -d SERVICE`. `docker start` and `docker compose restart`
+  keep the old environment.
+- **Prove which database is live.** Create or pick a user that exists in only one copy, ask the panel API for it, and
+  compare the total user count with both databases.
+- **Moving back with little downtime.** Import a full dump into a **new** database while the other panel still
+  serves, then stop writes, apply the difference, switch, recreate. The switch itself took 9 seconds once.
+- **Merging two copies after a mistake.** Users that exist on one side only are copied with their groups. Users edited
+  on one side only take that edit. Users edited on both sides need a rule decided in advance; the copy that was
+  serving won. Deletions and the usage of that period were not merged. Expect some double renewals and list them for
+  the owner.
+- A direct database edit reaches the nodes only after a user sync (`PUT /api/node/{id}/sync`) or a panel restart. The
+  sync sends the panel's user list to that node again.
+- Afterwards drop the temporary databases: check that nothing is connected, keep a dump, then drop. They are part of
+  every backup until you do.
+
+## 27. What Bots And Scripts Do To The Panel
+
+`operator-observed`, December 2026, about 25,000 users. The panel was slow because of CPU steal, and these callers
+made it unusable:
+
+| Caller | Cost seen | Better |
+|---|---|---|
+| `GET /api/users?limit=100000` | 20 to 62 s each | page with `limit` and `offset`, or read one user |
+| usage reports per administrator | 43 to 68 s each | one scheduled report, cached |
+| `POST /api/admin/token` before every call | about 4,500 logins in 6 h | cache the token until it expires |
+| polling users that were deleted | about 150 requests in 5 min | drop the user from the bot after a 404 |
+
+- **A timeout is an unknown result.** The panel may finish the change after the bot gave up. Read the user again before
+  retrying a volume or time extension, or the customer gets it twice.
+- Order of work: CPU steal first (`capacity.md` §2), then the callers, then the pool (section 19). A bigger pool on a
+  starved machine only queues more work in the database.
+- Reseller limits fill silently. Check weekly for administrators above 95% of their data limit: their customers'
+  purchases fail first, and it looks like a panel fault.

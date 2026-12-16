@@ -4,6 +4,38 @@ All notable changes to VPNOpsNyx are documented here.
 
 ## Unreleased
 
+## [1.0.0] - 2026-12-16
+
+### Added
+
+- Runbooks for every panel, tunnel and direct method the project knows, each with install, configuration for both ends where it applies, checks, backup, upgrade, troubleshooting and rollback: `guides/panels/`, `guides/tunnels/`, `guides/direct/`.
+- Client apps: `guides/clients/` with app choice per platform, deep links, subscription formats and headers, and a support playbook with ready replies.
+- Security: `guides/security/` for DDoS and overload, firewall, hardening, break-ins, leaked secrets and abuse tickets.
+- Servers: `guides/server/` with a command cookbook, tools, backups that are restore-tested, and monitoring.
+- `references/bot-panel-integration.md` and `references/gaming-and-dns.md`.
+- Field lessons of December 2026: incidents 93-113 and `docs/field-observations-2026-12.md`, with new sections in the PasarGuard, tunnel, capacity, node lifecycle, Cloudflare, filtering and architecture references.
+- Scripts: `node/ddos_triage.sh`, `node/edge_guard.sh`, `node/egress_guard.sh`, `node/security_audit.sh`, `node/ssh_harden.sh`, `node/steal.sh`, `relay/split_legs.sh`, `relay/relay_conns.sh`.
+- CI: shellcheck, Python compile, behaviour tests of the firewall guards in network namespaces (`tests/guards.sh`), a scan for public server addresses, and a check of every relative link and script path.
+
+- Country by country: dated filtering pages for Russia, China and the rest of the world next to Iran, entry-server runbooks for Russia and China, the panels and tools used in each community, and support playbooks with ready replies in Russian and Chinese.
+- Community registry extended to worldwide, Russian-speaking and Chinese-speaking projects.
+
+### Changed
+
+- `SKILL.md` routes from the symptom first, then by country, then by topic.
+- The README in four languages has a new banner in each language, a country table and a link to the project page on nyxon.tech.
+- 3x-ui API paths updated: the client endpoints moved to `/panel/api/clients/` in v3.1.0.
+
+### Fixed
+
+- A negative 3x-ui `expiryTime` is a duration in milliseconds, not days.
+- SOCKS5 is no longer suggested as a cure for stalled plain-HTTP panels, because it does not encrypt.
+- Refund advice after a timeout: only after the panel answered and nothing had changed.
+- "A new node needs a panel restart" and "GRE works or fails per datacenter" were too strong and are corrected.
+- References to helper scripts that were never published.
+
+### Added since 0.6.0, September to early December
+
 - Added field lessons from late November to 1 December 2026: incidents 84-92 (brand domains left on dead relays, subscription names keeping a dead address, a relay losing only its international path, a reinstalled relay, resets on a saturated relay, repeated reverse-tunnel degradation, a shared-host node overwrite, an exit unreachable from the whole country, logins arriving through the VPN), `tunnels.md` §21, `cloudflare.md` §6, `node-lifecycle.md` §17, `capacity.md` §14, `pasarguard.md` §23, and a zsh note in `SKILL.md`. All `operator-observed`.
 - Added late November 2026 field observations (`docs/field-observations-2026-11.md`): transport comparison and data-test limits, tunnel monitor and buffer pitfalls, balancing two sibling exits with a timed relay block, RPS result on a busy relay, snapshot clones and database moves, operator mistakes.
 - Added: field lessons from a fleet reboot and a cross-border blip: incidents 79-83 (relay-side tunnel server wedged while every status said healthy, reboot-time port self-connect on a shared exit, random-port alert noise, admin-id HTTP 400 notification failures, rebooting a split location and swap on exits), `tunnels.md` §20 (diagnosing and restarting a wedged tunnel server), `node-lifecycle.md` §16 (rebooting hosts one by one with drain and snapshot diff), `pasarguard.md` §22 (notification 400s); `relay/data_matrix.sh` gains `TRIES` sampling, and `SKILL.md` says one probe is not a verdict.

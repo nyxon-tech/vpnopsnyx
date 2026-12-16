@@ -37,14 +37,14 @@
       "name": "Hysteria2",
       "category": "proxy-protocol",
       "status": ["known"],
-      "repository": "https://github.com/apernet/hysteria",
+      "repository": "https://github.com/HyNetworks/hysteria",
       "notes": ["Requires UDP path validation and congestion-control awareness."]
     },
     {
       "name": "TUIC",
       "category": "proxy-protocol",
       "status": ["known"],
-      "repository": "https://github.com/EAimTY/tuic",
+      "repository": "https://github.com/Itsusinn/tuic",
       "notes": ["3x-ui README reports TUIC v5 sidecar support."]
     },
     {

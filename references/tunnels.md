@@ -20,7 +20,11 @@
 17. When a relay gets a new IP
 18. Sharing port 443 between services (SNI router)
 19. Spotting a throttled relay-exit pair, and a stealth BackPack cutover
+20. A tunnel server that wedges after a network blip
 21. Failover paths
+22. GRE links that die one pair at a time
+23. Weighted splits in nftables: forms that load, and what a dead leg costs
+24. An exit that must reach an address inside the country
 
 ## 1. Backhaul reverse tunnels
 
@@ -117,9 +121,9 @@ stays green on a dead tunnel; the unit only writes errors to its journal.
 This is how you migrate a location, or put a blacklisted exit back to work, **without touching the relay**:
 
 ```bash
-# 1) create the client on the NEW server, token piped from the OLD one, not started yet
-{ ssh OLD "sed -nE 's/^token = \"(.*)\"$/\1/p' /etc/backhaul/relay-a.toml"; cat client_tunnel.sh; } \
-  | ssh NEW 'read -r TOKEN && export TOKEN && PREPARE_ONLY=1 exec bash -s -- relay-a RELAY_A_IP 7101 wsmux'
+# 1) copy the client's config and unit to the NEW server without printing the token; do not start it yet
+ssh OLD 'tar -C / -cf - etc/backhaul/relay-a.toml etc/systemd/system/relay-a.service' \
+  | ssh NEW 'umask 077; tar -C / -xf - && systemctl daemon-reload && systemctl is-active relay-a'   # expect "inactive"
 # 2) cut over in one shot, so the relay never sees two clients with one token
 ssh OLD 'systemctl disable --now relay-a'
 ssh NEW 'systemctl enable --now relay-a'
@@ -129,11 +133,10 @@ ssh NEW 'systemctl enable --now relay-a'
 ## 5. Coordinated restart of a relay tunnel
 
 Use this for buffer changes or to clear pool bloat, one tunnel at a time, preferably off-peak:
-1. On the relay: back up the toml if the operator wants backups, edit it, restart the unit
-   (`relay_tunnel_step.sh apply <tunnel>`).
+1. On the relay: back up the toml if the operator wants backups, edit it, restart the unit.
 2. **Right away**, restart the matching client on the node.
 3. On the relay: check "control channel established" in the journal since the restart, the forward port
-   listening, and users coming back (`relay_tunnel_step.sh verify <tunnel>`).
+   listening, and users coming back.
 4. After any batch edit, grep every edited toml for the value you meant to write. One bad substitution
    crash-loops the tunnel.
 
@@ -147,13 +150,16 @@ table ip relay_dnat {
   chain pre  { type nat hook prerouting priority -110;
     tcp dport 21001 counter dnat to EXIT_DE_IP:21001
     tcp dport 21003 counter dnat to EXIT_FI_IP:21003
-    tcp dport 8000  counter dnat to PANEL_IP:8000 }
+    tcp dport 8000  counter dnat to PANEL_IP:8000
+  }
   chain post { type nat hook postrouting priority 90;
     ip daddr EXIT_DE_IP tcp dport 21001 masquerade
     ip daddr EXIT_FI_IP tcp dport 21003 masquerade
-    ip daddr PANEL_IP   tcp dport 8000  masquerade }
+    ip daddr PANEL_IP   tcp dport 8000  masquerade
+  }
   chain mssclamp { type filter hook forward priority -150;
-    tcp flags syn tcp option maxseg size set rt mtu }
+    tcp flags syn tcp option maxseg size set rt mtu
+  }
 }
 ```
 Plus `net.ipv4.ip_forward=1`, a systemd oneshot unit that reloads the file at boot, and conntrack sizing:
@@ -162,8 +168,8 @@ filled a 262k table in about 2 days with dead mobile flows.
 
 Notes:
 - Priority `-110` runs before other NAT, and the relay's own backhaul listeners on the same ports are
-  simply bypassed. Leave them in place; they let you test the old tunnel locally
-  (`tunnel_local_test.sh`), because local traffic skips PREROUTING.
+  simply bypassed. Leave them in place; they let you test the old tunnel locally,
+  because local traffic skips PREROUTING.
 - Reloading the table (`nft delete table …; nft -f file`) keeps existing flows, since conntrack keeps
   their mapping. Only new connections follow the new map.
 - Point a port only at a server that terminates **that** location. An exit's Xray may also listen on
@@ -205,7 +211,7 @@ the banner.
   (`wg0` → eth0).
 - The panel's `/sub/<token>/wireguard` returns a zip of `.conf` files for the official app. Add DNS,
   keepalive and MTU (1280 is safe) through host overrides.
-- Test with a real handshake from inside a throwaway network namespace (`wg_e2e_test.sh`), run from an
+- Test with a real handshake from inside a throwaway network namespace, run from an
   in-country server.
 - Check usage before investing: in one fleet WireGuard carried **zero bytes** across all nodes for days,
   while it would have needed UDP forwarding added on every DNAT relay.
@@ -328,7 +334,8 @@ on paths where TCP DNAT died and xDi was lossy:
 
 - **No ICMP dependence and almost no CPU.** A 1-core relay that ran 60% CPU on xDi links dropped to about
   1% after its links moved to GRE; another relay forwarded ~100 Mbit at 0% CPU.
-- **It is a per-datacenter property.** From one datacenter GRE reached every foreign exit (150–540 Mbit);
+- **It depends on the datacenter first, and on each relay-exit pair after that.** December 2026 showed links
+  dying one pair at a time while the same relay kept GRE to other exits of the same provider; see section 22. From one datacenter GRE reached every foreign exit (150–540 Mbit);
   another datacenter of the same country blocked GRE to every exit, and a third blocked it only after
   its IP was rotated (section 17). Measure each relay with `scripts/relay/gretest.sh` before planning.
 - **No per-exit dial limit.** One exit can hold GRE links to several relays at once, unlike dialed xDi.
@@ -454,13 +461,18 @@ connected and the agent is quiet. The relay-side server log shows a "new control
 
 1. Prove it from a probe that is not one of the relays, with enough samples
    (`TRIES=6`; `TRIES=20` when a numgen map splits the location over two exits):
-   `RELAYS="a:IP_A b:IP_B" LOCS="de:19444 nl:19621" TRIES=20 bash -s < scripts/relay/data_matrix.sh`.
+   `RELAYS="a:IP_A b:IP_B" LOCS="de:21001 nl:21002" TRIES=20 bash -s < scripts/relay/data_matrix.sh`.
 2. On the relay, test each half separately against `127.0.0.1` (a local connection bypasses PREROUTING):
    the tunnel's own listener port, and the sibling's redirect port. One half at 0-70% and the other at 100% names the tunnel.
 3. Restart the exit-side client of that tunnel first (cheapest). If the ratio does not move, restart the
    **relay-side server unit** of that one tunnel; only that path flaps. Re-run step 1.
 4. Record which unit was restarted and the minute of the blip; if it repeats, look for the cross-border
    event first (provider, route) before blaming the tunnel software.
+5. `operator-observed`, December 2026: this happened on three days out of six, on different links, also without a
+   visible network event, and one link broke again two days after its restart. In these cases the relay-side
+   restart alone was enough. Run step 2 from a timer on the relay every few minutes and alert below 8 of 10. Do not
+   restart automatically without a limit: a restart drops that link's users, and a loop hides a capacity problem
+   (`incidents.md` 89 and 101).
 
 ## 21. Failover Paths, Live Rule Changes And Retiring Links
 
@@ -468,7 +480,8 @@ connected and the agent is quiet. The relay-side server log shows a "new control
   `{ echo "delete table ip NAME"; cat FILE; } | nft -c -f -`, then without `-c`. For one rule use
   `nft -a list chain ...` and `nft replace rule ... handle H`, and edit the persisted file too.
 - **Write every `numgen` slot explicitly.** Interval keys in a replaced map crashed `nft` on one version;
-  the live rules survived, which is luck, not a guarantee.
+  the live rules survived, which is luck, not a guarantee. Interval keys loaded fine on several relays in December
+  2026, so this depends on the version: run `nft -c` first and keep explicit slots when it complains.
 - **Blocked relay-exit pair.** `relay -> reachable foreign exit -> blocked exit` keeps the egress country.
   The middle host's firewall may drop forwarded packets until narrow accept rules for exactly those
   destinations exist. Bridged paths delivered much less data than direct ones: switch back when the direct
@@ -487,3 +500,125 @@ connected and the agent is quiet. The relay-side server log shows a "new control
   address probe fails while real clients work), and another location's destination may answer only without
   the configured name. Read each inbound's server name from the panel and pass it per location; do not
   normalise a cell that always fails.
+
+## 22. GRE Links That Die One Pair At A Time
+
+`operator-observed`, December 2026, four relays and about a dozen exits (`incidents.md` 98). Section 16 describes how
+good GRE is when it works. This section is about how it ends.
+
+**What was seen**
+
+| Case | Ping over the tunnel | Data test | Public address of the exit from that relay |
+|---|---|---|---|
+| Dead pair | 100% loss from both ends | 0 for that leg | answers ping, direct TCP worked |
+| Half-dead pair | no loss | about half fail | worked |
+| Died under load | fine at 10%, dead minutes after it got 50% | 0 for that leg | direct TCP 10/10 |
+| Relay without any GRE | 100% loss to every exit | none | worked |
+
+The unit was `active` in every case. GRE packets left the relay and never reached the exit, while two other relays kept
+GRE to the same exit, so the loss was on that route. The cause is not known; filtering of protocol 47 on one route is
+a guess. Ping of the public address says nothing about protocol 47.
+
+**Check one link.** Read-only:
+
+```bash
+# on the relay, then the same on the exit with the peer address swapped
+ping -c 20 -i 0.2 -W 1 TUNNEL_PEER_IP
+ip -s link show dev GRE_IF             # TX grows and RX does not: nothing comes back
+# on the exit: do packets of this relay arrive at all?
+timeout 15 tcpdump -ni any 'ip proto 47 and src host RELAY_IP' -c 20
+```
+
+Then send 20 or more data probes through **this leg only**. Add a temporary test port on the relay that maps to this
+leg alone, probe it from another in-country server, and remove it. A test of the whole location hides a 10% leg.
+
+**Repair order**
+
+1. Take the dead leg out of the weighted map. Give its share to live legs that have headroom. Impact: new connections
+   only; the old ones on the dead leg were already lost. Rollback: load the saved file again.
+2. If that exit's capacity is needed, use direct DNAT to its public address with masquerade (section 6). It worked at 10/10
+   and 27 to 30 Mbit in two cases. It exposes the exit address to blacklisting, and one such path was itself dead a
+   few days later.
+3. For a lasting fix on a relay that keeps losing GRE, build reverse xDi links (section 15). A relay that never passed
+   GRE ran six of them to new exits without trouble in the first days. Add the exits to that relay's **persistent**
+   source allowlist first (`incidents.md` 67).
+4. Restart the GRE units of both ends once (section 16). It fixed one-sided losses in October, and did nothing for
+   dead pairs in December.
+
+**Prevention.** Run a per-link ping and a per-leg data test every few minutes and alert on each leg. Keep two transport
+kinds per location, for example GRE to one exit and a reverse tunnel to another, so that one kind of block cannot
+take all legs.
+
+## 23. Weighted Splits In nftables: Forms That Load, And What A Dead Leg Costs
+
+`operator-observed` on live relays. `PORT`, addresses and weights are placeholders.
+
+All legs are routed addresses (GRE, xDi or public):
+
+```nft
+tcp dport 21001 counter dnat to numgen inc mod 10 map {
+    0-3 : 192.0.2.2, 4-7 : 192.0.2.6, 8-9 : 192.0.2.10 } : 21001
+```
+
+Some legs are routed and some are local tunnel listeners on the relay:
+
+```nft
+table ip relay_dnat {
+  chain de_a {
+    tcp dport 21001 counter dnat to 192.0.2.2:21001
+  }
+  chain de_b {
+    tcp dport 21001 counter redirect to :31001
+  }
+  chain pre {
+    type nat hook prerouting priority dstnat - 10; policy accept;
+    tcp dport 21001 numgen inc mod 20 vmap { 0-7 : jump de_a, 8-14 : jump de_b, 15-19 : accept }
+  }
+  chain post {
+    type nat hook postrouting priority 90; policy accept;
+    ip daddr 192.0.2.2 tcp dport 21001 masquerade
+  }
+}
+```
+
+- `accept` ends this chain, so the connection reaches whatever listens on port 21001 on the relay itself. That is the
+  form for a reverse tunnel that owns the public port.
+- A NAT statement that changes the port needs `tcp dport` in the **same** rule. Without it the chain did not load.
+  Chains written on a single line failed too; put every rule on its own line.
+- Every DNAT target needs its masquerade line. A missing line looks like a dead leg.
+- When the exit listens on another port than the relay, write it after the map (`: 21009`) and test the relay port from
+  outside, never the exit port.
+- `counter` on every leg proves the ratio: compare the counters after a few hundred connections.
+- Check with `nft -c -f FILE`, then replace in one transaction (section 21). Open connections keep their mapping.
+
+**Read the failure ratio.** A split gives a dead leg exactly its weight:
+
+| Observed on the location | Suspect |
+|---|---|
+| about 90% | the 10% leg; needs 40 or more probes to see |
+| about 70% | the 30% leg (28/40 measured) |
+| about 50% | a 50% leg, or one of two DNS addresses |
+| about 30% | a 65 to 70% leg (11/40 measured) |
+| 18/20, then 20/20 | noise; repeat before acting |
+
+Five probes are not enough. A location that read 3/5 was put down to noise; the next day a 30% leg was found dead.
+
+Weights drift apart between relays. After each change write one line per relay and location with the legs and their
+shares, and compare them once a week. One relay was found still sending half of a location to each of two overloaded
+exits a week after the others had been changed.
+
+## 24. An Exit That Must Reach An Address Inside The Country
+
+An exit sometimes calls a service hosted in Iran, for example a payment or bot endpoint, and that path is filtered or
+lossy (24% timeouts in one case, `incidents.md` 110). Send only that address through an existing tunnel to a relay:
+
+1. `dig +short NAME` from the exit **and** from a relay. Route **every** address, not only the first.
+2. On the exit: `ip route replace SERVICE_IP/32 dev TUNNEL_IF`. Impact: only this destination. Rollback:
+   `ip route del SERVICE_IP/32 dev TUNNEL_IF`.
+3. On the relay: forwarding on, plus masquerade for that address and port only:
+   `ip saddr TUNNEL_PEER_IP ip daddr SERVICE_IP tcp dport 443 masquerade`.
+4. If the relay runs a source allowlist, add the exit's tunnel address to its persistent file. A filter in the `raw` table
+   drops forwarded packets too, before any NAT or forward rule.
+5. Make the route survive: an `ExecStartPost=` line in a drop-in for the tunnel unit. A route bound to the tunnel
+   interface disappears when the interface is recreated.
+6. Test 20 requests, and put the resolved addresses into a check, because the route goes stale when DNS changes.

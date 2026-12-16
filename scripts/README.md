@@ -13,6 +13,11 @@ operator tools.
 | Script | Runs on | Purpose |
 |---|---|---|
 | `node/realuse.sh` | exit | Real-user bytes and RTT per relay on one inbound port, from `ss -ti`. Separates "users connect but get no data" from a healthy path. |
+| `node/ddos_triage.sh` | any host | One snapshot for "are we under attack?": packet rates, half-open connections, top sources, conntrack, drops, with hints. Run it on a quiet day too, for a baseline. |
+| `node/security_audit.sh` | any host | PASS/WARN/INFO list: SSH logins, public ports, firewall, updates, file permissions, keys, failed logins. Changes nothing. |
+| `node/steal.sh` | any host | CPU steal live, since boot, and per day from sysstat, ready for a provider ticket. |
+| `relay/split_legs.sh` | relay | Every exit behind every DNAT port with its weight and ok-ratio. Finds the dead leg of a split location that a single test passes. |
+| `relay/relay_conns.sh` | relay | Users per port, and memory and sockets of each tunnel process. |
 | `node/health.sh` | any host | One-line snapshot: CPU busy/steal, NIC rx/tx, TCP retransmits, free download headroom, RAM, disk, failed units, inactive tunnel/DNAT units, stopped containers. |
 | `panel/node_usage.py` | PasarGuard panel container | Users and GB per node per hour (MySQL/MariaDB or PostgreSQL), in a read-only transaction. |
 | `relay/data_matrix.sh` | an in-country probe that is not one of the relays | TLS/Reality fallback test of every relay × location port. `TRIES=N` repeats each cell and prints the ok-ratio (use 6, or 20 for a location split over two exits, to catch a half-dead tunnel). Proves the listener path only (see `SKILL.md`, Real Data Test). |
@@ -30,6 +35,9 @@ operator tools.
 
 | Script | Runs on | Purpose |
 |---|---|---|
+| `node/edge_guard.sh` | relay or exit | Rate and connection limits per source in its own nftables table. `MODE=observe` only counts; `enforce` removes itself unless confirmed with `persist`. |
+| `node/egress_guard.sh` | exit | Stops customers from sending mail spam and scans through the exit. Print, observe, apply, remove. |
+| `node/ssh_harden.sh` | any host | Key-only SSH with an automatic undo timer. Needs `confirm` from a second session. |
 | `relay/dnat.sh` | relay | Dedicated nftables DNAT table plus boot unit. `DRYRUN=1` prints the candidate, a diff, and an `nft -c` check without applying. |
 | `node/bptest.sh` | relay and exit | Temporary BackPack L3 link as a transient unit with a fixed lifetime, for measurement. |
 | `node/bplink.sh` | relay and exit | Persistent BackPack L3 link. The shared token is read from stdin. |

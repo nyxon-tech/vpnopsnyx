@@ -14,7 +14,7 @@ echo "== $(hostname)"
     unit=$(basename "$f" .toml)
     grep -oE '"[0-9]+=[^"]+"' "$f" | tr -d '"' | sed -E "s/^([0-9]+)=(.*)/$unit \1 -> \2/"
   done
-} | sort -u | while read -r src port arrow dst; do
+} | sort -u | while read -r src port _ dst; do
   flag=""
   for p in $FORBID; do [ "$p" = "$port" ] && flag="   <-- FOREIGN PORT"; done
   printf '%-14s %-6s -> %s%s\n' "$src" "$port" "$dst" "$flag"

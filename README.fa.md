@@ -1,17 +1,21 @@
 <p align="center">
-  <img src="./assets/readme/hero.png" width="100%" alt="VPNOpsNyx در یک نشست ایجنت: جدول مسیر داده رله به خروجی که با بایت واقعی سنجیده شده، سلامت پنل دو برند، و یک تغییر DNS که منتظر تأیید اپراتور است">
+  <a href="https://nyxon.tech/fa/work/vpnopsnyx"><img src="./assets/readme/banner-fa.svg" width="100%" alt="VPNOpsNyx: مهارتی که ایجنت هوش مصنوعی با آن ناوگان VPN را می‌گرداند. یک نشست نمونه رله‌های ایران، روسیه و چین را با شش خروجی می‌سنجد، یک مسیر پراتلاف و یک مسیر مرده پیدا می‌کند و پیش از تغییر DNS منتظر تأیید می‌ماند"></a>
 </p>
 
 <h1 align="center">VPNOpsNyx</h1>
 
 <p align="center">
   اسکیلی که به Claude، Codex و بقیهٔ ایجنت‌های هوش مصنوعی یاد می‌دهد یک ناوگان VPN را بگردانند:<br>
-  پنل، نود، تونل، رله و DNS؛ با بایت واقعی سنجیده می‌شود و فقط با تأیید شما تغییر می‌کند.
+  پنل، تونل، رله، برنامهٔ کاربر و سرور؛ با بایت واقعی سنجیده می‌شود و فقط با تأیید شما تغییر می‌کند.
+</p>
+
+<p align="center">
+  <a href="https://nyxon.tech/fa/work/vpnopsnyx"><b>صفحهٔ پروژه در nyxon.tech</b></a> · <a href="#install">نصب</a> · <a href="#symptoms">شروع از نشانهٔ مشکل</a> · <a href="#covers">چه چیزهایی را پوشش می‌دهد</a> · <a href="#countries">ایران، روسیه، چین</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/nyxon-tech/vpnopsnyx/actions/workflows/quality.yml"><img src="https://img.shields.io/github/actions/workflow/status/nyxon-tech/vpnopsnyx/quality.yml?branch=main&style=flat-square&color=a8b2ff&labelColor=303345&label=checks" alt="Checks"></a>
-  <img src="https://img.shields.io/badge/version-0.6.0-a8b2ff?style=flat-square&labelColor=303345" alt="Version 0.6.0">
+  <img src="https://img.shields.io/badge/version-1.0.0-a8b2ff?style=flat-square&labelColor=303345" alt="Version 1.0.0">
   <img src="https://img.shields.io/badge/Claude%20%C2%B7%20Codex%20%C2%B7%20any%20agent-a8b2ff?style=flat-square&labelColor=303345" alt="Claude, Codex and any agent">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-a8b2ff?style=flat-square&labelColor=303345" alt="MIT license"></a>
 </p>
@@ -20,9 +24,11 @@
   <a href="README.md">English</a> · <b>فارسی</b> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-یک ناوگان VPN طوری خراب می‌شود که هیچ صفحهٔ وضعیتی نشانش نمی‌دهد. رله `200` جواب می‌دهد و بعد از ۱۵ کیلوبایت می‌ایستد. تونل پینگ می‌دهد و هیچ دیتایی رد نمی‌کند. دیتاسنتر IP شما را عوض می‌کند و هر روشی که دیروز کار می‌کرد از دست می‌رود. پهنای باند یک خروجی روی ۲۰۰ مگابیت محدود می‌شود و تا کاربران شکایت نکنند کسی متوجه نمی‌شود.
+یک ناوگان VPN طوری خراب می‌شود که هیچ صفحهٔ وضعیتی نشانش نمی‌دهد. رله `200` جواب می‌دهد و بعد از ۱۵ کیلوبایت می‌ایستد. تونل پینگ می‌دهد و هیچ دیتایی رد نمی‌کند. از سه خروجی یک لوکیشن یکی از کار می‌افتد و فقط یک‌سوم مشتری‌ها شکایت می‌کنند.
 
-**VPNOpsNyx** همان تجربه‌ای را که یک اپراتور باتجربه در ذهن دارد به ایجنت شما می‌دهد. ایجنت ناوگان را بررسی می‌کند، هر مسیر رله به خروجی را با بایت تحویل‌شده از پروب‌های داخل کشور می‌سنجد، علت را پیدا می‌کند، راه‌حل را همراه با راه برگشتش پیشنهاد می‌دهد، و پیش از دست زدن به DNS، پنل یا تونل منتظر شما می‌ماند. این پروژه نه VPN است، نه تونل و نه fork یک پنل؛ مجموعه‌ای از Markdown، JSON و اسکریپت‌های کوچک شل است که هر ایجنتی می‌تواند بخواند.
+**VPNOpsNyx** همان تجربه‌ای را که یک اپراتور باسابقه در ذهن دارد به ایجنت شما می‌دهد. ایجنت هر مسیر را با بایت تحویل‌شده می‌سنجد، علت را پیدا می‌کند، راه‌حل را همراه راه برگشتش پیشنهاد می‌دهد و منتظر «بله»ی شما می‌ماند. این پروژه نه VPN است، نه تونل و نه پنل. مجموعه‌ای از Markdown، JSON و اسکریپت‌های کوچک است که هر ایجنتی می‌تواند بخواند.
+
+<a id="install"></a>
 
 ## نصب
 
@@ -38,122 +44,137 @@ git clone https://github.com/nyxon-tech/vpnopsnyx ~/.claude/skills/vpnopsnyx
 git clone https://github.com/nyxon-tech/vpnopsnyx ~/.codex/skills/vpnopsnyx
 ```
 
-**هر ایجنت دیگر:** مخزن را در پوشهٔ skill یا plugin ایجنت clone کنید و آن را به [`SKILL.md`](SKILL.md) ارجاع دهید. بقیهٔ فایل‌ها Markdown و JSON ساده‌اند و هر محیطی می‌خواندشان. [docs/agent-compatibility.md](docs/agent-compatibility.md) را ببینید.
+**هر ایجنت دیگر:** مخزن را clone کنید و ایجنت را به [`SKILL.md`](SKILL.md) ارجاع دهید. [docs/agent-compatibility.md](docs/agent-compatibility.md) را ببینید. برای به‌روزرسانی، در همان پوشه `git pull` بزنید.
 
 بعد کافی است به هر زبانی بخواهید:
 
 ```text
-همهٔ سرورهای هر دو برند را بررسی کن
-پنل از ایران باز نمی‌شود، علتش را پیدا کن
-آلمان را به سرور هتزنر جدیدم منتقل کن
-رله‌ای که مدام قطع می‌شود را از DNS بردار
-یک تیکت برای دیتاسنتر دربارهٔ افت بسته بنویس
+همهٔ سرورها را بررسی کن و بگو مشتری‌هایم چه حس می‌کنند
+آلمان از دیشب کند شده، علتش را پیدا کن
+روی وای‌فای وصل می‌شود ولی روی همراه اول نه، چرا؟
+یک مشتری با Happ وصل نمی‌شود، چه جوابی بدهم؟
+الان زیر حملهٔ دیداس هستیم؟
+پنل را به سرور تازه ببر بدون این که کاربری از دست برود
 ```
 
-## چه چیزهایی بلد است
+<a id="covers"></a>
+
+## چه چیزهایی را پوشش می‌دهد
 
 | | |
 | --- | --- |
-| **پنل‌ها** | PasarGuard، 3x-ui / Sanaei، Marzban، Marzneshin، Hiddify، Remnawave، S-UI: نودها، گواهی‌ها، به‌روزرسانی، استخر اتصال دیتابیس، مسدودسازی ورود. |
-| **Coreها** | Xray-core، sing-box، WireGuard، AmneziaWG، Hysteria2، TUIC، VLESS / VMess / Trojan، Shadowsocks، Reality و TLS. |
-| **تونل‌ها** | GRE، [BackPack](https://github.com/AminMGMT/BackPack) xDi (مستقیم و معکوس)، Backhaul، Rathole، Paqet، FRP، DaggerConnect، SIT / 6to4، رلهٔ WireGuard. |
-| **رله‌ها** | DNAT با nftables همراه با پیش‌نمایش و برگشت، کاربر واقعی به تفکیک رله، MSS clamp، حجم و ظرفیت، جدا نگه داشتن برندها. |
-| **DNS** | رکوردهای Cloudflare به تفکیک لوکیشن و برند، جابه‌جایی و برگرداندن، ثبت همهٔ تغییرها. |
-| **فیلترینگ ایران** | محدودسازی ترافیک حجیم، سیاه‌چالهٔ ترافیک ورودی از خارج، GRE وابسته به دیتاسنتر، لیست سیاه IP، تمام شدن حجم که شبیه قطعی است. |
-| **عملیات** | تصویر سلامت، جدول مسیر داده، انتقال سرور، به‌روزرسانی و ری‌بوت امن، رسیدگی به حادثه، تیکت به میزبان. |
+| **[پنل‌ها](guides/panels/README.md)** | نصب، API، بکاپ، به‌روزرسانی، رفع مشکل و انتقال کاربر. 3x-ui، x-ui، PasarGuard، Marzban، Marzneshin، Remnawave، Hiddify، S-UI، Rebecca، GoGuard، WGDashboard، wg-easy، MikroTik، Xboard، V2Board، SSPanel، OpenVPN، SoftEther و بیشتر. |
+| **[تونل‌ها و رله‌ها](guides/tunnels/README.md)** | کانفیگ هر دو سر و انتخاب بر پایهٔ اندازه‌گیری. DNAT، GRE، IPIP، SIT، VXLAN، Backhaul، BackPack، rathole، FRP، GOST، Paqet، WireGuard، wstunnel، Chisel، SSH، DaggerConnect و بیشتر. |
+| **[روش‌های مستقیم](guides/direct/README.md)** | اتصال بدون رله: Reality، XHTTP و WebSocket پشت CDN، Hysteria2، TUIC، Trojan، Shadowsocks، WireGuard، AmneziaWG، OpenVPN، L2TP، IKEv2، SSTP، SSH، Workers، WARP و قانون‌های مسیریابی. |
+| **[برنامه‌های کاربر](guides/clients/README.md)** | کدام برنامه برای کدام گوشی، لینک‌های ورود خودکار، قالب و هدر ساب، و جواب آماده برای مشتری. Happ، Hiddify، v2rayNG، v2rayN، Streisand، V2Box، Throne، sing-box، خانوادهٔ Clash، WireGuard و بیشتر. |
+| **[دیداس و امنیت](guides/security/README.md)** | تشخیص حمله از شلوغی شب، محدودیت برای هر مبدأ بدون قطع کردن اپراتورهای موبایل، SSH فقط با کلید و با برگشت خودکار، نفوذ، لو رفتن رمز و تیکت abuse. |
+| **[سرورها](guides/server/README.md)** | دستورهای روزمره، ابزارهایی که ارزش نصب دارند، بکاپی که واقعاً برمی‌گردد، پایشی که به دست شما می‌رسد، ظرفیت، سهمیه، به‌روزرسانی امن، جابه‌جایی و کنار گذاشتن سرور. |
+
+این‌ها هم داخلش هست: [Cloudflare و DNS](references/cloudflare.md)، [گیمینگ و DNS هوشمند](references/gaming-and-dns.md)، [وصل کردن ربات فروش به پنل](references/bot-panel-integration.md)، و [۱۱۳ حادثهٔ واقعی](references/incidents.md) با توضیح این که هر کدام چطور پیدا شد.
+
+<a id="countries"></a>
+
+## کشور به کشور
+
+فیلترینگ در هر کشور، اپراتور و ماه فرق دارد. برای همین هر کشور صفحهٔ جدا و تاریخ‌دار خودش را دارد و ایجنت را به همان می‌فرستد.
+
+|  | چه چیزی بسته است و از کجا بفهمیم | رله و سرور ورودی | پنل و ابزار رایج آنجا | جواب آمادهٔ پشتیبانی |
+| --- | --- | --- | --- | --- |
+| **ایران** | [فیلترینگ در ایران](references/iran-filtering.md) | [انتخاب تونل](guides/tunnels/README.md) | [پنل‌ها](guides/panels/README.md) | [فارسی](guides/clients/support-playbook.md) |
+| **روسیه** | [TSPU، لیست سفید، قطع بعد از ۱۶ کیلوبایت](references/russia-filtering.md) | [سرور ورودی روسیه](guides/tunnels/russia-entry-relays.md) | [ابزارهای روسی‌زبان](guides/panels/russian-ecosystem.md) | [روسی](guides/clients/support-playbook-ru.md) |
+| **چین** | [GFW، مسیر اپراتورها، CN2 و IEPL](references/china-filtering.md) | [ورودی چین و هنگ‌کنگ](guides/tunnels/china-relays.md) | [Xboard و V2Board](guides/panels/xboard-v2board.md), [SSPanel](guides/panels/sspanel-uim.md), [بیشتر](guides/panels/chinese-ecosystem.md) | [چینی](guides/clients/support-playbook-zh.md) |
+| **جاهای دیگر** | [ترکیه، پاکستان، خلیج فارس، هند و بیشتر](references/filtering-worldwide.md) | [انتخاب تونل](guides/tunnels/README.md) | [پروژه‌های کلاسیک خودمیزبان](guides/panels/self-hosted-classics.md) | [فارسی و انگلیسی](guides/clients/support-playbook.md) |
+
+<a id="symptoms"></a>
+
+## شروع از نشانهٔ مشکل
+
+| شما می‌گویید | ایجنت از این‌جا شروع می‌کند |
+| --- | --- |
+| «یک لوکیشن کند یا قطع است» | [تونل گیرکرده، مسیر مرده، تقسیم وزنی](references/tunnels.md) |
+| «هر چه از یک رله می‌گذرد قطع است» | [اول سهمیه، بعد مسیر بین‌الملل، بعد تونل](references/capacity.md) |
+| «یک مشتری وصل نمی‌شود» | [راهنمای پشتیبانی](guides/clients/support-playbook.md) |
+| «ساب به‌روز نمی‌شود» | [ساب‌ها](guides/clients/subscriptions.md) |
+| «ربات نمی‌تواند کاربر بسازد یا تمدید کند» | [اتصال ربات و پنل](references/bot-panel-integration.md) |
+| «زیر حمله‌ایم؟» | [راهنمای دیداس](guides/security/ddos.md) |
+| «هک شدیم» یا تیکت abuse | [رسیدگی به حادثه](guides/security/incident-response.md) |
+| «باید سروری را جابه‌جا کنم یا از نو بسازم» | [چرخهٔ عمر نود](references/node-lifecycle.md) |
 
 ## چطور کار می‌کند
 
 <p align="center">
-  <img src="./assets/readme/how-it-works.svg" width="100%" alt="کاربران با یک نام DNS به رلهٔ ایران می‌رسند، رله از راه تونل به خروجی خارج می‌فرستد، و خروجی را یک پنل مدیریت می‌کند. VPNOpsNyx هر لایه را می‌سنجد و بدون تأیید اپراتور چیزی را تغییر نمی‌دهد">
+  <img src="./assets/readme/how-it-works.svg" width="100%" alt="کاربران با یک نام DNS به رلهٔ داخل کشور می‌رسند، رله از راه تونل به خروجی خارج می‌فرستد و یک پنل خروجی را مدیریت می‌کند. VPNOpsNyx هر لایه را می‌سنجد و بدون تأیید اپراتور چیزی را تغییر نمی‌دهد">
 </p>
 
-- **بایت را بسنج، نه کد وضعیت را.** هر مسیر با مقدار دیتایی که واقعاً می‌رسد تست می‌شود (یک صفحهٔ کامل، نه فقط `HTTP 200`)، از پروب‌هایی در دیتاسنتر دیگر. رله‌ای که خودش را تست کند چیزی را ثابت نمی‌کند.
-- **پیش از هر تغییر DNS، دو پروب.** یک نقطهٔ تست ممکن است خودش خراب باشد. اسکیل فقط وقتی کاربران را جابه‌جا می‌کند که دو پروب داخل کشور هم‌نظر باشند.
-- **اول روی پورت آزمایشی، بعد سوییچ.** تونل تازه کنار تونل فعلی ساخته و سنجیده می‌شود. پورت اصلی فقط بعد از قبولی مسیر تازه جابه‌جا می‌شود و مسیر قدیمی برای برگشت سر جایش می‌ماند.
-- **تا تأیید شما، فقط خواندن.** ایجنت هیچ رمز، کلید، توکن تونل یا لینک سابی را چاپ یا ذخیره نمی‌کند و راه برگشت هر تغییرش را ثبت می‌کند.
+- **بایت را بسنج، نه کد وضعیت را.** معیار هر مسیر مقدار دیتایی است که می‌رسد، از پروب‌هایی در دیتاسنتر دیگر. رله‌ای که خودش را تست کند چیزی را ثابت نمی‌کند.
+- **یک تست حکم نیست.** لوکیشنی که روی سه خروجی تقسیم شده، با یک خروجی مرده هم از هر سه تست دو تا را قبول می‌شود. اسکریپت‌ها هر تست را تکرار می‌کنند و نسبت را نشان می‌دهند.
+- **پیش از هر تغییر DNS، دو پروب،** و پشت هر لوکیشن دست‌کم دو رلهٔ سالم.
+- **اول روی پورت آزمایشی، بعد جابه‌جایی.** مسیر قدیمی برای برگشت سر جایش می‌ماند.
+- **تا تأیید شما، فقط خواندن.** ایجنت هیچ رمزی را چاپ یا ذخیره نمی‌کند و راه برگشت هر تغییر را ثبت می‌کند.
+
+## اسکریپت‌ها
+
+ابزارهای کوچک و خوانا در [`scripts/`](scripts/README.md). بالای هر کدام نوشته چه چیزی را تغییر می‌دهد و چطور برمی‌گردد.
+
+| اسکریپت | به چه سؤالی جواب می‌دهد |
+| --- | --- |
+| [`relay/data_matrix.sh`](scripts/relay/data_matrix.sh) | آیا هر رله به هر لوکیشن دیتا می‌رساند؟ |
+| [`relay/split_legs.sh`](scripts/relay/split_legs.sh) | کدام خروجیِ پشت یک لوکیشن تقسیم‌شده مرده است؟ |
+| [`node/ddos_triage.sh`](scripts/node/ddos_triage.sh) | این حمله است؟ از کجا؟ |
+| [`node/edge_guard.sh`](scripts/node/edge_guard.sh) | محدودیت برای هر مبدأ: اول فقط شمردن، بعد اجرا با برگشت خودکار، بعد دائمی کردن. |
+| [`node/security_audit.sh`](scripts/node/security_audit.sh) | چه چیزی روی این سرور باز، قدیمی یا برای همه خواندنی است؟ |
+| [`node/ssh_harden.sh`](scripts/node/ssh_harden.sh) | SSH فقط با کلید، که اگر خودتان را بیرون بیندازید خودش برمی‌گردد. |
 
 <details>
-<summary><b>درس‌های میدانی، اکتبر ۲۰۲۶</b></summary>
-
-درس‌های ناشناس‌شده و `operator-observed` از ناوگانی با دو برند و چند دیتاسنتر رلهٔ ایرانی:
-
-۱. **لینک دائمی GRE بین رله و خروجی.** GRE ساده به‌همراه DNAT جایی که DNAT مستقیم و xDi شکست خوردند کاربر را رد کرد؛ تقریباً CPU مصرف نمی‌کند و محدودیت تعداد لینک برای هر خروجی ندارد، ولی بعضی دیتاسنترها آن را می‌بندند. `scripts/relay/greunit.sh` و `references/tunnels.md` بخش ۱۶.<br>
-۲. **رله‌ای که IP تازه می‌گیرد، رلهٔ تازه است.** روی رنج جدید GRE و TCP حجیم از کار افتاد و فقط xDi که خروجی شماره می‌گیرد کار کرد، بعد آن هم مرد. همهٔ روش‌ها را دوباره بسنجید و چنین رله‌ای را هرگز تنها رلهٔ یک لوکیشن نکنید. `references/tunnels.md` بخش ۱۷.<br>
-۳. **هر خروجی فقط یک لینک xDi شماره‌گیر، دوباره تأیید شد.** لینک دوم روی چهار خروجی اولین تست را رد کرد و چند دقیقه بعد مرد. خروجی مشترک بین دو برند هم در مجموع فقط یک لینک شماره‌گیر دارد. `references/tunnels.md` بخش ۱۵.<br>
-۴. **رلهٔ xDi را پشت دامنهٔ پنل و ساب نگذارید.** خواندن کار کرد ولی بدنهٔ `POST`/`PUT` حدود ۱۶ دقیقه گیر کرد و تمدیدهای ربات شکست خورد. از هر آدرس دامنه یک `POST` تست کنید. `references/pasarguard.md` بخش ۱۶.<br>
-۵. **لینک مرده هم CPU می‌خورد.** به محض قطعی قطعی، دو طرف آن را خاموش کنید.<br>
-۶. **ورودهای ناموفق پنل را زیر نظر بگیرید و آگاهانه مسدود کنید.** `scripts/panel/auth_failures.sh`، `scripts/panel/blocklist.sh` و `references/pasarguard.md` بخش ۱۷.<br>
-۷. **جدایی برندها را هم در DNS و هم روی رله‌ها بررسی کنید.** `scripts/local/dns_brand_audit.sh` برای رکوردها و `scripts/relay/forward_audit.sh` برای پورت‌های فورواردشده.<br>
-۸. **دامنهٔ ساب را از همهٔ آدرس‌هایش و با دانلود واقعی تست کنید.** IP مستقیم پنل ورود را جواب داد ولی دانلود ۲۰۰ کیلوبایتی از بیشتر دیتاسنترهای داخل ایران گیر کرد. `scripts/relay/panel_path_check.sh` و `references/pasarguard.md` بخش ۱۶.<br>
-۹. **هیچ‌وقت همهٔ رکوردهای یک دامنه را پاک نکنید.** DNSها جواب «وجود ندارد» را تا ۳۰ دقیقه نگه می‌دارند. `references/cloudflare.md`.<br>
-۱۰. **اینباندی که در هیچ گروهی نیست به هیچ کاربری نمی‌رسد.** `scripts/panel/inbound_groups.py`، و ساختن اینباند، هاست و گروه تونل با API در `references/pasarguard.md` بخش ۱۸.<br>
-۱۱. **رنج IP رله‌ها با هم فرق دارد، ترافیک تمام می‌شود، و خروجی ممکن است آپلود محدود داشته باشد.** وقتی رنج تازه در همهٔ تست‌ها شکست خورد رنج دیگری بخواهید؛ وقتی رله فقط از داخل ایران جواب می‌دهد، ترافیکش را چک کنید. `references/tunnels.md` بخش ۱۷ و `references/iran-filtering.md` بخش ۵.<br>
-۱۲. **دو سرویس روی یک پورت ۴۴۳** با روتر SNI در nginx: `references/tunnels.md` بخش ۱۸.<br>
-۱۳. **هیچ رله‌ای را با تست از یک نقطه برندارید.** اتصال خود اپراتور قطع شده بود، در حالی که حدود ۱۵۰۰ کاربر بی‌دردسر روی همان رله بودند. از دو پروب داخل کشور و از سمت خروجی تأیید بگیرید. `references/cloudflare.md` بخش ۴.<br>
-۱۴. **در ایران پنل را پشت پروکسی Cloudflare نگذارید.** DNSهای داخلی نام‌های پروکسی‌شده را به دو آدرس کند می‌فرستادند. پورت پنل را روی رله‌های GRE بگذارید، برای نام گواهی بگیرید، بعد پروکسی را خاموش کنید. `references/pasarguard.md` بخش ۲۰.<br>
-۱۵. **استخر اتصال دیتابیس PasarGuard را بزرگ کنید.** مقدار پیش‌فرض ۵+۵ خطاهای تصادفی پنل می‌ساخت؛ ۲۰+۴۰ و ساختن دوبارهٔ کانتینر درستش کرد. `references/pasarguard.md` بخش ۱۹.<br>
-۱۶. **خروجی محدودشده را اول روی پورت آزمایشی منتقل کنید.** بعد از تست، DNAT همان رله را به سرور تازه برگردانید و conntrack را پاک نکنید؛ کاربران بدون قطعی منتقل می‌شوند. `references/node-lifecycle.md` بخش ۱۲.
-۱۷. **فقط آدرس‌هایی که تست POST را رد می‌کنند در دامنهٔ پنل بمانند.** یک رله بدنهٔ خرید و تمدید را هم با xDi و هم با GRE گیر انداخت و یک هفته بعد کس دیگری دوباره اضافه‌اش کرد. `scripts/relay/panel_path_check.sh` و `references/pasarguard.md` بخش ۱۶.
-۱۸. **بعد از هر نود تازه، گروه اینباندها را بررسی کنید.** دو خروجی تازه هاست و DNS داشتند ولی گروه نداشتند. `scripts/panel/inbound_groups.py`.
-۱۹. **ربات در خارج، پنل در ایران:** پراکسی رمزدار روی رلهٔ داخلی‌ای که اتصال از خارج را قبول می‌کند، فقط برای IP ربات. `scripts/relay/bot_panel_proxy.sh`.
-۲۰. **بعد از ریستارت یک خروجی، پورت‌هایش را چک کنید، نه وضعیت پنل را.** دو نود ۱.۵ ساعت «وصل» نشان داده می‌شدند در حالی که Xray خاموش بود؛ ذخیرهٔ دوبارهٔ نود درستش کرد. `references/pasarguard.md` بخش ۱۲.
-۲۱. **لینک‌های xDi را یکی‌یکی به رله اضافه کنید.** چند لینک هم‌زمان باعث شد ظرف ۲۰ دقیقه ICMP از خارج به رله بسته شود و همهٔ لینک‌های xDi آن رله از کار بیفتند. `references/tunnels.md` بخش ۱۵.
-۲۲. **تونل GRE را از هر دو طرف پینگ کنید.** یک تونل از طرف خارج جواب می‌داد ولی از طرف رله نه، و همهٔ پورت‌های روی آن بسته بود؛ ریستارت واحد GRE روی رله درستش کرد. `references/tunnels.md` بخش ۱۶.
-۲۳. **به‌جای وضعیت پنل، گوش‌دادن پورت روی خروجی را چک کنید.** یک نود بدون هیچ ریستارتی «وصل» نشان داده می‌شد در حالی که هسته‌اش خاموش بود. `scripts/local/listener_check.sh` و `references/pasarguard.md` بخش ۱۲.
-
-جزئیات بیشتر در [docs/field-observations-2026-10.md](docs/field-observations-2026-10.md).
-
-</details>
-
-<details>
-<summary><b>داخل مخزن چه هست</b></summary>
+<summary><b>داخل مخزن چیست</b></summary>
 
 | مسیر | محتوا |
 | --- | --- |
-| [`SKILL.md`](SKILL.md) | نقطهٔ ورود ایجنت: قوانین ایمنی، روند عیب‌یابی، ارجاع به مراجع. |
-| [`scripts/`](scripts/README.md) | اسکریپت‌های آزموده در میدان: کاربر واقعی هر رله، سلامت، جدول تست xDi، DNAT بازبینی‌شده، لینک GRE، ویرایش نود و گواهی PasarGuard، DNS در Cloudflare و بررسی جدایی برندها. |
-| [`references/`](references/README.md) | معماری، پنل‌ها، تونل‌ها، Cloudflare، حادثه‌ها، ظرفیت، فیلترینگ ایران، چرخهٔ عمر نود. |
-| [`guides/panels/`](guides/panels/README.md) · [`guides/tunnels/`](guides/tunnels/README.md) | راهنمای عملیاتی هر پنل و هر خانوادهٔ تونل. |
-| [`registries/`](registries/) | فهرست JSON پنل‌ها، coreها، تونل‌ها، ابزارها و ریپازیتوری‌های بررسی‌شدهٔ کامیونیتی. |
-| [`docs/`](docs/) | دستورهای نصب، دستورهای شبکه، راهنمای اکوسیستم، ثبت منابع، مشاهدات میدانی، نگهداری و شرایط انتشار. |
+| [`SKILL.md`](SKILL.md) | نقطهٔ ورود ایجنت: قواعد ایمنی، جدول نشانه‌ها، مسیریابی. |
+| [`guides/`](guides/) | راهنماها: [پنل‌ها](guides/panels/README.md)، [تونل‌ها](guides/tunnels/README.md)، [روش‌های مستقیم](guides/direct/README.md)، [برنامه‌های کاربر](guides/clients/README.md)، [امنیت](guides/security/README.md)، [سرورها](guides/server/README.md). |
+| [`references/`](references/README.md) | معماری، حادثه‌ها، ظرفیت، فیلترینگ، Cloudflare، چرخهٔ عمر نود، درون PasarGuard، ربات‌ها، گیمینگ و DNS. |
+| [`scripts/`](scripts/README.md) | ابزارهای آزموده در میدان؛ اول آن‌هایی که فقط می‌خوانند. |
+| [`registries/`](registries/) | فهرست JSON پنل‌ها، هسته‌ها، تونل‌ها، برنامه‌ها و ابزارها. |
+| [`docs/`](docs/) | روش نصب و شبکه، دفتر منابع، مشاهدات ماهانهٔ میدانی، نگهداری. |
 | [`templates/fleet-inventory.example.md`](templates/fleet-inventory.example.md) | قالب فهرست خصوصی سرورها. نسخهٔ پرشده را هرگز commit نکنید. |
-| `metadata.json` · `agents/openai.yaml` | متادیتای بسته برای محیط‌های غیر Claude و برای Codex. |
-| `.github/workflows/` | بررسی ساختار، JSON، لینک‌ها، الگوهای اطلاعات محرمانه و بازبینی ماهانهٔ منابع. |
 
 </details>
 
 <details>
-<summary><b>پرسش‌ها</b></summary>
+<summary><b>سؤال‌ها</b></summary>
 
-**ایجنت خودسرانه سرورهایم را تغییر می‌دهد؟** نه. تا شما یک تغییر مشخص را تأیید نکنید فقط می‌خواند، و هر تغییر همراه راه برگشتش است. DNS، دیتابیس پنل، سابسکریپشن‌ها و رمزها هرگز بدون تأیید شما دست نمی‌خورند.
+**ایجنت خودسر سرورهایم را تغییر می‌دهد؟** نه. تا وقتی یک تغییر مشخص را تأیید نکنید فقط می‌خواند، و هر تغییر راه برگشت دارد.
 
-**در مخزن IP، کلید یا لینک ساب هست؟** نه. هیچ اطلاعات محرمانه، رمز، توکن API، کلید خصوصی یا فهرست سرور واقعی در آن نیست و CI هر commit را برای الگوهای اطلاعات محرمانه می‌گردد. فهرست سرورهای خودتان را خصوصی نگه دارید.
+**داخل مخزن IP، کلید یا لینک ساب هست؟** نه. CI هر commit را که آدرس عمومی سرور، کلید خصوصی یا توکن داشته باشد رد می‌کند. فهرست سرورهایتان را خصوصی نگه دارید.
 
-**اجرای دستورهای نصب امن است؟** فقط دستورهایی که با منبع عمومی اصلی تطبیق داده شده‌اند `verified` هستند. نصب‌کننده‌های شخص ثالث و اسکریپت‌های کامیونیتی همین‌طور برچسب می‌خورند و مثل اجرای کد از راه دور با آن‌ها رفتار می‌شود: ایجنت پیش از اجرا بازبینی‌شان می‌کند.
+**اجرای دستورهای نصب امن است؟** دستورهایی که با منبع اصلی تطبیق داده شده‌اند تاریخ بررسی دارند. نصب‌کننده‌های متفرقه برچسب دارند و ایجنت پیش از اجرا آن‌ها را می‌خواند.
 
-**با چه ایجنت‌هایی کار می‌کند؟** Claude Code و Codex بدون تنظیم اضافه. هر ایجنتی که Markdown بخواند و دستور شل اجرا کند، از راه `SKILL.md` می‌تواند از آن استفاده کند.
+**همه چیز روی سرور واقعی تست شده؟** نه. یادداشت‌های `operator-observed` از ناوگان‌های واقعی آمده‌اند، `(verify)` یعنی نتوانستیم تأییدش کنیم، و [جدول رسمی آزمایشگاه](docs/lab-and-benchmark-program.md) هنوز اجرا نشده است.
+
+**با کدام ایجنت‌ها کار می‌کند؟** Claude Code و Codex بدون تنظیم اضافه، و هر ایجنتی که Markdown بخواند و دستور شل اجرا کند.
 
 </details>
 
 ## کامیونیتی
 
-VPNOpsNyx روی کار عمومی نگه‌دارندگانی بنا شده که ابزارهای VPN، پراکسی، مسیریابی و ضدسانسور را باز نگه می‌دارند. ریپازیتوری‌های آن‌ها پایهٔ فهرست کامیونیتی و بازبینی منابع بوده است:
+VPNOpsNyx روی کار عمومی کسانی بنا شده که ابزارهای VPN، پراکسی، مسیریابی و ضدسانسور را باز نگه می‌دارند، در ایران، روسیه، چین و همه جای دنیا.
 
-[erfjabplus](https://github.com/erfjabplus) · [AsanFillter](https://github.com/AsanFillter) · [rezazoom](https://github.com/rezazoom) · [azavaxhuman](https://github.com/azavaxhuman) · [ircfspace](https://github.com/ircfspace) · [primeZdev](https://github.com/primeZdev) · [ppouria](https://github.com/ppouria) · [MHSanaei](https://github.com/MHSanaei)
+**پرکاربرد میان اپراتورهای فارسی‌زبان:** erfjabplus · [AsanFillter](https://github.com/AsanFillter) · [rezazoom](https://github.com/rezazoom) · [azavaxhuman](https://github.com/azavaxhuman) · [ircfspace](https://github.com/ircfspace) · [primeZdev](https://github.com/primeZdev) · [ppouria](https://github.com/ppouria) · [MHSanaei](https://github.com/MHSanaei) · [Azumi67](https://github.com/Azumi67) · [PasarGuard](https://github.com/PasarGuard) · [vpaneladmin](https://github.com/vpaneladmin) · [Gozargah](https://github.com/Gozargah) · [marzneshin](https://github.com/marzneshin) · [hiddify](https://github.com/hiddify) · [alireza0](https://github.com/alireza0) · [Musixal](https://github.com/Musixal) · [behzadea12](https://github.com/behzadea12) · [opiran-club](https://github.com/opiran-club) · [itsFLoKi](https://github.com/itsFLoKi) · [AminMGMT](https://github.com/AminMGMT)
 
-و پنل‌ها، تونل‌ها و ابزارهایی که در سراسر پروژه به آن‌ها ارجاع شده:
+**پروژه‌ها و پژوهش جهانی:** [XTLS](https://github.com/XTLS) · [SagerNet](https://github.com/SagerNet) · [v2fly](https://github.com/v2fly) · [MetaCubeX](https://github.com/MetaCubeX) · [HyNetworks](https://github.com/HyNetworks) · [shadowsocks](https://github.com/shadowsocks) · [klzgrad](https://github.com/klzgrad) · [WireGuard](https://github.com/WireGuard) · [amnezia-vpn](https://github.com/amnezia-vpn) · [OpenVPN](https://github.com/OpenVPN) · [strongswan](https://github.com/strongswan) · [libreswan](https://github.com/libreswan) · [OutlineFoundation](https://github.com/OutlineFoundation) · [hwdsl2](https://github.com/hwdsl2) · [Nyr](https://github.com/Nyr) · [angristan](https://github.com/angristan) · [pivpn](https://github.com/pivpn) · [trailofbits](https://github.com/trailofbits) · [wg-easy](https://github.com/wg-easy) · [WGDashboard](https://github.com/WGDashboard) · [juanfont](https://github.com/juanfont) · [netbirdio](https://github.com/netbirdio) · [slackhq](https://github.com/slackhq) · [net4people](https://github.com/net4people) · [ooni](https://github.com/ooni) · [citizenlab](https://github.com/citizenlab) · [gfw-report](https://github.com/gfw-report) · [censoredplanet](https://github.com/censoredplanet) · [RIPE-NCC](https://github.com/RIPE-NCC) · [refraction-networking](https://github.com/refraction-networking) · [water-transports](https://github.com/water-transports) · [Psiphon-Labs](https://github.com/Psiphon-Labs) · [Psiphon-Inc](https://github.com/Psiphon-Inc) · [tladesignz](https://github.com/tladesignz) · [erebe](https://github.com/erebe) · [cbeuw](https://github.com/cbeuw) · [mullvad](https://github.com/mullvad) · [passteque](https://github.com/passteque) · [2dust](https://github.com/2dust) · [wgtunnel](https://github.com/wgtunnel)
 
-[Azumi67](https://github.com/Azumi67) · [PasarGuard](https://github.com/PasarGuard) · [vpaneladmin](https://github.com/vpaneladmin) · [Gozargah](https://github.com/Gozargah) · [marzneshin](https://github.com/marzneshin) · [hiddify](https://github.com/hiddify) · [remnawave](https://github.com/remnawave) · [alireza0](https://github.com/alireza0) · [Musixal](https://github.com/Musixal) · [behzadea12](https://github.com/behzadea12) · [opiran-club](https://github.com/opiran-club) · [itsFLoKi](https://github.com/itsFLoKi) · [AminMGMT](https://github.com/AminMGMT)
+**پرکاربرد میان اپراتورهای روسی‌زبان:** [bol-van](https://github.com/bol-van) · [Flowseal](https://github.com/Flowseal) · [ValdikSS](https://github.com/ValdikSS) · [hufrea](https://github.com/hufrea) · [romanvht](https://github.com/romanvht) · [nfqws](https://github.com/nfqws) · [runetfreedom](https://github.com/runetfreedom) · [1andrevich](https://github.com/1andrevich) · [hydraponique](https://github.com/hydraponique) · [hxehex](https://github.com/hxehex) · [C24Be](https://github.com/C24Be) · [itdoginfo](https://github.com/itdoginfo) · [podkop-net](https://github.com/podkop-net) · [Slava-Shchipunov](https://github.com/Slava-Shchipunov) · [jameszeroX](https://github.com/jameszeroX) · [zxc-rv](https://github.com/zxc-rv) · [hoaxisr](https://github.com/hoaxisr) · [Ground-Zerro](https://github.com/Ground-Zerro) · [timbrs](https://github.com/timbrs) · [hyperion-cs](https://github.com/hyperion-cs) · [Runnin4ik](https://github.com/Runnin4ik) · [MarkSinD](https://github.com/MarkSinD) · [LowderPlay](https://github.com/LowderPlay) · [xtclovver](https://github.com/xtclovver) · [remnawave](https://github.com/remnawave) · [eGamesAPI](https://github.com/eGamesAPI) · [DigneZzZ](https://github.com/DigneZzZ) · [distillium](https://github.com/distillium) · [legiz-ru](https://github.com/legiz-ru) · [remnashop](https://github.com/remnashop) · [BEDOLAGA-DEV](https://github.com/BEDOLAGA-DEV) · [kutovoys](https://github.com/kutovoys) · [bivlked](https://github.com/bivlked) · [r-slashslash](https://github.com/r-slashslash)
 
-آمدن نام در این فهرست قدردانی و ذکر منبع است، نه تأیید امنیتی. یادداشت‌های هر ریپازیتوری در [docs/community-review.md](docs/community-review.md) است.
+**پرکاربرد میان اپراتورهای چینی‌زبان:** [anytls](https://github.com/anytls) · [ihciah](https://github.com/ihciah) · [enfein](https://github.com/enfein) · [juicity](https://github.com/juicity) · [Itsusinn](https://github.com/Itsusinn) · [daeuniverse](https://github.com/daeuniverse) · [cedar2025](https://github.com/cedar2025) · [wyx2685](https://github.com/wyx2685) · [Anankke](https://github.com/Anankke) · [perfect-panel](https://github.com/perfect-panel) · [ProxyPanel](https://github.com/ProxyPanel) · [clash-verge-rev](https://github.com/clash-verge-rev) · [concord-net](https://github.com/concord-net) · [GUI-for-Cores](https://github.com/GUI-for-Cores) · [vernesong](https://github.com/vernesong) · [Openwrt-Passwall](https://github.com/Openwrt-Passwall) · [immortalwrt](https://github.com/immortalwrt) · [nikkinikki-org](https://github.com/nikkinikki-org) · [juewuy](https://github.com/juewuy) · [sub-store-org](https://github.com/sub-store-org) · [Loyalsoldier](https://github.com/Loyalsoldier) · [ACL4SSR](https://github.com/ACL4SSR) · [gaoyifan](https://github.com/gaoyifan) · [felixonmars](https://github.com/felixonmars) · [SukkaW](https://github.com/SukkaW) · [pymumu](https://github.com/pymumu) · [fscarmen](https://github.com/fscarmen) · [mack-a](https://github.com/mack-a) · [233boy](https://github.com/233boy) · [nxtrace](https://github.com/nxtrace) · [go-gost](https://github.com/go-gost) · [zhboner](https://github.com/zhboner)
+
+آمدن نام در این فهرست قدردانی و ذکر منبع است، نه تأیید امنیتی. دربارهٔ ملیت کسی هم چیزی نمی‌گوید. فهرست کامل با ریپازیتوری‌ها در [registries/community.json](registries/community.json) و یادداشت‌ها در [docs/community-review.md](docs/community-review.md) است.
 
 ## مشارکت
 
-پنل‌ها و تونل‌های تازه، مراحل نصب تأییدشده، راه‌های برگشت امن‌تر، موارد عیب‌یابی، اصلاح منابع و ترجمه همه خوش‌آمدند. مخزن را fork کنید، تغییر را روی یک branch با لینک منابع معتبر انجام دهید و یک pull request به `nyxon-tech/vpnopsnyx` باز کنید. پیش از آن [CONTRIBUTING.md](CONTRIBUTING.md) را بخوانید و هرگز رمز، کلید خصوصی، لینک ساب، IP سرورهای واقعی یا اطلاعات کاربران را نگذارید.
+پنل، تونل و برنامهٔ تازه، مرحلهٔ نصب تأییدشده، راه برگشت امن‌تر، اصلاح منبع و ترجمه را با روی باز می‌پذیریم. یک pull request با لینک منبع معتبر به `nyxon-tech/vpnopsnyx` بفرستید. اول [CONTRIBUTING.md](CONTRIBUTING.md) را بخوانید و هرگز رمز، لینک ساب، IP واقعی یا دادهٔ کاربر را داخلش نگذارید.
 
-مجوز MIT. غیررسمی است و به هیچ پنل، تونل یا پروژهٔ VPN که مستند می‌کند وابسته نیست.
+مجوز MIT. پروژه‌ای غیررسمی است و به هیچ پنل، تونل یا پروژهٔ VPN که معرفی می‌کند وابسته نیست. بنر یک نشست نمونه را نشان می‌دهد، نه یک ناوگان واقعی.
 
 <p align="center">
-  <a href="https://github.com/nyxon-tech"><img src="./assets/readme/made-by-nyxon.svg" width="250" alt="Made by Nyxon"></a>
+  <a href="https://nyxon.tech/fa/work/vpnopsnyx"><img src="./assets/readme/made-by-nyxon.svg" width="250" alt="Made by Nyxon"></a>
 </p>

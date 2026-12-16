@@ -1,17 +1,21 @@
 <p align="center">
-  <img src="./assets/readme/hero.png" width="100%" alt="VPNOpsNyx в сессии агента: матрица путей реле–выход, измеренная доставленными байтами, состояние панелей двух брендов и изменение DNS, ожидающее одобрения оператора">
+  <a href="https://nyxon.tech/en/work/vpnopsnyx"><img src="./assets/readme/banner-ru.svg" width="100%" alt="VPNOpsNyx: навык, с которым ИИ-агенты ведут парк VPN. Пример сеанса: релеи в Иране, России и Китае проверяются на шести выходах, найдены путь с потерями и мёртвая ветвь, изменение DNS ждёт одобрения"></a>
 </p>
 
 <h1 align="center">VPNOpsNyx</h1>
 
 <p align="center">
-  Навык оператора, с которым Claude, Codex и другие ИИ-агенты управляют парком VPN:<br>
-  панели, ноды, туннели, реле и DNS — проверка реальными байтами и изменения только с вашего согласия.
+  Навык, с которым Claude, Codex и другие ИИ-агенты ведут парк VPN-серверов:<br>
+  панели, туннели, релеи, клиенты и серверы. Проверка реальными байтами, изменения только с вашего согласия.
+</p>
+
+<p align="center">
+  <a href="https://nyxon.tech/en/work/vpnopsnyx"><b>Страница проекта на nyxon.tech</b></a> · <a href="#install">Установка</a> · <a href="#symptoms">Начать с симптома</a> · <a href="#covers">Что внутри</a> · <a href="#countries">Иран, Россия, Китай</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/nyxon-tech/vpnopsnyx/actions/workflows/quality.yml"><img src="https://img.shields.io/github/actions/workflow/status/nyxon-tech/vpnopsnyx/quality.yml?branch=main&style=flat-square&color=a8b2ff&labelColor=303345&label=checks" alt="Checks"></a>
-  <img src="https://img.shields.io/badge/version-0.6.0-a8b2ff?style=flat-square&labelColor=303345" alt="Version 0.6.0">
+  <img src="https://img.shields.io/badge/version-1.0.0-a8b2ff?style=flat-square&labelColor=303345" alt="Version 1.0.0">
   <img src="https://img.shields.io/badge/Claude%20%C2%B7%20Codex%20%C2%B7%20any%20agent-a8b2ff?style=flat-square&labelColor=303345" alt="Claude, Codex and any agent">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-a8b2ff?style=flat-square&labelColor=303345" alt="MIT license"></a>
 </p>
@@ -20,9 +24,11 @@
   <a href="README.md">English</a> · <a href="README.fa.md">فارسی</a> · <b>Русский</b> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-Парк VPN ломается так, что никакая страница статуса этого не покажет. Реле отвечает `200` и замирает после 15 КБ. Туннель пингуется и не пропускает ничего. Дата-центр меняет ваш IP, и все режимы, работавшие вчера, пропадают. Выход упирается в лимит 200 Мбит, и никто не замечает, пока не начнут жаловаться пользователи.
+Парк VPN ломается так, как не покажет ни одна страница статуса. Релей отвечает `200` и замирает после 15 КБ. Туннель пингуется, но ничего не передаёт. Из трёх выходов одной локации умирает один, и жалуется только треть клиентов.
 
-**VPNOpsNyx** даёт вашему ИИ-агенту тот опыт, который опытный оператор держит в голове. Агент осматривает парк, измеряет каждый путь реле–выход доставленными байтами с проб внутри страны, находит причину, предлагает исправление вместе со способом отката и ждёт вас, прежде чем трогать DNS, панель или туннель. Это не VPN, не туннель и не форк панели: это Markdown, JSON и небольшие shell-скрипты, которые может прочитать любой агент.
+**VPNOpsNyx** даёт вашему ИИ-агенту то, что опытный оператор держит в голове. Агент измеряет каждый путь доставленными байтами, находит причину, предлагает исправление вместе с откатом и ждёт вашего «да». Это не VPN, не туннель и не панель, а Markdown, JSON и небольшие скрипты, которые прочитает любой агент.
+
+<a id="install"></a>
 
 ## Установка
 
@@ -38,122 +44,137 @@ git clone https://github.com/nyxon-tech/vpnopsnyx ~/.claude/skills/vpnopsnyx
 git clone https://github.com/nyxon-tech/vpnopsnyx ~/.codex/skills/vpnopsnyx
 ```
 
-**Любой другой агент:** склонируйте репозиторий в папку навыков или плагинов агента и укажите ему [`SKILL.md`](SKILL.md). Всё остальное — обычные Markdown и JSON, их читает любая среда. См. [docs/agent-compatibility.md](docs/agent-compatibility.md).
+**Любой другой агент:** клонируйте репозиторий и укажите агенту на [`SKILL.md`](SKILL.md). Подробнее: [docs/agent-compatibility.md](docs/agent-compatibility.md). Для обновления выполните `git pull` в той же папке.
 
-Дальше просто попросите, на любом языке:
+Затем просто попросите на любом языке:
 
 ```text
-проверь все серверы обоих брендов
-панель не открывается из Ирана, найди причину
-перенеси Германию на мой новый сервер Hetzner
-убери из DNS реле, которое постоянно отваливается
-напиши тикет в дата-центр о потере пакетов
+проверь все серверы и скажи, что чувствуют мои клиенты
+Германия тормозит со вчерашнего вечера, найди причину
+по Wi-Fi работает, а через мобильный МТС нет, что изменилось?
+клиент с Happ не может подключиться, что ему ответить?
+нас сейчас не DDoS-ят?
+перенеси панель на новый сервер, не потеряв пользователей
 ```
 
-## Что он знает
+<a id="covers"></a>
+
+## Что внутри
 
 | | |
 | --- | --- |
-| **Панели** | PasarGuard, 3x-ui / Sanaei, Marzban, Marzneshin, Hiddify, Remnawave, S-UI: ноды, сертификаты, обновления, пулы соединений БД, блокировка входов. |
-| **Ядра** | Xray-core, sing-box, WireGuard, AmneziaWG, Hysteria2, TUIC, VLESS / VMess / Trojan, Shadowsocks, Reality и TLS. |
-| **Туннели** | GRE, [BackPack](https://github.com/AminMGMT/BackPack) xDi (прямой и обратный), Backhaul, Rathole, Paqet, FRP, DaggerConnect, SIT / 6to4, реле WireGuard. |
-| **Реле** | DNAT на nftables с пробным прогоном и откатом, реальные пользователи по реле, MSS clamping, квоты и ёмкость, разделение брендов. |
-| **DNS** | Записи Cloudflare по локациям и брендам, переключение и возврат, журнал каждого изменения. |
-| **Фильтрация в Иране** | Ограничение объёмного трафика, «чёрные дыры» для входящих из-за рубежа, GRE в зависимости от дата-центра, чёрные списки IP, исчерпание квоты, похожее на аварию. |
-| **Эксплуатация** | Снимки состояния, матрицы путей данных, миграции, безопасные обновления и перезагрузки, разбор инцидентов, тикеты провайдерам. |
+| **[Панели](guides/panels/README.md)** | Установка, API, резервные копии, обновление, диагностика и перенос пользователей. 3x-ui, x-ui, PasarGuard, Marzban, Marzneshin, Remnawave, Hiddify, S-UI, Rebecca, GoGuard, WGDashboard, wg-easy, Amnezia, MikroTik, Xboard, V2Board, SSPanel, OpenVPN, SoftEther и другие. |
+| **[Туннели и релеи](guides/tunnels/README.md)** | Конфигурации обеих сторон и выбор по измерениям. DNAT, GRE, IPIP, SIT, VXLAN, Backhaul, BackPack, rathole, FRP, GOST, Paqet, WireGuard, wstunnel, Chisel, SSH, DaggerConnect и другие. |
+| **[Прямые методы](guides/direct/README.md)** | Подключение без релея: Reality, XHTTP и WebSocket за CDN, Hysteria2, TUIC, Trojan, Shadowsocks, WireGuard, AmneziaWG, OpenVPN, L2TP, IKEv2, SSTP, SSH, Workers, WARP и правила маршрутизации. |
+| **[Клиенты](guides/clients/README.md)** | Какое приложение для какого телефона, ссылки импорта, форматы и заголовки подписок, готовые ответы клиентам. Happ, Hiddify, v2rayNG, v2rayN, Streisand, V2Box, Throne, sing-box, семейство Clash, WireGuard и другие. |
+| **[DDoS и безопасность](guides/security/README.md)** | Как отличить атаку от вечернего пика, ограничить источники, не отрезав мобильных операторов, перейти на SSH по ключам с автоматическим откатом, что делать при взломе, утечке секретов и жалобах abuse. |
+| **[Серверы](guides/server/README.md)** | Повседневные команды, полезные инструменты, резервные копии, которые восстанавливаются, мониторинг, ёмкость, квоты, безопасные обновления, перенос и вывод серверов. |
+
+Также внутри: [Cloudflare и DNS](references/cloudflare.md), [игры и smart DNS](references/gaming-and-dns.md), [связь ботов продаж с панелями](references/bot-panel-integration.md) и [113 реальных инцидентов](references/incidents.md) с описанием, как каждый нашли.
+
+<a id="countries"></a>
+
+## По странам
+
+Фильтрация зависит от страны, оператора и месяца. Поэтому у каждой страны своя страница с датами, и агент открывает именно её.
+
+|  | Что блокируют и как это понять | Релеи и входные серверы | Панели и инструменты | Готовые ответы поддержки |
+| --- | --- | --- | --- | --- |
+| **Россия** | [ТСПУ, белые списки, обрыв после 16 КБ](references/russia-filtering.md) | [Российские входные серверы](guides/tunnels/russia-entry-relays.md) | [Русскоязычная экосистема](guides/panels/russian-ecosystem.md) | [На русском](guides/clients/support-playbook-ru.md) |
+| **Иран** | [Фильтрация в Иране](references/iran-filtering.md) | [Выбор туннеля](guides/tunnels/README.md) | [Панели](guides/panels/README.md) | [На персидском](guides/clients/support-playbook.md) |
+| **Китай** | [GFW, маршруты операторов, CN2 и IEPL](references/china-filtering.md) | [Входы в Китае и Гонконге](guides/tunnels/china-relays.md) | [Xboard и V2Board](guides/panels/xboard-v2board.md), [SSPanel](guides/panels/sspanel-uim.md), [другие](guides/panels/chinese-ecosystem.md) | [На китайском](guides/clients/support-playbook-zh.md) |
+| **Другие страны** | [Турция, Пакистан, страны Залива, Индия и другие](references/filtering-worldwide.md) | [Выбор туннеля](guides/tunnels/README.md) | [Классические проекты для своего сервера](guides/panels/self-hosted-classics.md) | [На английском](guides/clients/support-playbook.md) |
+
+<a id="symptoms"></a>
+
+## Начать с симптома
+
+| Вы говорите | Агент начинает здесь |
+| --- | --- |
+| «локация тормозит или не работает» | [Зависшие туннели, мёртвые ветви, разделение по весам](references/tunnels.md) |
+| «всё через один релей не работает» | [Сначала квота, затем международный путь, затем туннель](references/capacity.md) |
+| «клиент не может подключиться» | [Руководство поддержки](guides/clients/support-playbook.md) |
+| «подписка не обновляется» | [Подписки](guides/clients/subscriptions.md) |
+| «бот не создаёт или не продлевает пользователей» | [Интеграция ботов и панелей](references/bot-panel-integration.md) |
+| «нас атакуют?» | [Руководство по DDoS](guides/security/ddos.md) |
+| «нас взломали» или жалоба abuse | [Реагирование на инциденты](guides/security/incident-response.md) |
+| «нужно перенести или пересобрать сервер» | [Жизненный цикл узла](references/node-lifecycle.md) |
 
 ## Как это работает
 
 <p align="center">
-  <img src="./assets/readme/how-it-works.svg" width="100%" alt="Пользователи попадают на иранское реле по имени DNS, реле передаёт трафик на зарубежный выход по туннелю, а выход управляется панелью. VPNOpsNyx измеряет каждый слой и ничего не меняет без одобрения оператора">
+  <img src="./assets/readme/how-it-works.svg" width="100%" alt="Пользователи приходят на релей внутри страны по DNS-имени, релей передаёт трафик на зарубежный выход через туннель, выходом управляет панель. VPNOpsNyx измеряет каждый слой и ничего не меняет без одобрения оператора">
 </p>
 
-- **Измеряйте байты, а не коды ответа.** Каждый путь проверяется тем, сколько данных реально пришло (полная тестовая страница, а не просто `HTTP 200`), с проб в другом дата-центре. Реле, проверяющее само себя, ничего не доказывает.
-- **Две пробы перед любым изменением DNS.** Одна точка измерения может сломаться сама по себе. Навык переводит пользователей только тогда, когда согласны две пробы внутри страны.
-- **Сначала запасной порт, потом переключение.** Новый туннель строится и измеряется рядом с рабочим; рабочий порт переносится только после того, как новый путь прошёл проверку, а старый остаётся для отката.
-- **Только чтение до вашего одобрения.** Агент никогда не печатает и не сохраняет пароли, ключи, токены туннелей и ссылки подписок и записывает, как отменить каждое изменение.
+- **Измеряйте байты, а не коды ответа.** Путь оценивается по объёму доставленных данных с проб в другом дата-центре. Релей, который проверяет сам себя, ничего не доказывает.
+- **Один тест не приговор.** Локация на трёх выходах с одной мёртвой ветвью проходит два теста из трёх. Скрипты повторяют тест и печатают долю успеха.
+- **Две пробы перед любым изменением DNS** и не меньше двух рабочих релеев за каждой локацией.
+- **Сначала запасной порт, потом переключение.** Старый путь остаётся для отката.
+- **Только чтение, пока вы не одобрите.** Агент не печатает и не хранит учётные данные и записывает, как отменить каждое изменение.
+
+## Скрипты
+
+Небольшие понятные помощники в [`scripts/`](scripts/README.md). В заголовке каждого написано, что он меняет и как это отменить.
+
+| Скрипт | На что отвечает |
+| --- | --- |
+| [`relay/data_matrix.sh`](scripts/relay/data_matrix.sh) | Доставляет ли каждый релей данные до каждой локации? |
+| [`relay/split_legs.sh`](scripts/relay/split_legs.sh) | Какой выход за разделённой локацией мёртв? |
+| [`node/ddos_triage.sh`](scripts/node/ddos_triage.sh) | Это атака? Откуда? |
+| [`node/edge_guard.sh`](scripts/node/edge_guard.sh) | Лимиты на источник: сначала подсчёт, затем включение с автоматическим откатом, затем постоянно. |
+| [`node/security_audit.sh`](scripts/node/security_audit.sh) | Что на этом сервере открыто, устарело или доступно всем на чтение? |
+| [`node/ssh_harden.sh`](scripts/node/ssh_harden.sh) | SSH только по ключам, с автоматическим откатом, если вы заперли себя снаружи. |
 
 <details>
-<summary><b>Полевые уроки, октябрь 2026</b></summary>
-
-Обезличенные наблюдения (`operator-observed`) в парке из двух брендов с несколькими иранскими дата-центрами реле:
-
-1. **Постоянные GRE-линки реле.** Обычный GRE с DNAT пропускал пользователей там, где TCP DNAT и xDi не работали, почти без нагрузки на CPU и без лимита линков на выход; некоторые дата-центры его блокируют. `scripts/relay/greunit.sh`, `references/tunnels.md` §16.
-2. **Реле с новым IP — это новое реле.** В новом диапазоне GRE и объёмный TCP перестали работать, оставался только xDi с набором со стороны выхода, затем пропал и он. Перемерьте все режимы и не делайте такое реле единственным для локации. `references/tunnels.md` §17.
-3. **Один исходящий xDi-линк на выход — подтверждено снова.** Второй линк проходил первый тест и умирал через минуты на четырёх выходах. У выхода, общего для двух брендов, один такой линк на всех. `references/tunnels.md` §15.
-4. **Не ставьте xDi-реле за домен панели и подписок.** Чтение работало, но тела `POST`/`PUT` зависали ~16 минут, и продления через бота не проходили. Проверяйте `POST` через каждый адрес. `references/pasarguard.md` §16.
-5. **Мёртвые линки продолжают есть CPU.** Отключайте их с обеих сторон сразу после подтверждения.
-6. **Следите за неудачными входами в панель и блокируйте осознанно.** `scripts/panel/auth_failures.sh`, `scripts/panel/blocklist.sh`, `references/pasarguard.md` §17.
-7. **Проверяйте разделение брендов и в DNS, и на реле.** `scripts/local/dns_brand_audit.sh` для записей, `scripts/relay/forward_audit.sh` для пробрасываемых портов.
-8. **Проверяйте домен подписок через каждый адрес и реальной загрузкой.** Прямой IP панели отвечал на вход, но загрузка 200 КБ зависала из большинства дата-центров страны. `scripts/relay/panel_path_check.sh`, `references/pasarguard.md` §16.
-9. **Не оставляйте DNS-имя пустым.** Резолверы кэшируют NXDOMAIN до 30 минут. `references/cloudflare.md`.
-10. **Inbound без группы не получает никто.** `scripts/panel/inbound_groups.py`; добавление туннельного inbound, хоста и групп через API — `references/pasarguard.md` §18.
-11. **Диапазоны IP реле различаются, квоты заканчиваются, у выходов бывает лимит исходящего канала.** Просите другой диапазон, если новый провалил все тесты; проверяйте квоту, если реле работает только изнутри страны. `references/tunnels.md` §17, `references/iran-filtering.md` §5.
-12. **Два сервиса на одном порту 443** через SNI-маршрутизатор nginx: `references/tunnels.md` §18.
-13. **Не убирайте реле по данным одной точки.** Отказало соединение самого оператора, а около 1500 пользователей спокойно работали через это реле. Подтверждайте с двух проб внутри страны и со стороны выхода. `references/cloudflare.md` §4.
-14. **В Иране держите панель вне прокси Cloudflare.** Резолверы отдавали для проксируемых имён два медленных адреса; выведите порт панели через GRE-реле, получите сертификат на имя и только потом переключайте на DNS only. `references/pasarguard.md` §20.
-15. **Увеличьте пул соединений БД в PasarGuard.** Значение по умолчанию 5+5 давало случайные сбои панели; 20+40 и пересоздание контейнера их устранили. `references/pasarguard.md` §19.
-16. **Переносите выход с ограничением сначала через запасной порт.** После проверки перенаправьте DNAT одного реле, не очищая conntrack, — пользователи перетекут без обрыва. `references/node-lifecycle.md` §12.
-17. **В домене панели — только адреса, прошедшие тест POST.** Одно реле задерживало тела заказов и продлений и через xDi, и через GRE, а через неделю его снова добавил кто-то другой. `scripts/relay/panel_path_check.sh`, `references/pasarguard.md` §16.
-18. **После каждого нового узла проверяйте группы inbound.** У двух новых выходов были хосты и DNS, но не было группы. `scripts/panel/inbound_groups.py`.
-19. **Бот за рубежом, панели внутри страны:** прокси с паролем на реле внутри страны, принимающем соединения из-за рубежа, открытый только для IP бота. `scripts/relay/bot_panel_proxy.sh`.
-20. **После перезагрузки выхода проверяйте его порты, а не панель.** Два узла 1,5 часа показывали `connected` при остановленном Xray; повторное сохранение узлов это исправило. `references/pasarguard.md` §12.
-21. **Добавляйте xDi-линки на реле по одному.** Несколько линков сразу привели к блокировке ICMP из-за рубежа за 20 минут, и все xDi-линки этого реле перестали работать. `references/tunnels.md` §15.
-22. **Пингуйте GRE-линк с обеих сторон.** Один линк отвечал со стороны выхода, но не со стороны реле, и все порты через него были закрыты; перезапуск GRE-юнита на реле это исправил. `references/tunnels.md` §16.
-23. **Проверяйте, что выход слушает порт, а не статус в панели.** Узел показывал `connected` с остановленным ядром без всякой перезагрузки. `scripts/local/listener_check.sh`, `references/pasarguard.md` §12.
-
-Подробнее в [docs/field-observations-2026-10.md](docs/field-observations-2026-10.md).
-
-</details>
-
-<details>
-<summary><b>Что лежит в репозитории</b></summary>
+<summary><b>Что в репозитории</b></summary>
 
 | Путь | Содержимое |
 | --- | --- |
-| [`SKILL.md`](SKILL.md) | Точка входа агента: правила безопасности, порядок диагностики, маршрутизация по справочникам. |
-| [`scripts/`](scripts/README.md) | Проверенные в работе скрипты: реальные пользователи по реле, состояние, матрица тестов xDi, проверенный DNAT, GRE-линки, правка нод и сертификатов PasarGuard, DNS в Cloudflare и аудит брендов. |
-| [`references/`](references/README.md) | Архитектура, панели, туннели, Cloudflare, инциденты, ёмкость, фильтрация в Иране, жизненный цикл нод. |
-| [`guides/panels/`](guides/panels/README.md) · [`guides/tunnels/`](guides/tunnels/README.md) | Руководства по каждой крупной панели и семейству туннелей. |
-| [`registries/`](registries/) | JSON-реестры панелей, ядер, туннелей, инструментов и проверенных репозиториев сообщества. |
-| [`docs/`](docs/) | Рецепты установки и сети, гид по экосистеме, журнал источников, полевые наблюдения, сопровождение и условия релиза. |
-| [`templates/fleet-inventory.example.md`](templates/fleet-inventory.example.md) | Шаблон приватной инвентаризации. Никогда не коммитьте заполненную копию. |
-| `metadata.json` · `agents/openai.yaml` | Метаданные пакета для сред кроме Claude и для Codex. |
-| `.github/workflows/` | Проверки структуры, JSON, ссылок, шаблонов секретов и ежемесячный обзор источников. |
+| [`SKILL.md`](SKILL.md) | Точка входа агента: правила безопасности, таблица симптомов, маршрутизация. |
+| [`guides/`](guides/) | Руководства: [панели](guides/panels/README.md), [туннели](guides/tunnels/README.md), [прямые методы](guides/direct/README.md), [клиенты](guides/clients/README.md), [безопасность](guides/security/README.md), [серверы](guides/server/README.md). |
+| [`references/`](references/README.md) | Архитектура, инциденты, ёмкость, фильтрация, Cloudflare, жизненный цикл узла, внутреннее устройство PasarGuard, боты, игры и DNS. |
+| [`scripts/`](scripts/README.md) | Проверенные в работе помощники, сначала только читающие. |
+| [`registries/`](registries/) | JSON-списки панелей, ядер, туннелей, клиентов и инструментов. |
+| [`docs/`](docs/) | Рецепты установки и сети, журнал источников, ежемесячные наблюдения, сопровождение. |
+| [`templates/fleet-inventory.example.md`](templates/fleet-inventory.example.md) | Шаблон приватного списка серверов. Никогда не коммитьте заполненный файл. |
 
 </details>
 
 <details>
 <summary><b>Вопросы</b></summary>
 
-**Агент будет менять мои серверы сам?** Нет. До одобрения конкретного изменения он только читает, и каждое изменение идёт вместе со способом отката. DNS, база панели, подписки и учётные данные без вашего согласия не трогаются.
+**Агент сам изменит мои серверы?** Нет. Он только читает, пока вы не одобрите конкретное изменение, и у каждого изменения есть откат.
 
-**Есть ли в репозитории IP, ключи или ссылки подписок?** Нет. В нём нет секретов, учётных данных, API-токенов, приватных ключей и реальных инвентаризаций, а CI проверяет каждый коммит на шаблоны секретов. Держите свою инвентаризацию в секрете.
+**Есть ли в репозитории IP, ключи или ссылки подписок?** Нет. CI отклоняет любой коммит с публичным адресом сервера, приватным ключом или токеном. Храните свой список серверов отдельно.
 
-**Безопасно ли запускать команды установки?** Отметку `verified` имеют только команды, сверенные с публичными первоисточниками. Сторонние установщики и скрипты сообщества помечены соответственно и считаются удалённым выполнением кода: агент просматривает их перед запуском.
+**Безопасны ли команды установки?** У команд, сверенных с первоисточником, указана дата проверки. Сторонние установщики помечены, и агент читает их перед запуском.
 
-**С какими агентами он работает?** Claude Code и Codex — сразу. Любой агент, который читает Markdown и выполняет shell-команды, может использовать его через `SKILL.md`.
+**Всё проверено на живых серверах?** Нет. Заметки `operator-observed` взяты из реальных парков, `(verify)` отмечает то, что не удалось подтвердить, а формальная [лабораторная матрица](docs/lab-and-benchmark-program.md) ещё не выполнялась.
+
+**С какими агентами работает?** Claude Code и Codex сразу, а также любой агент, который читает Markdown и выполняет команды.
 
 </details>
 
 ## Сообщество
 
-VPNOpsNyx опирается на открытую работу мейнтейнеров, которые поддерживают инструменты для VPN, прокси, маршрутизации и обхода цензуры. Их репозитории легли в основу реестра сообщества и проверки источников:
+VPNOpsNyx опирается на открытую работу людей, которые поддерживают инструменты для VPN, прокси, маршрутизации и обхода цензуры в России, Иране, Китае и по всему миру.
 
-[erfjabplus](https://github.com/erfjabplus) · [AsanFillter](https://github.com/AsanFillter) · [rezazoom](https://github.com/rezazoom) · [azavaxhuman](https://github.com/azavaxhuman) · [ircfspace](https://github.com/ircfspace) · [primeZdev](https://github.com/primeZdev) · [ppouria](https://github.com/ppouria) · [MHSanaei](https://github.com/MHSanaei)
+**Популярно у русскоязычных операторов:** [bol-van](https://github.com/bol-van) · [Flowseal](https://github.com/Flowseal) · [ValdikSS](https://github.com/ValdikSS) · [hufrea](https://github.com/hufrea) · [romanvht](https://github.com/romanvht) · [nfqws](https://github.com/nfqws) · [runetfreedom](https://github.com/runetfreedom) · [1andrevich](https://github.com/1andrevich) · [hydraponique](https://github.com/hydraponique) · [hxehex](https://github.com/hxehex) · [C24Be](https://github.com/C24Be) · [itdoginfo](https://github.com/itdoginfo) · [podkop-net](https://github.com/podkop-net) · [Slava-Shchipunov](https://github.com/Slava-Shchipunov) · [jameszeroX](https://github.com/jameszeroX) · [zxc-rv](https://github.com/zxc-rv) · [hoaxisr](https://github.com/hoaxisr) · [Ground-Zerro](https://github.com/Ground-Zerro) · [timbrs](https://github.com/timbrs) · [hyperion-cs](https://github.com/hyperion-cs) · [Runnin4ik](https://github.com/Runnin4ik) · [MarkSinD](https://github.com/MarkSinD) · [LowderPlay](https://github.com/LowderPlay) · [xtclovver](https://github.com/xtclovver) · [remnawave](https://github.com/remnawave) · [eGamesAPI](https://github.com/eGamesAPI) · [DigneZzZ](https://github.com/DigneZzZ) · [distillium](https://github.com/distillium) · [legiz-ru](https://github.com/legiz-ru) · [remnashop](https://github.com/remnashop) · [BEDOLAGA-DEV](https://github.com/BEDOLAGA-DEV) · [kutovoys](https://github.com/kutovoys) · [bivlked](https://github.com/bivlked) · [r-slashslash](https://github.com/r-slashslash)
 
-А также панели, туннели и инструменты, на которые ссылается проект:
+**Международные проекты и исследования:** [XTLS](https://github.com/XTLS) · [SagerNet](https://github.com/SagerNet) · [v2fly](https://github.com/v2fly) · [MetaCubeX](https://github.com/MetaCubeX) · [HyNetworks](https://github.com/HyNetworks) · [shadowsocks](https://github.com/shadowsocks) · [klzgrad](https://github.com/klzgrad) · [WireGuard](https://github.com/WireGuard) · [amnezia-vpn](https://github.com/amnezia-vpn) · [OpenVPN](https://github.com/OpenVPN) · [strongswan](https://github.com/strongswan) · [libreswan](https://github.com/libreswan) · [OutlineFoundation](https://github.com/OutlineFoundation) · [hwdsl2](https://github.com/hwdsl2) · [Nyr](https://github.com/Nyr) · [angristan](https://github.com/angristan) · [pivpn](https://github.com/pivpn) · [trailofbits](https://github.com/trailofbits) · [wg-easy](https://github.com/wg-easy) · [WGDashboard](https://github.com/WGDashboard) · [juanfont](https://github.com/juanfont) · [netbirdio](https://github.com/netbirdio) · [slackhq](https://github.com/slackhq) · [net4people](https://github.com/net4people) · [ooni](https://github.com/ooni) · [citizenlab](https://github.com/citizenlab) · [gfw-report](https://github.com/gfw-report) · [censoredplanet](https://github.com/censoredplanet) · [RIPE-NCC](https://github.com/RIPE-NCC) · [refraction-networking](https://github.com/refraction-networking) · [water-transports](https://github.com/water-transports) · [Psiphon-Labs](https://github.com/Psiphon-Labs) · [Psiphon-Inc](https://github.com/Psiphon-Inc) · [tladesignz](https://github.com/tladesignz) · [erebe](https://github.com/erebe) · [cbeuw](https://github.com/cbeuw) · [mullvad](https://github.com/mullvad) · [passteque](https://github.com/passteque) · [2dust](https://github.com/2dust) · [wgtunnel](https://github.com/wgtunnel)
 
-[Azumi67](https://github.com/Azumi67) · [PasarGuard](https://github.com/PasarGuard) · [vpaneladmin](https://github.com/vpaneladmin) · [Gozargah](https://github.com/Gozargah) · [marzneshin](https://github.com/marzneshin) · [hiddify](https://github.com/hiddify) · [remnawave](https://github.com/remnawave) · [alireza0](https://github.com/alireza0) · [Musixal](https://github.com/Musixal) · [behzadea12](https://github.com/behzadea12) · [opiran-club](https://github.com/opiran-club) · [itsFLoKi](https://github.com/itsFLoKi) · [AminMGMT](https://github.com/AminMGMT)
+**Популярно у персоязычных операторов:** erfjabplus · [AsanFillter](https://github.com/AsanFillter) · [rezazoom](https://github.com/rezazoom) · [azavaxhuman](https://github.com/azavaxhuman) · [ircfspace](https://github.com/ircfspace) · [primeZdev](https://github.com/primeZdev) · [ppouria](https://github.com/ppouria) · [MHSanaei](https://github.com/MHSanaei) · [Azumi67](https://github.com/Azumi67) · [PasarGuard](https://github.com/PasarGuard) · [vpaneladmin](https://github.com/vpaneladmin) · [Gozargah](https://github.com/Gozargah) · [marzneshin](https://github.com/marzneshin) · [hiddify](https://github.com/hiddify) · [alireza0](https://github.com/alireza0) · [Musixal](https://github.com/Musixal) · [behzadea12](https://github.com/behzadea12) · [opiran-club](https://github.com/opiran-club) · [itsFLoKi](https://github.com/itsFLoKi) · [AminMGMT](https://github.com/AminMGMT)
 
-Упоминание — это благодарность и указание источника, а не оценка безопасности. Заметки по каждому репозиторию — в [docs/community-review.md](docs/community-review.md).
+**Популярно у китаеязычных операторов:** [anytls](https://github.com/anytls) · [ihciah](https://github.com/ihciah) · [enfein](https://github.com/enfein) · [juicity](https://github.com/juicity) · [Itsusinn](https://github.com/Itsusinn) · [daeuniverse](https://github.com/daeuniverse) · [cedar2025](https://github.com/cedar2025) · [wyx2685](https://github.com/wyx2685) · [Anankke](https://github.com/Anankke) · [perfect-panel](https://github.com/perfect-panel) · [ProxyPanel](https://github.com/ProxyPanel) · [clash-verge-rev](https://github.com/clash-verge-rev) · [concord-net](https://github.com/concord-net) · [GUI-for-Cores](https://github.com/GUI-for-Cores) · [vernesong](https://github.com/vernesong) · [Openwrt-Passwall](https://github.com/Openwrt-Passwall) · [immortalwrt](https://github.com/immortalwrt) · [nikkinikki-org](https://github.com/nikkinikki-org) · [juewuy](https://github.com/juewuy) · [sub-store-org](https://github.com/sub-store-org) · [Loyalsoldier](https://github.com/Loyalsoldier) · [ACL4SSR](https://github.com/ACL4SSR) · [gaoyifan](https://github.com/gaoyifan) · [felixonmars](https://github.com/felixonmars) · [SukkaW](https://github.com/SukkaW) · [pymumu](https://github.com/pymumu) · [fscarmen](https://github.com/fscarmen) · [mack-a](https://github.com/mack-a) · [233boy](https://github.com/233boy) · [nxtrace](https://github.com/nxtrace) · [go-gost](https://github.com/go-gost) · [zhboner](https://github.com/zhboner)
+
+Упоминание означает благодарность и указание источника. Это не оценка безопасности и не сведения о чьей-либо национальности. Полный список с репозиториями: [registries/community.json](registries/community.json), заметки: [docs/community-review.md](docs/community-review.md).
 
 ## Участие
 
-Приветствуются новые панели и туннели, проверенные шаги установки, более безопасные откаты, случаи диагностики, исправления источников и переводы. Сделайте форк, внесите изменение в отдельной ветке со ссылками на авторитетные источники и откройте pull request в `nyxon-tech/vpnopsnyx`. Сначала прочитайте [CONTRIBUTING.md](CONTRIBUTING.md) и никогда не добавляйте учётные данные, приватные ключи, ссылки подписок, реальные IP или данные пользователей.
+Приветствуются новые панели, туннели и клиенты, проверенные шаги установки, более безопасные откаты, исправления источников и переводы. Откройте pull request в `nyxon-tech/vpnopsnyx` со ссылками на авторитетные источники. Сначала прочитайте [CONTRIBUTING.md](CONTRIBUTING.md) и никогда не добавляйте учётные данные, ссылки подписок, реальные IP или данные пользователей.
 
-Лицензия MIT. Неофициальный проект, не связан ни с одной панелью, туннелем или VPN-проектом, которые он описывает.
+Лицензия MIT. Неофициальный проект, не связан ни с одной панелью, туннелем или VPN-проектом, которые он описывает. На баннере показан пример сеанса, а не реальный парк.
 
 <p align="center">
-  <a href="https://github.com/nyxon-tech"><img src="./assets/readme/made-by-nyxon.svg" width="250" alt="Made by Nyxon"></a>
+  <a href="https://nyxon.tech/en/work/vpnopsnyx"><img src="./assets/readme/made-by-nyxon.svg" width="250" alt="Made by Nyxon"></a>
 </p>

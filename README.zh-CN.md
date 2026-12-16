@@ -1,17 +1,21 @@
 <p align="center">
-  <img src="./assets/readme/hero.png" width="100%" alt="VPNOpsNyx 的一次智能体会话：以实际送达字节测量的中继到出口数据路径矩阵、两个品牌的面板健康状况，以及一项等待运维人员批准的 DNS 变更">
+  <a href="https://nyxon.tech/en/work/vpnopsnyx"><img src="./assets/readme/banner-zh.svg" width="100%" alt="VPNOpsNyx：让 AI 智能体运维 VPN 集群的技能。示例会话测试伊朗、俄罗斯和中国的中继到六个出口的连通性，发现一条丢包线路和一个失效分支，并在修改 DNS 前等待批准"></a>
 </p>
 
 <h1 align="center">VPNOpsNyx</h1>
 
 <p align="center">
-  让 Claude、Codex 和其他 AI 智能体运维 VPN 集群的运维技能：<br>
-  面板、节点、隧道、中继和 DNS，用真实字节验证，只在你批准后才改动。
+  让 Claude、Codex 和其他 AI 智能体运维 VPN 集群的技能：<br>
+  面板、隧道、中继、客户端和服务器。用真实字节检验，只有你同意才会改动。
+</p>
+
+<p align="center">
+  <a href="https://nyxon.tech/en/work/vpnopsnyx"><b>nyxon.tech 项目主页</b></a> · <a href="#install">安装</a> · <a href="#symptoms">从症状开始</a> · <a href="#covers">涵盖内容</a> · <a href="#countries">中国、俄罗斯、伊朗</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/nyxon-tech/vpnopsnyx/actions/workflows/quality.yml"><img src="https://img.shields.io/github/actions/workflow/status/nyxon-tech/vpnopsnyx/quality.yml?branch=main&style=flat-square&color=a8b2ff&labelColor=303345&label=checks" alt="Checks"></a>
-  <img src="https://img.shields.io/badge/version-0.6.0-a8b2ff?style=flat-square&labelColor=303345" alt="Version 0.6.0">
+  <img src="https://img.shields.io/badge/version-1.0.0-a8b2ff?style=flat-square&labelColor=303345" alt="Version 1.0.0">
   <img src="https://img.shields.io/badge/Claude%20%C2%B7%20Codex%20%C2%B7%20any%20agent-a8b2ff?style=flat-square&labelColor=303345" alt="Claude, Codex and any agent">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-a8b2ff?style=flat-square&labelColor=303345" alt="MIT license"></a>
 </p>
@@ -20,9 +24,11 @@
   <a href="README.md">English</a> · <a href="README.fa.md">فارسی</a> · <a href="README.ru.md">Русский</a> · <b>简体中文</b>
 </p>
 
-VPN 集群出故障的方式，状态页永远看不出来。中继返回 `200`，传了 15 KB 就卡住。隧道能 ping 通，却一点数据也不走。机房换了你的 IP，昨天还能用的方式全部失效。某个出口被限速到 200 Mbit，直到用户投诉才有人发现。
+VPN 集群的故障往往不会出现在状态页上。中继返回 `200`，却在 15 KB 之后卡住。隧道能 ping 通，却传不了数据。一个地区背后的三个出口坏了一个，只有三分之一的客户来投诉。
 
-**VPNOpsNyx** 把资深运维人员脑子里的经验交给你的 AI 智能体。智能体会检查整个集群，从国内探针用实际送达的字节测量每一条中继到出口的路径，找出原因，给出带回滚方法的修复方案，并在动 DNS、面板或隧道之前等你确认。它不是 VPN、不是隧道，也不是面板的分支：它是任何智能体都能读取的 Markdown、JSON 和小型 shell 脚本。
+**VPNOpsNyx** 把资深运维人员脑中的经验交给你的 AI 智能体。它用实际送达的字节测量每条路径，找出原因，给出修复方案和回滚办法，然后等你点头。它不是 VPN，不是隧道，也不是面板，而是任何智能体都能读取的 Markdown、JSON 和小脚本。
+
+<a id="install"></a>
 
 ## 安装
 
@@ -38,122 +44,137 @@ git clone https://github.com/nyxon-tech/vpnopsnyx ~/.claude/skills/vpnopsnyx
 git clone https://github.com/nyxon-tech/vpnopsnyx ~/.codex/skills/vpnopsnyx
 ```
 
-**其他智能体：** 把仓库克隆到智能体的技能或插件目录，并让它读取 [`SKILL.md`](SKILL.md)。其余内容都是普通的 Markdown 和 JSON，任何运行环境都能读取。参见 [docs/agent-compatibility.md](docs/agent-compatibility.md)。
+**其他智能体：** 克隆仓库，让智能体读取 [`SKILL.md`](SKILL.md)。参见 [docs/agent-compatibility.md](docs/agent-compatibility.md)。更新时在同一目录运行 `git pull`。
 
-然后直接提要求，用任何语言都可以：
+然后用任何语言直接提问：
 
 ```text
-检查两个品牌的所有服务器
-面板在伊朗打不开，找出原因
-把德国迁到我新的 Hetzner 服务器
-把总是掉线的中继从 DNS 里移除
-给机房写一份关于丢包的工单
+检查所有服务器，告诉我客户现在的实际体验
+德国从昨晚开始变慢，找出原因
+晚高峰香港入口丢包，是线路问题还是服务器问题？
+有客户用 Happ 连不上，我该怎么回复？
+我们现在是不是被 DDoS 了？
+把面板迁到新服务器，不能丢用户
 ```
 
-## 它懂什么
+<a id="covers"></a>
+
+## 涵盖内容
 
 | | |
 | --- | --- |
-| **面板** | PasarGuard、3x-ui / Sanaei、Marzban、Marzneshin、Hiddify、Remnawave、S-UI：节点、证书、升级、数据库连接池、登录封禁。 |
-| **内核** | Xray-core、sing-box、WireGuard、AmneziaWG、Hysteria2、TUIC、VLESS / VMess / Trojan、Shadowsocks、Reality 与 TLS。 |
-| **隧道** | GRE、[BackPack](https://github.com/AminMGMT/BackPack) xDi（正向与反向）、Backhaul、Rathole、Paqet、FRP、DaggerConnect、SIT / 6to4、WireGuard 中继。 |
-| **中继** | 带演练和回滚的 nftables DNAT、按中继统计真实用户、MSS clamping、流量配额与容量、品牌隔离。 |
-| **DNS** | 按位置和品牌管理 Cloudflare 记录，故障切换与恢复，每次变更都有记录。 |
-| **伊朗过滤** | 大流量限速、境外入站黑洞、因机房而异的 GRE、IP 黑名单、看起来像故障的流量配额耗尽。 |
-| **运维** | 健康快照、数据路径矩阵、迁移、安全升级与重启、事件排查、向服务商提交工单。 |
+| **[面板](guides/panels/README.md)** | 安装、API、备份、升级、排障和用户迁移。Xboard、V2Board、SSPanel、PPanel、3x-ui、x-ui、S-UI、Remnawave、Marzban、PasarGuard、Hiddify、WGDashboard、wg-easy、MikroTik、OpenVPN、SoftEther 等。 |
+| **[隧道与中继](guides/tunnels/README.md)** | 两端的配置，以及按实测结果选择。DNAT、GRE、IPIP、SIT、VXLAN、Backhaul、BackPack、rathole、FRP、GOST、Paqet、WireGuard、wstunnel、Chisel、SSH、DaggerConnect 等。 |
+| **[直连方式](guides/direct/README.md)** | 不经中继的连接：Reality、CDN 后的 XHTTP 与 WebSocket、Hysteria2、TUIC、Trojan、Shadowsocks、WireGuard、AmneziaWG、OpenVPN、L2TP、IKEv2、SSTP、SSH、Workers、WARP 和路由规则。 |
+| **[客户端](guides/clients/README.md)** | 什么手机用什么应用、导入链接、订阅格式与响应头，以及可直接发给客户的答复。Happ、Hiddify、v2rayNG、v2rayN、Streisand、V2Box、Throne、sing-box、Clash 系列、WireGuard 等。 |
+| **[DDoS 与安全](guides/security/README.md)** | 区分攻击和晚高峰，按来源限速而不误伤移动运营商，带自动撤销的纯密钥 SSH，以及入侵、密钥泄露和滥用投诉的处理。 |
+| **[服务器](guides/server/README.md)** | 日常命令、值得安装的工具、真正能恢复的备份、能送达的监控告警、容量、流量配额、安全升级、服务器迁移与下线。 |
+
+还包括：[Cloudflare 与 DNS](references/cloudflare.md)、[游戏与智能 DNS](references/gaming-and-dns.md)、[销售机器人与面板对接](references/bot-panel-integration.md)，以及 [113 起真实故障](references/incidents.md)和各自的排查过程。
+
+<a id="countries"></a>
+
+## 按国家查看
+
+不同国家、运营商和月份的封锁情况各不相同，因此每个国家都有单独的、标明日期的页面，智能体会打开对应的那一页。
+
+|  | 封锁了什么，如何判断 | 中继与入口服务器 | 当地常用面板与工具 | 现成的客服回复 |
+| --- | --- | --- | --- | --- |
+| **中国** | [GFW、运营商线路、CN2 与 IEPL](references/china-filtering.md) | [大陆与香港入口](guides/tunnels/china-relays.md) | [Xboard 与 V2Board](guides/panels/xboard-v2board.md), [SSPanel](guides/panels/sspanel-uim.md), [更多](guides/panels/chinese-ecosystem.md) | [中文](guides/clients/support-playbook-zh.md) |
+| **俄罗斯** | [TSPU、白名单、16 KB 后中断](references/russia-filtering.md) | [俄罗斯入口服务器](guides/tunnels/russia-entry-relays.md) | [俄语生态](guides/panels/russian-ecosystem.md) | [俄语](guides/clients/support-playbook-ru.md) |
+| **伊朗** | [伊朗的网络过滤](references/iran-filtering.md) | [选择隧道](guides/tunnels/README.md) | [面板](guides/panels/README.md) | [波斯语](guides/clients/support-playbook.md) |
+| **其他国家** | [土耳其、巴基斯坦、海湾国家、印度等](references/filtering-worldwide.md) | [选择隧道](guides/tunnels/README.md) | [经典自建项目](guides/panels/self-hosted-classics.md) | [英语](guides/clients/support-playbook.md) |
+
+<a id="symptoms"></a>
+
+## 从症状开始
+
+| 你说 | 智能体从这里开始 |
+| --- | --- |
+| “某个地区很慢或断了” | [卡死的隧道、失效的分支、按权重分流](references/tunnels.md) |
+| “经过某个中继的全断了” | [先查配额，再查国际链路，最后查隧道](references/capacity.md) |
+| “客户连不上” | [客服手册](guides/clients/support-playbook.md) |
+| “订阅无法更新” | [订阅](guides/clients/subscriptions.md) |
+| “机器人无法创建或续期用户” | [机器人与面板对接](references/bot-panel-integration.md) |
+| “我们被攻击了吗？” | [DDoS 手册](guides/security/ddos.md) |
+| “我们被入侵了”或收到滥用投诉 | [事件响应](guides/security/incident-response.md) |
+| “要迁移或重装服务器” | [节点生命周期](references/node-lifecycle.md) |
 
 ## 工作原理
 
 <p align="center">
-  <img src="./assets/readme/how-it-works.svg" width="100%" alt="用户通过 DNS 名称到达伊朗中继，中继经隧道转发到境外出口，出口由面板管理。VPNOpsNyx 测量每一层，未经运维人员批准不做任何改动">
+  <img src="./assets/readme/how-it-works.svg" width="100%" alt="用户通过 DNS 名称到达境内中继，中继经隧道转发到境外出口，出口由面板管理。VPNOpsNyx 测量每一层，未经运维人员批准不做任何改动">
 </p>
 
-- **测字节，不测状态码。** 每条路径都按实际到达的数据量来测试（完整的测试页面，而不只是 `HTTP 200`），并且从另一个机房的探针发起。中继自己测自己什么也证明不了。
-- **改 DNS 前要有两个探针。** 单一测量点本身就可能出问题。只有两个国内探针结论一致时，技能才会调度用户。
-- **先用备用端口测试，再切换。** 新隧道在现有隧道旁边建立并测量；新路径通过后才迁移正式端口，旧路径保留以便回滚。
-- **你批准之前只读。** 智能体从不打印或保存密码、密钥、隧道令牌和订阅链接，并记录如何撤销它做的每一项改动。
+- **测量字节，而不是状态码。** 从另一数据中心的探针出发，以实际送达的数据量判断路径。中继自己测自己说明不了问题。
+- **一次测试不是结论。** 分到三个出口的地区即使坏了一个分支，三次测试也能过两次。脚本会重复测试并给出成功率。
+- **修改 DNS 前先用两个探针确认，** 每个地区背后至少保留两个可用中继。
+- **先在备用端口测试，再切换。** 旧路径保留用于回滚。
+- **未经批准只读。** 智能体不会打印或保存凭据，并记录每项改动的撤销方法。
+
+## 脚本
+
+[`scripts/`](scripts/README.md) 中的小工具简短易读。每个文件开头都写明它会改什么、如何撤销。
+
+| 脚本 | 回答什么问题 |
+| --- | --- |
+| [`relay/data_matrix.sh`](scripts/relay/data_matrix.sh) | 每个中继都能把数据送到每个地区吗？ |
+| [`relay/split_legs.sh`](scripts/relay/split_legs.sh) | 分流地区背后哪个出口坏了？ |
+| [`node/ddos_triage.sh`](scripts/node/ddos_triage.sh) | 这是攻击吗？来自哪里？ |
+| [`node/edge_guard.sh`](scripts/node/edge_guard.sh) | 按来源限速：先只计数，再启用并自动撤销，最后永久保留。 |
+| [`node/security_audit.sh`](scripts/node/security_audit.sh) | 这台服务器上有什么是开放的、过时的或人人可读的？ |
+| [`node/ssh_harden.sh`](scripts/node/ssh_harden.sh) | 纯密钥 SSH，万一把自己锁在外面会自动撤销。 |
 
 <details>
-<summary><b>现场经验，2026 年 10 月</b></summary>
-
-来自一个双品牌、多个伊朗中继机房的运维现场，已脱敏，均为 `operator-observed`：
-
-1. **持久化 GRE 中继链路。** 在 TCP DNAT 和 xDi 都失败的路径上，普通 GRE 加 DNAT 仍能承载用户，几乎不占 CPU，且每个出口没有链路数量限制；但部分机房会封锁 GRE。`scripts/relay/greunit.sh`，`references/tunnels.md` §16。
-2. **换了 IP 的中继要当作新中继。** 新网段上 GRE 和大流量 TCP 失效，只有出口主动拨号的 xDi 可用，之后连它也失效。需重新测量所有方式，且不要让这类中继成为某个位置的唯一中继。`references/tunnels.md` §17。
-3. **每个出口只能有一条主动拨号的 xDi 链路（再次确认）。** 四个出口上的第二条链路首测通过，几分钟后失效。两个品牌共用的出口合计也只有一条。`references/tunnels.md` §15。
-4. **不要把 xDi 中继放到面板和订阅域名后面。** 读取正常，但 `POST`/`PUT` 请求体卡住约 16 分钟，导致机器人续费失败。请对域名的每个地址测试一次 `POST`。`references/pasarguard.md` §16。
-5. **失效链路仍然消耗 CPU。** 确认失效后立即在两端停用。
-6. **监控面板登录失败并有依据地封禁。** `scripts/panel/auth_failures.sh`、`scripts/panel/blocklist.sh`、`references/pasarguard.md` §17。
-7. **在 DNS 和中继两侧都检查品牌隔离。** 记录用 `scripts/local/dns_brand_audit.sh`，转发端口用 `scripts/relay/forward_audit.sh`。
-8. **通过每个地址并用真实下载测试订阅域名。** 面板直连 IP 能响应登录，但在国内多数机房下载 200 KB 页面会卡住。`scripts/relay/panel_path_check.sh`，`references/pasarguard.md` §16。
-9. **不要让 DNS 名称没有记录。** 解析器会缓存 NXDOMAIN 最多 30 分钟。`references/cloudflare.md`。
-10. **不属于任何组的 inbound 不会下发给任何用户。** `scripts/panel/inbound_groups.py`；通过 API 添加隧道 inbound、主机和组见 `references/pasarguard.md` §18。
-11. **中继的 IP 段各不相同，流量配额会用完，出口可能限制上行。** 新 IP 段所有测试都失败时请换段；中继只在国内可达时先查配额。`references/tunnels.md` §17，`references/iran-filtering.md` §5。
-12. **一个 443 端口承载两个服务**：nginx SNI 路由，见 `references/tunnels.md` §18。
-13. **不要凭单一测量点移除中继。** 当时是运维人员自己的网络出了问题，而约 1500 名用户正在该中继上正常使用。请用两个国内探针和出口侧数据确认。`references/cloudflare.md` §4。
-14. **在伊朗不要把面板放在 Cloudflare 代理后面。** 国内解析器把被代理的名称解析到两个很慢的地址；把面板端口放到 GRE 中继上，为该名称申请证书，然后再改为仅 DNS。`references/pasarguard.md` §20。
-15. **调大 PasarGuard 的数据库连接池。** 默认的 5+5 导致面板随机出错；改为 20+40 并重建容器后恢复正常。`references/pasarguard.md` §19。
-16. **被限速的出口先用备用端口迁移。** 测试通过后改一台中继的 DNAT 目标，不要清空 conntrack，用户会无中断地迁移过去。`references/node-lifecycle.md` §12。
-17. **面板域名只保留通过 POST 测试的地址。** 某个中继无论走 xDi 还是 GRE 都会卡住下单和续费请求体，一周后又被别人加了回去。`scripts/relay/panel_path_check.sh`，`references/pasarguard.md` §16。
-18. **每新增一个节点就检查 inbound 的组。** 两个新出口有主机和 DNS，却没有组。`scripts/panel/inbound_groups.py`。
-19. **机器人在境外、面板在境内：** 在能接受境外连接的境内中继上建带密码的代理，只允许机器人 IP。`scripts/relay/bot_panel_proxy.sh`。
-20. **出口重启后检查其端口，而不是面板状态。** 两个节点在 Xray 停止的情况下显示 `connected` 达 1.5 小时；重新保存节点后恢复。`references/pasarguard.md` §12。
-21. **逐条为中继添加 xDi 链路。** 同时添加多条后，20 分钟内境外到该中继的 ICMP 被封，该中继上的所有 xDi 链路失效。`references/tunnels.md` §15。
-22. **从两端 ping GRE 链路。** 一条链路从出口端有响应、从中继端无响应，经过它的端口全部关闭；在中继上重启 GRE 单元后恢复。`references/tunnels.md` §16。
-23. **检查出口是否在监听端口，而不是面板状态。** 一个节点在没有重启的情况下显示 `connected`，但核心已停止。`scripts/local/listener_check.sh`、`references/pasarguard.md` §12。
-
-更多内容见 [docs/field-observations-2026-10.md](docs/field-observations-2026-10.md)。
-
-</details>
-
-<details>
-<summary><b>仓库里有什么</b></summary>
+<summary><b>仓库内容</b></summary>
 
 | 路径 | 内容 |
 | --- | --- |
-| [`SKILL.md`](SKILL.md) | 智能体入口：安全规则、排查流程、参考资料导航。 |
-| [`scripts/`](scripts/README.md) | 经过现场验证的脚本：按中继统计真实用户、健康检查、xDi 测试矩阵、经审核的 DNAT、GRE 链路、PasarGuard 节点与证书修改、Cloudflare DNS 与品牌审计。 |
-| [`references/`](references/README.md) | 架构、面板、隧道、Cloudflare、事件、容量、伊朗过滤、节点生命周期。 |
-| [`guides/panels/`](guides/panels/README.md) · [`guides/tunnels/`](guides/tunnels/README.md) | 各主要面板和隧道家族的运维手册。 |
-| [`registries/`](registries/) | 面板、内核、隧道、工具以及已审查社区仓库的 JSON 清单。 |
-| [`docs/`](docs/) | 安装与网络方案、生态指南、来源记录、现场观察、维护与发布条件。 |
-| [`templates/fleet-inventory.example.md`](templates/fleet-inventory.example.md) | 私有资产清单模板。切勿提交填写后的副本。 |
-| `metadata.json` · `agents/openai.yaml` | 面向非 Claude 运行环境和 Codex 的包元数据。 |
-| `.github/workflows/` | 结构、JSON、链接、密钥模式检查和每月来源审查。 |
+| [`SKILL.md`](SKILL.md) | 智能体入口：安全规则、症状表、路由。 |
+| [`guides/`](guides/) | 手册：[面板](guides/panels/README.md)、[隧道](guides/tunnels/README.md)、[直连方式](guides/direct/README.md)、[客户端](guides/clients/README.md)、[安全](guides/security/README.md)、[服务器](guides/server/README.md)。 |
+| [`references/`](references/README.md) | 架构、故障、容量、过滤、Cloudflare、节点生命周期、PasarGuard 内部机制、机器人、游戏与 DNS。 |
+| [`scripts/`](scripts/README.md) | 经过实战的小工具，只读的排在前面。 |
+| [`registries/`](registries/) | 面板、核心、隧道、客户端和工具的 JSON 清单。 |
+| [`docs/`](docs/) | 安装与网络方案、来源日志、每月现场记录、维护。 |
+| [`templates/fleet-inventory.example.md`](templates/fleet-inventory.example.md) | 私有服务器清单模板。切勿提交填写后的文件。 |
 
 </details>
 
 <details>
 <summary><b>常见问题</b></summary>
 
-**智能体会自行修改我的服务器吗？** 不会。在你批准具体改动之前它只读，每项改动都附带回滚方法。DNS、面板数据库、订阅和凭据未经你同意绝不触碰。
+**智能体会自行改动我的服务器吗？** 不会。在你批准某项具体改动之前它只读取信息，而且每项改动都有回滚办法。
 
-**仓库里有 IP、密钥或订阅链接吗？** 没有。仓库不含任何密钥、凭据、API 令牌、私钥或真实资产清单，CI 会对每次提交扫描密钥模式。请把你自己的清单保持私密。
+**仓库里有 IP、密钥或订阅链接吗？** 没有。CI 会拒绝任何含有公网服务器地址、私钥或令牌的提交。请把自己的清单保存在私有位置。
 
-**安装命令可以放心运行吗？** 只有与公开上游来源核对过的命令才标记为 `verified`。第三方安装程序和社区脚本会如实标注，并被视为远程代码执行：智能体在使用前会先审查。
+**安装命令安全吗？** 与上游来源核对过的命令标有核对日期。第三方安装脚本会注明，智能体会先阅读再使用。
 
-**支持哪些智能体？** Claude Code 和 Codex 开箱即用。任何能读取 Markdown 并执行 shell 命令的智能体都可以通过 `SKILL.md` 使用它。
+**所有内容都在真实服务器上测试过吗？** 没有。标注 `operator-observed` 的来自真实集群，`(verify)` 表示未能确认，正式的[实验矩阵](docs/lab-and-benchmark-program.md)尚未运行。
+
+**支持哪些智能体？** Claude Code 和 Codex 开箱即用，其他能读取 Markdown 并运行 shell 命令的智能体也可以。
 
 </details>
 
 ## 社区
 
-VPNOpsNyx 建立在许多维护者的公开工作之上，他们让 VPN、代理、路由和反审查工具保持开放。他们的仓库是社区清单和来源审查的基础：
+VPNOpsNyx 建立在许多维护者的公开工作之上。他们来自中文、俄语、波斯语和全球社区，让 VPN、代理、路由和反审查工具保持开放。
 
-[erfjabplus](https://github.com/erfjabplus) · [AsanFillter](https://github.com/AsanFillter) · [rezazoom](https://github.com/rezazoom) · [azavaxhuman](https://github.com/azavaxhuman) · [ircfspace](https://github.com/ircfspace) · [primeZdev](https://github.com/primeZdev) · [ppouria](https://github.com/ppouria) · [MHSanaei](https://github.com/MHSanaei)
+**中文运维者常用:** [anytls](https://github.com/anytls) · [ihciah](https://github.com/ihciah) · [enfein](https://github.com/enfein) · [juicity](https://github.com/juicity) · [Itsusinn](https://github.com/Itsusinn) · [daeuniverse](https://github.com/daeuniverse) · [cedar2025](https://github.com/cedar2025) · [wyx2685](https://github.com/wyx2685) · [Anankke](https://github.com/Anankke) · [perfect-panel](https://github.com/perfect-panel) · [ProxyPanel](https://github.com/ProxyPanel) · [clash-verge-rev](https://github.com/clash-verge-rev) · [concord-net](https://github.com/concord-net) · [GUI-for-Cores](https://github.com/GUI-for-Cores) · [vernesong](https://github.com/vernesong) · [Openwrt-Passwall](https://github.com/Openwrt-Passwall) · [immortalwrt](https://github.com/immortalwrt) · [nikkinikki-org](https://github.com/nikkinikki-org) · [juewuy](https://github.com/juewuy) · [sub-store-org](https://github.com/sub-store-org) · [Loyalsoldier](https://github.com/Loyalsoldier) · [ACL4SSR](https://github.com/ACL4SSR) · [gaoyifan](https://github.com/gaoyifan) · [felixonmars](https://github.com/felixonmars) · [SukkaW](https://github.com/SukkaW) · [pymumu](https://github.com/pymumu) · [fscarmen](https://github.com/fscarmen) · [mack-a](https://github.com/mack-a) · [233boy](https://github.com/233boy) · [nxtrace](https://github.com/nxtrace) · [go-gost](https://github.com/go-gost) · [zhboner](https://github.com/zhboner)
 
-以及本项目中引用的面板、隧道和工具：
+**全球项目与研究:** [XTLS](https://github.com/XTLS) · [SagerNet](https://github.com/SagerNet) · [v2fly](https://github.com/v2fly) · [MetaCubeX](https://github.com/MetaCubeX) · [HyNetworks](https://github.com/HyNetworks) · [shadowsocks](https://github.com/shadowsocks) · [klzgrad](https://github.com/klzgrad) · [WireGuard](https://github.com/WireGuard) · [amnezia-vpn](https://github.com/amnezia-vpn) · [OpenVPN](https://github.com/OpenVPN) · [strongswan](https://github.com/strongswan) · [libreswan](https://github.com/libreswan) · [OutlineFoundation](https://github.com/OutlineFoundation) · [hwdsl2](https://github.com/hwdsl2) · [Nyr](https://github.com/Nyr) · [angristan](https://github.com/angristan) · [pivpn](https://github.com/pivpn) · [trailofbits](https://github.com/trailofbits) · [wg-easy](https://github.com/wg-easy) · [WGDashboard](https://github.com/WGDashboard) · [juanfont](https://github.com/juanfont) · [netbirdio](https://github.com/netbirdio) · [slackhq](https://github.com/slackhq) · [net4people](https://github.com/net4people) · [ooni](https://github.com/ooni) · [citizenlab](https://github.com/citizenlab) · [gfw-report](https://github.com/gfw-report) · [censoredplanet](https://github.com/censoredplanet) · [RIPE-NCC](https://github.com/RIPE-NCC) · [refraction-networking](https://github.com/refraction-networking) · [water-transports](https://github.com/water-transports) · [Psiphon-Labs](https://github.com/Psiphon-Labs) · [Psiphon-Inc](https://github.com/Psiphon-Inc) · [tladesignz](https://github.com/tladesignz) · [erebe](https://github.com/erebe) · [cbeuw](https://github.com/cbeuw) · [mullvad](https://github.com/mullvad) · [passteque](https://github.com/passteque) · [2dust](https://github.com/2dust) · [wgtunnel](https://github.com/wgtunnel)
 
-[Azumi67](https://github.com/Azumi67) · [PasarGuard](https://github.com/PasarGuard) · [vpaneladmin](https://github.com/vpaneladmin) · [Gozargah](https://github.com/Gozargah) · [marzneshin](https://github.com/marzneshin) · [hiddify](https://github.com/hiddify) · [remnawave](https://github.com/remnawave) · [alireza0](https://github.com/alireza0) · [Musixal](https://github.com/Musixal) · [behzadea12](https://github.com/behzadea12) · [opiran-club](https://github.com/opiran-club) · [itsFLoKi](https://github.com/itsFLoKi) · [AminMGMT](https://github.com/AminMGMT)
+**波斯语运维者常用:** erfjabplus · [AsanFillter](https://github.com/AsanFillter) · [rezazoom](https://github.com/rezazoom) · [azavaxhuman](https://github.com/azavaxhuman) · [ircfspace](https://github.com/ircfspace) · [primeZdev](https://github.com/primeZdev) · [ppouria](https://github.com/ppouria) · [MHSanaei](https://github.com/MHSanaei) · [Azumi67](https://github.com/Azumi67) · [PasarGuard](https://github.com/PasarGuard) · [vpaneladmin](https://github.com/vpaneladmin) · [Gozargah](https://github.com/Gozargah) · [marzneshin](https://github.com/marzneshin) · [hiddify](https://github.com/hiddify) · [alireza0](https://github.com/alireza0) · [Musixal](https://github.com/Musixal) · [behzadea12](https://github.com/behzadea12) · [opiran-club](https://github.com/opiran-club) · [itsFLoKi](https://github.com/itsFLoKi) · [AminMGMT](https://github.com/AminMGMT)
 
-列入名单表示致谢和来源标注，而非安全背书。各仓库的说明见 [docs/community-review.md](docs/community-review.md)。
+**俄语运维者常用:** [bol-van](https://github.com/bol-van) · [Flowseal](https://github.com/Flowseal) · [ValdikSS](https://github.com/ValdikSS) · [hufrea](https://github.com/hufrea) · [romanvht](https://github.com/romanvht) · [nfqws](https://github.com/nfqws) · [runetfreedom](https://github.com/runetfreedom) · [1andrevich](https://github.com/1andrevich) · [hydraponique](https://github.com/hydraponique) · [hxehex](https://github.com/hxehex) · [C24Be](https://github.com/C24Be) · [itdoginfo](https://github.com/itdoginfo) · [podkop-net](https://github.com/podkop-net) · [Slava-Shchipunov](https://github.com/Slava-Shchipunov) · [jameszeroX](https://github.com/jameszeroX) · [zxc-rv](https://github.com/zxc-rv) · [hoaxisr](https://github.com/hoaxisr) · [Ground-Zerro](https://github.com/Ground-Zerro) · [timbrs](https://github.com/timbrs) · [hyperion-cs](https://github.com/hyperion-cs) · [Runnin4ik](https://github.com/Runnin4ik) · [MarkSinD](https://github.com/MarkSinD) · [LowderPlay](https://github.com/LowderPlay) · [xtclovver](https://github.com/xtclovver) · [remnawave](https://github.com/remnawave) · [eGamesAPI](https://github.com/eGamesAPI) · [DigneZzZ](https://github.com/DigneZzZ) · [distillium](https://github.com/distillium) · [legiz-ru](https://github.com/legiz-ru) · [remnashop](https://github.com/remnashop) · [BEDOLAGA-DEV](https://github.com/BEDOLAGA-DEV) · [kutovoys](https://github.com/kutovoys) · [bivlked](https://github.com/bivlked) · [r-slashslash](https://github.com/r-slashslash)
+
+列入名单表示致谢和标注来源，不是安全背书，也不说明任何人的国籍。完整清单见 [registries/community.json](registries/community.json)，说明见 [docs/community-review.md](docs/community-review.md)。
 
 ## 参与贡献
 
-欢迎贡献新的面板和隧道、经过验证的安装步骤、更安全的回滚方法、排障案例、来源更正和翻译。Fork 本仓库，在分支上附带权威来源链接完成修改，然后向 `nyxon-tech/vpnopsnyx` 提交 pull request。提交前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，并且切勿包含凭据、私钥、订阅链接、真实 IP 或用户数据。
+欢迎贡献新的面板、隧道和客户端、经过验证的安装步骤、更安全的回滚方法、来源更正和翻译。请附上权威来源链接，向 `nyxon-tech/vpnopsnyx` 提交 pull request。提交前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，切勿包含凭据、订阅链接、真实 IP 或用户数据。
 
-MIT 许可证。非官方项目，与其记录的任何面板、隧道或 VPN 项目均无关联。
+MIT 许可证。非官方项目，与其记录的任何面板、隧道或 VPN 项目均无关联。横幅展示的是示例会话，不是真实集群。
 
 <p align="center">
-  <a href="https://github.com/nyxon-tech"><img src="./assets/readme/made-by-nyxon.svg" width="250" alt="Made by Nyxon"></a>
+  <a href="https://nyxon.tech/en/work/vpnopsnyx"><img src="./assets/readme/made-by-nyxon.svg" width="250" alt="Made by Nyxon"></a>
 </p>
