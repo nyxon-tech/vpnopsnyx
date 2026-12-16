@@ -140,7 +140,9 @@ The names `db` and `marzneshin` are the installer's defaults. If the password wa
 | Panel cannot reach its database | Password changed in one place only. The URL in the Compose `environment` block wins over `.env` | `marzneshin logs` | Make the Compose file and the database match |
 | Node healthy, no traffic | Firewall or filtered path | Real client from Iran | [iran-filtering.md](../../references/iran-filtering.md) |
 
-## 8. Use from Iran
+## 8. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 - Panel and nodes abroad, two or more relays in Iran, relay names in the hosts. See [architecture.md](../../references/architecture.md).
 - Hysteria2 and other UDP backends often pass a quick test and then die. See the UDP row in [iran-filtering.md](../../references/iran-filtering.md#1-signature-table).

@@ -50,6 +50,8 @@ Other calls: `GET`, `PUT`, `DELETE /users/NAME`, `POST /users/NAME/toggle` and `
 - Keep your own weekly export of `list_all` (name, quota, expiry). It is your way out if the licence server is down.
 - The OpenVPN certificate authority lives on this server. Without it every customer needs a new file.
 
-## 4. Use from Iran
+## 4. Use from a filtered country
 
-Same as [openvpn.md](openvpn.md#7-use-from-iran): entry on a relay inside the country, carried to the exit through a tunnel. Check that the licence check works from the server's location before you pay.
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
+
+Same as [openvpn.md](openvpn.md#7-use-from-a-filtered-country): entry on a relay inside the country, carried to the exit through a tunnel. Check that the licence check works from the server's location before you pay.

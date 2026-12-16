@@ -155,7 +155,9 @@ ss://2022-blake3-aes-128-gcm:PERCENT_ENCODED_KEY@203.0.113.10:8388#ss2022
 | App rejects the `ss://` link | SS-2022 key with `+` `/` `=` not encoded | Look at the link | Percent-encode |
 | Old config fails: `allowInsecure` removed | New Xray core | Config | Real certificate |
 
-## 5. Use from Iran
+## 5. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 - Trojan and VMess over TLS live as long as the domain and IP live. Put them behind a CDN only with WebSocket, gRPC or XHTTP.
 - Shadowsocks belongs on the inner leg. See [../../references/architecture.md](../../references/architecture.md).

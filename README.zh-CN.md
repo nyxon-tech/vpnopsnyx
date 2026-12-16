@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://nyxon.tech/en/work/vpnopsnyx"><img src="./assets/readme/banner-zh.jpg" width="100%" alt="VPNOpsNyx 横幅：发光的隧道从几座中继塔越过黑色水面，通向远处一排出口塔"></a>
+  <a href="https://nyxon.tech/en/work/vpnopsnyx"><img src="./assets/readme/banner-zh.svg" width="100%" alt="VPNOpsNyx：让 AI 智能体运维 VPN 集群的技能。示例会话测试伊朗、俄罗斯和中国的中继到六个出口的连通性，发现一条丢包线路和一个失效分支，并在修改 DNS 前等待批准"></a>
 </p>
 
 <h1 align="center">VPNOpsNyx</h1>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://nyxon.tech/en/work/vpnopsnyx"><b>nyxon.tech 项目主页</b></a> · <a href="#install">安装</a> · <a href="#symptoms">从症状开始</a> · <a href="#covers">涵盖内容</a>
+  <a href="https://nyxon.tech/en/work/vpnopsnyx"><b>nyxon.tech 项目主页</b></a> · <a href="#install">安装</a> · <a href="#symptoms">从症状开始</a> · <a href="#covers">涵盖内容</a> · <a href="#countries">中国、俄罗斯、伊朗</a>
 </p>
 
 <p align="center">
@@ -27,10 +27,6 @@
 VPN 集群的故障往往不会出现在状态页上。中继返回 `200`，却在 15 KB 之后卡住。隧道能 ping 通，却传不了数据。一个地区背后的三个出口坏了一个，只有三分之一的客户来投诉。
 
 **VPNOpsNyx** 把资深运维人员脑中的经验交给你的 AI 智能体。它用实际送达的字节测量每条路径，找出原因，给出修复方案和回滚办法，然后等你点头。它不是 VPN，不是隧道，也不是面板，而是任何智能体都能读取的 Markdown、JSON 和小脚本。
-
-<p align="center">
-  <img src="./assets/readme/hero.png" width="100%" alt="一次智能体会话：以送达字节衡量的中继与出口矩阵、两个面板的健康状况，以及一项等待运维人员批准的 DNS 变更">
-</p>
 
 <a id="install"></a>
 
@@ -55,6 +51,7 @@ git clone https://github.com/nyxon-tech/vpnopsnyx ~/.codex/skills/vpnopsnyx
 ```text
 检查所有服务器，告诉我客户现在的实际体验
 德国从昨晚开始变慢，找出原因
+晚高峰香港入口丢包，是线路问题还是服务器问题？
 有客户用 Happ 连不上，我该怎么回复？
 我们现在是不是被 DDoS 了？
 把面板迁到新服务器，不能丢用户
@@ -64,46 +61,29 @@ git clone https://github.com/nyxon-tech/vpnopsnyx ~/.codex/skills/vpnopsnyx
 
 ## 涵盖内容
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="guides/panels/README.md"><img src="./assets/readme/card-panels.jpg" width="100%" alt="插图：控制台上的五根发光管道通向五座塔"></a>
-      <h3><a href="guides/panels/README.md">面板</a></h3>
-      安装、API、备份、升级、排障和用户迁移。3x-ui、x-ui、PasarGuard、Marzban、Marzneshin、Remnawave、Hiddify、S-UI、Rebecca、GoGuard、WGDashboard、wg-easy、MikroTik、IBSng、OpenVPN、SoftEther 等。
-    </td>
-    <td width="50%" valign="top">
-      <a href="guides/tunnels/README.md"><img src="./assets/readme/card-tunnels.jpg" width="100%" alt="插图：四种不同的发光管道跨越两座悬崖之间的深谷"></a>
-      <h3><a href="guides/tunnels/README.md">隧道与中继</a></h3>
-      两端的配置，以及按实测结果选择。DNAT、GRE、IPIP、SIT、VXLAN、Backhaul、BackPack、rathole、FRP、GOST、Paqet、WireGuard、wstunnel、Chisel、SSH、DaggerConnect 等。
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="guides/direct/README.md"><img src="./assets/readme/card-direct.jpg" width="100%" alt="插图：一条光线从小屋直达高塔"></a>
-      <h3><a href="guides/direct/README.md">直连方式</a></h3>
-      不经中继的连接：Reality、CDN 后的 XHTTP 与 WebSocket、Hysteria2、TUIC、Trojan、Shadowsocks、WireGuard、AmneziaWG、OpenVPN、L2TP、IKEv2、SSTP、SSH、Workers、WARP 和路由规则。
-    </td>
-    <td width="50%" valign="top">
-      <a href="guides/clients/README.md"><img src="./assets/readme/card-clients.jpg" width="100%" alt="插图：手机、平板和笔记本电脑接在同一根发光管道上"></a>
-      <h3><a href="guides/clients/README.md">客户端</a></h3>
-      什么手机用什么应用、导入链接、订阅格式与响应头，以及可直接发给客户的答复。Happ、Hiddify、v2rayNG、v2rayN、Streisand、V2Box、Throne、sing-box、Clash 系列、WireGuard 等。
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="guides/security/README.md"><img src="./assets/readme/card-security.jpg" width="100%" alt="插图：深色弹丸从罩着几座塔的玻璃穹顶上弹开"></a>
-      <h3><a href="guides/security/README.md">DDoS 与安全</a></h3>
-      区分攻击和晚高峰，按来源限速而不误伤移动运营商，带自动撤销的纯密钥 SSH，以及入侵、密钥泄露和滥用投诉的处理。
-    </td>
-    <td width="50%" valign="top">
-      <a href="guides/server/README.md"><img src="./assets/readme/card-servers.jpg" width="100%" alt="插图：像玩偶屋一样打开的塔，里面是整齐的服务器架"></a>
-      <h3><a href="guides/server/README.md">服务器</a></h3>
-      日常命令、值得安装的工具、真正能恢复的备份、能送达的监控告警、容量、流量配额、安全升级、服务器迁移与下线。
-    </td>
-  </tr>
-</table>
+| | |
+| --- | --- |
+| **[面板](guides/panels/README.md)** | 安装、API、备份、升级、排障和用户迁移。Xboard、V2Board、SSPanel、PPanel、3x-ui、x-ui、S-UI、Remnawave、Marzban、PasarGuard、Hiddify、WGDashboard、wg-easy、MikroTik、OpenVPN、SoftEther 等。 |
+| **[隧道与中继](guides/tunnels/README.md)** | 两端的配置，以及按实测结果选择。DNAT、GRE、IPIP、SIT、VXLAN、Backhaul、BackPack、rathole、FRP、GOST、Paqet、WireGuard、wstunnel、Chisel、SSH、DaggerConnect 等。 |
+| **[直连方式](guides/direct/README.md)** | 不经中继的连接：Reality、CDN 后的 XHTTP 与 WebSocket、Hysteria2、TUIC、Trojan、Shadowsocks、WireGuard、AmneziaWG、OpenVPN、L2TP、IKEv2、SSTP、SSH、Workers、WARP 和路由规则。 |
+| **[客户端](guides/clients/README.md)** | 什么手机用什么应用、导入链接、订阅格式与响应头，以及可直接发给客户的答复。Happ、Hiddify、v2rayNG、v2rayN、Streisand、V2Box、Throne、sing-box、Clash 系列、WireGuard 等。 |
+| **[DDoS 与安全](guides/security/README.md)** | 区分攻击和晚高峰，按来源限速而不误伤移动运营商，带自动撤销的纯密钥 SSH，以及入侵、密钥泄露和滥用投诉的处理。 |
+| **[服务器](guides/server/README.md)** | 日常命令、值得安装的工具、真正能恢复的备份、能送达的监控告警、容量、流量配额、安全升级、服务器迁移与下线。 |
 
-还包括：[伊朗的网络过滤](references/iran-filtering.md)、[Cloudflare 与 DNS](references/cloudflare.md)、[游戏与智能 DNS](references/gaming-and-dns.md)、[销售机器人与面板对接](references/bot-panel-integration.md)，以及 [113 起真实故障](references/incidents.md)和各自的排查过程。
+还包括：[Cloudflare 与 DNS](references/cloudflare.md)、[游戏与智能 DNS](references/gaming-and-dns.md)、[销售机器人与面板对接](references/bot-panel-integration.md)，以及 [113 起真实故障](references/incidents.md)和各自的排查过程。
+
+<a id="countries"></a>
+
+## 按国家查看
+
+不同国家、运营商和月份的封锁情况各不相同，因此每个国家都有单独的、标明日期的页面，智能体会打开对应的那一页。
+
+|  | 封锁了什么，如何判断 | 中继与入口服务器 | 当地常用面板与工具 | 现成的客服回复 |
+| --- | --- | --- | --- | --- |
+| **中国** | [GFW、运营商线路、CN2 与 IEPL](references/china-filtering.md) | [大陆与香港入口](guides/tunnels/china-relays.md) | [Xboard 与 V2Board](guides/panels/xboard-v2board.md), [SSPanel](guides/panels/sspanel-uim.md), [更多](guides/panels/chinese-ecosystem.md) | [中文](guides/clients/support-playbook-zh.md) |
+| **俄罗斯** | [TSPU、白名单、16 KB 后中断](references/russia-filtering.md) | [俄罗斯入口服务器](guides/tunnels/russia-entry-relays.md) | [俄语生态](guides/panels/russian-ecosystem.md) | [俄语](guides/clients/support-playbook-ru.md) |
+| **伊朗** | [伊朗的网络过滤](references/iran-filtering.md) | [选择隧道](guides/tunnels/README.md) | [面板](guides/panels/README.md) | [波斯语](guides/clients/support-playbook.md) |
+| **其他国家** | [土耳其、巴基斯坦、海湾国家、印度等](references/filtering-worldwide.md) | [选择隧道](guides/tunnels/README.md) | [经典自建项目](guides/panels/self-hosted-classics.md) | [英语](guides/clients/support-playbook.md) |
 
 <a id="symptoms"></a>
 
@@ -177,21 +157,23 @@ git clone https://github.com/nyxon-tech/vpnopsnyx ~/.codex/skills/vpnopsnyx
 
 ## 社区
 
-VPNOpsNyx 建立在许多维护者的公开工作之上，他们让 VPN、代理、路由和反审查工具保持开放。他们的仓库是社区清单和来源审查的基础：
+VPNOpsNyx 建立在许多维护者的公开工作之上。他们来自中文、俄语、波斯语和全球社区，让 VPN、代理、路由和反审查工具保持开放。
 
-erfjabplus · [AsanFillter](https://github.com/AsanFillter) · [rezazoom](https://github.com/rezazoom) · [azavaxhuman](https://github.com/azavaxhuman) · [ircfspace](https://github.com/ircfspace) · [primeZdev](https://github.com/primeZdev) · [ppouria](https://github.com/ppouria) · [MHSanaei](https://github.com/MHSanaei)
+**中文运维者常用:** [anytls](https://github.com/anytls) · [ihciah](https://github.com/ihciah) · [enfein](https://github.com/enfein) · [juicity](https://github.com/juicity) · [Itsusinn](https://github.com/Itsusinn) · [daeuniverse](https://github.com/daeuniverse) · [cedar2025](https://github.com/cedar2025) · [wyx2685](https://github.com/wyx2685) · [Anankke](https://github.com/Anankke) · [perfect-panel](https://github.com/perfect-panel) · [ProxyPanel](https://github.com/ProxyPanel) · [clash-verge-rev](https://github.com/clash-verge-rev) · [concord-net](https://github.com/concord-net) · [GUI-for-Cores](https://github.com/GUI-for-Cores) · [vernesong](https://github.com/vernesong) · [Openwrt-Passwall](https://github.com/Openwrt-Passwall) · [immortalwrt](https://github.com/immortalwrt) · [nikkinikki-org](https://github.com/nikkinikki-org) · [juewuy](https://github.com/juewuy) · [sub-store-org](https://github.com/sub-store-org) · [Loyalsoldier](https://github.com/Loyalsoldier) · [ACL4SSR](https://github.com/ACL4SSR) · [gaoyifan](https://github.com/gaoyifan) · [felixonmars](https://github.com/felixonmars) · [SukkaW](https://github.com/SukkaW) · [pymumu](https://github.com/pymumu) · [fscarmen](https://github.com/fscarmen) · [mack-a](https://github.com/mack-a) · [233boy](https://github.com/233boy) · [nxtrace](https://github.com/nxtrace) · [go-gost](https://github.com/go-gost) · [zhboner](https://github.com/zhboner)
 
-以及本项目中引用的面板、隧道和工具：
+**全球项目与研究:** [XTLS](https://github.com/XTLS) · [SagerNet](https://github.com/SagerNet) · [v2fly](https://github.com/v2fly) · [MetaCubeX](https://github.com/MetaCubeX) · [HyNetworks](https://github.com/HyNetworks) · [shadowsocks](https://github.com/shadowsocks) · [klzgrad](https://github.com/klzgrad) · [WireGuard](https://github.com/WireGuard) · [amnezia-vpn](https://github.com/amnezia-vpn) · [OpenVPN](https://github.com/OpenVPN) · [strongswan](https://github.com/strongswan) · [libreswan](https://github.com/libreswan) · [OutlineFoundation](https://github.com/OutlineFoundation) · [hwdsl2](https://github.com/hwdsl2) · [Nyr](https://github.com/Nyr) · [angristan](https://github.com/angristan) · [pivpn](https://github.com/pivpn) · [trailofbits](https://github.com/trailofbits) · [wg-easy](https://github.com/wg-easy) · [WGDashboard](https://github.com/WGDashboard) · [juanfont](https://github.com/juanfont) · [netbirdio](https://github.com/netbirdio) · [slackhq](https://github.com/slackhq) · [net4people](https://github.com/net4people) · [ooni](https://github.com/ooni) · [citizenlab](https://github.com/citizenlab) · [gfw-report](https://github.com/gfw-report) · [censoredplanet](https://github.com/censoredplanet) · [RIPE-NCC](https://github.com/RIPE-NCC) · [refraction-networking](https://github.com/refraction-networking) · [water-transports](https://github.com/water-transports) · [Psiphon-Labs](https://github.com/Psiphon-Labs) · [Psiphon-Inc](https://github.com/Psiphon-Inc) · [tladesignz](https://github.com/tladesignz) · [erebe](https://github.com/erebe) · [cbeuw](https://github.com/cbeuw) · [mullvad](https://github.com/mullvad) · [passteque](https://github.com/passteque) · [2dust](https://github.com/2dust) · [wgtunnel](https://github.com/wgtunnel)
 
-[Azumi67](https://github.com/Azumi67) · [PasarGuard](https://github.com/PasarGuard) · [vpaneladmin](https://github.com/vpaneladmin) · [Gozargah](https://github.com/Gozargah) · [marzneshin](https://github.com/marzneshin) · [hiddify](https://github.com/hiddify) · [remnawave](https://github.com/remnawave) · [alireza0](https://github.com/alireza0) · [Musixal](https://github.com/Musixal) · [behzadea12](https://github.com/behzadea12) · [opiran-club](https://github.com/opiran-club) · [itsFLoKi](https://github.com/itsFLoKi) · [AminMGMT](https://github.com/AminMGMT)
+**波斯语运维者常用:** erfjabplus · [AsanFillter](https://github.com/AsanFillter) · [rezazoom](https://github.com/rezazoom) · [azavaxhuman](https://github.com/azavaxhuman) · [ircfspace](https://github.com/ircfspace) · [primeZdev](https://github.com/primeZdev) · [ppouria](https://github.com/ppouria) · [MHSanaei](https://github.com/MHSanaei) · [Azumi67](https://github.com/Azumi67) · [PasarGuard](https://github.com/PasarGuard) · [vpaneladmin](https://github.com/vpaneladmin) · [Gozargah](https://github.com/Gozargah) · [marzneshin](https://github.com/marzneshin) · [hiddify](https://github.com/hiddify) · [alireza0](https://github.com/alireza0) · [Musixal](https://github.com/Musixal) · [behzadea12](https://github.com/behzadea12) · [opiran-club](https://github.com/opiran-club) · [itsFLoKi](https://github.com/itsFLoKi) · [AminMGMT](https://github.com/AminMGMT)
 
-列入名单表示致谢和来源标注，而非安全背书。各仓库的说明见 [docs/community-review.md](docs/community-review.md)。
+**俄语运维者常用:** [bol-van](https://github.com/bol-van) · [Flowseal](https://github.com/Flowseal) · [ValdikSS](https://github.com/ValdikSS) · [hufrea](https://github.com/hufrea) · [romanvht](https://github.com/romanvht) · [nfqws](https://github.com/nfqws) · [runetfreedom](https://github.com/runetfreedom) · [1andrevich](https://github.com/1andrevich) · [hydraponique](https://github.com/hydraponique) · [hxehex](https://github.com/hxehex) · [C24Be](https://github.com/C24Be) · [itdoginfo](https://github.com/itdoginfo) · [podkop-net](https://github.com/podkop-net) · [Slava-Shchipunov](https://github.com/Slava-Shchipunov) · [jameszeroX](https://github.com/jameszeroX) · [zxc-rv](https://github.com/zxc-rv) · [hoaxisr](https://github.com/hoaxisr) · [Ground-Zerro](https://github.com/Ground-Zerro) · [timbrs](https://github.com/timbrs) · [hyperion-cs](https://github.com/hyperion-cs) · [Runnin4ik](https://github.com/Runnin4ik) · [MarkSinD](https://github.com/MarkSinD) · [LowderPlay](https://github.com/LowderPlay) · [xtclovver](https://github.com/xtclovver) · [remnawave](https://github.com/remnawave) · [eGamesAPI](https://github.com/eGamesAPI) · [DigneZzZ](https://github.com/DigneZzZ) · [distillium](https://github.com/distillium) · [legiz-ru](https://github.com/legiz-ru) · [remnashop](https://github.com/remnashop) · [BEDOLAGA-DEV](https://github.com/BEDOLAGA-DEV) · [kutovoys](https://github.com/kutovoys) · [bivlked](https://github.com/bivlked) · [r-slashslash](https://github.com/r-slashslash)
+
+列入名单表示致谢和标注来源，不是安全背书，也不说明任何人的国籍。完整清单见 [registries/community.json](registries/community.json)，说明见 [docs/community-review.md](docs/community-review.md)。
 
 ## 参与贡献
 
 欢迎贡献新的面板、隧道和客户端、经过验证的安装步骤、更安全的回滚方法、来源更正和翻译。请附上权威来源链接，向 `nyxon-tech/vpnopsnyx` 提交 pull request。提交前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，切勿包含凭据、订阅链接、真实 IP 或用户数据。
 
-MIT 许可证。非官方项目，与其记录的任何面板、隧道或 VPN 项目均无关联。横幅和六张分区图片是 AI 生成的插图，不是真实服务器的照片。
+MIT 许可证。非官方项目，与其记录的任何面板、隧道或 VPN 项目均无关联。横幅展示的是示例会话，不是真实集群。
 
 <p align="center">
   <a href="https://nyxon.tech/en/work/vpnopsnyx"><img src="./assets/readme/made-by-nyxon.svg" width="250" alt="Made by Nyxon"></a>

@@ -1,20 +1,29 @@
 {
   "schema_version": "1.0",
-  "reviewed_at": "2026-09-27",
+  "reviewed_at": "2026-12-16",
   "source": "public GitHub user metadata and recent public repositories",
   "profiles": [
     {
       "login": "erfjabplus",
       "url": "https://github.com/erfjabplus",
-      "status": ["community", "limited-public-data", "unavailable-at-review"],
+      "status": [
+        "community",
+        "limited-public-data",
+        "unavailable-at-review"
+      ],
       "public_repos_observed": 0,
       "relevant_repositories": [],
-      "notes": ["Profile existed during the initial review and returned no public repositories; the profile URL later returned HTTP 404, so attribution is retained with unavailable-at-review status."]
+      "notes": [
+        "Profile existed during the initial review and returned no public repositories; the profile URL later returned HTTP 404, so attribution is retained with unavailable-at-review status."
+      ],
+      "region": "fa"
     },
     {
       "login": "AsanFillter",
       "url": "https://github.com/AsanFillter",
-      "status": ["community"],
+      "status": [
+        "community"
+      ],
       "relevant_repositories": [
         {
           "name": "Playit-Launcher",
@@ -36,12 +45,15 @@
           "url": "https://github.com/AsanFillter/ov-panel",
           "description": "OpenVPN client management panel."
         }
-      ]
+      ],
+      "region": "fa"
     },
     {
       "login": "rezazoom",
       "url": "https://github.com/rezazoom",
-      "status": ["community"],
+      "status": [
+        "community"
+      ],
       "relevant_repositories": [
         {
           "name": "qoqnoos-template",
@@ -63,12 +75,15 @@
           "url": "https://github.com/rezazoom/Abuse-Defender",
           "description": "Shell script for blocking abuse IP ranges."
         }
-      ]
+      ],
+      "region": "fa"
     },
     {
       "login": "azavaxhuman",
       "url": "https://github.com/azavaxhuman",
-      "status": ["community"],
+      "status": [
+        "community"
+      ],
       "relevant_repositories": [
         {
           "name": "VESSL",
@@ -100,12 +115,15 @@
           "url": "https://github.com/azavaxhuman/ocserv-users-management",
           "description": "OpenConnect server with user management panel."
         }
-      ]
+      ],
+      "region": "fa"
     },
     {
       "login": "ircfspace",
       "url": "https://github.com/ircfspace",
-      "status": ["community"],
+      "status": [
+        "community"
+      ],
       "relevant_repositories": [
         {
           "name": "cf2dns",
@@ -132,12 +150,15 @@
           "url": "https://github.com/ircfspace/iran-based",
           "description": "List of methods/services that provide Iran-originating connectivity."
         }
-      ]
+      ],
+      "region": "fa"
     },
     {
       "login": "primeZdev",
       "url": "https://github.com/primeZdev",
-      "status": ["community"],
+      "status": [
+        "community"
+      ],
       "relevant_repositories": [
         {
           "name": "ov-panel",
@@ -159,12 +180,15 @@
           "url": "https://github.com/primeZdev/Emergency-key",
           "description": "Emergency subscription link project for V2Ray configs."
         }
-      ]
+      ],
+      "region": "fa"
     },
     {
       "login": "ppouria",
       "url": "https://github.com/ppouria",
-      "status": ["community"],
+      "status": [
+        "community"
+      ],
       "relevant_repositories": [
         {
           "name": "Backuper",
@@ -191,12 +215,16 @@
           "url": "https://github.com/ppouria/marzhelp",
           "description": "Database management robot for Marzban."
         }
-      ]
+      ],
+      "region": "fa"
     },
     {
       "login": "MHSanaei",
       "url": "https://github.com/MHSanaei",
-      "status": ["community", "official-for-3x-ui"],
+      "status": [
+        "community",
+        "official-for-3x-ui"
+      ],
       "relevant_repositories": [
         {
           "name": "3x-ui",
@@ -213,7 +241,2397 @@
           "url": "https://github.com/MHSanaei/mtg-multi",
           "description": "MTProto proxy for Telegram."
         }
+      ],
+      "region": "fa"
+    },
+    {
+      "login": "Azumi67",
+      "url": "https://github.com/Azumi67",
+      "region": "fa",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [],
+      "notes": [
+        "Repositories are listed in registries/panels.json and registries/tunnels.json."
+      ]
+    },
+    {
+      "login": "PasarGuard",
+      "url": "https://github.com/PasarGuard",
+      "region": "fa",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [],
+      "notes": [
+        "Repositories are listed in registries/panels.json and registries/tunnels.json."
+      ]
+    },
+    {
+      "login": "vpaneladmin",
+      "url": "https://github.com/vpaneladmin",
+      "region": "fa",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [],
+      "notes": [
+        "Repositories are listed in registries/panels.json and registries/tunnels.json."
+      ]
+    },
+    {
+      "login": "Gozargah",
+      "url": "https://github.com/Gozargah",
+      "region": "fa",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [],
+      "notes": [
+        "Repositories are listed in registries/panels.json and registries/tunnels.json."
+      ]
+    },
+    {
+      "login": "marzneshin",
+      "url": "https://github.com/marzneshin",
+      "region": "fa",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [],
+      "notes": [
+        "Repositories are listed in registries/panels.json and registries/tunnels.json."
+      ]
+    },
+    {
+      "login": "hiddify",
+      "url": "https://github.com/hiddify",
+      "region": "fa",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [],
+      "notes": [
+        "Repositories are listed in registries/panels.json and registries/tunnels.json."
+      ]
+    },
+    {
+      "login": "alireza0",
+      "url": "https://github.com/alireza0",
+      "region": "fa",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [],
+      "notes": [
+        "Repositories are listed in registries/panels.json and registries/tunnels.json."
+      ]
+    },
+    {
+      "login": "Musixal",
+      "url": "https://github.com/Musixal",
+      "region": "fa",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [],
+      "notes": [
+        "Repositories are listed in registries/panels.json and registries/tunnels.json."
+      ]
+    },
+    {
+      "login": "behzadea12",
+      "url": "https://github.com/behzadea12",
+      "region": "fa",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [],
+      "notes": [
+        "Repositories are listed in registries/panels.json and registries/tunnels.json."
+      ]
+    },
+    {
+      "login": "opiran-club",
+      "url": "https://github.com/opiran-club",
+      "region": "fa",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [],
+      "notes": [
+        "Repositories are listed in registries/panels.json and registries/tunnels.json."
+      ]
+    },
+    {
+      "login": "itsFLoKi",
+      "url": "https://github.com/itsFLoKi",
+      "region": "fa",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [],
+      "notes": [
+        "Repositories are listed in registries/panels.json and registries/tunnels.json."
+      ]
+    },
+    {
+      "login": "AminMGMT",
+      "url": "https://github.com/AminMGMT",
+      "region": "fa",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [],
+      "notes": [
+        "Repositories are listed in registries/panels.json and registries/tunnels.json."
+      ]
+    },
+    {
+      "login": "XTLS",
+      "url": "https://github.com/XTLS",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "Xray-core",
+          "url": "https://github.com/XTLS/Xray-core",
+          "description": "Proxy core with VLESS, VMess, Trojan and Shadowsocks, REALITY and XHTTP. Most commercial panels run it."
+        },
+        {
+          "name": "REALITY",
+          "url": "https://github.com/XTLS/REALITY",
+          "description": "Server-side TLS code for the REALITY handshake, which borrows the certificate of a real site."
+        }
+      ],
+      "notes": [
+        "Area: protocol core.",
+        "Checked 2026-12-16: Xray-core last push 2026-12-16; REALITY last push 2026-12-08."
+      ]
+    },
+    {
+      "login": "SagerNet",
+      "url": "https://github.com/SagerNet",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "sing-box",
+          "url": "https://github.com/SagerNet/sing-box",
+          "description": "Proxy core and client with many protocols, TUN mode and rule-based routing."
+        }
+      ],
+      "notes": [
+        "Area: protocol core.",
+        "Checked 2026-12-16: sing-box last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "v2fly",
+      "url": "https://github.com/v2fly",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "v2ray-core",
+          "url": "https://github.com/v2fly/v2ray-core",
+          "description": "Community-maintained V2Ray core, the older relative of Xray."
+        }
+      ],
+      "notes": [
+        "Area: protocol core.",
+        "Checked 2026-12-16: v2ray-core last push 2026-12-14."
+      ]
+    },
+    {
+      "login": "MetaCubeX",
+      "url": "https://github.com/MetaCubeX",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "mihomo",
+          "url": "https://github.com/MetaCubeX/mihomo",
+          "description": "Clash-compatible core with rule groups and health checks, used by many desktop and router clients."
+        }
+      ],
+      "notes": [
+        "Area: protocol core.",
+        "Checked 2026-12-16: mihomo last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "HyNetworks",
+      "url": "https://github.com/HyNetworks",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "hysteria",
+          "url": "https://github.com/HyNetworks/hysteria",
+          "description": "Hysteria 2 server and client. QUIC-based proxy tuned for lossy links, with traffic that looks like HTTP/3."
+        }
+      ],
+      "notes": [
+        "Area: protocol core.",
+        "Checked 2026-12-16: hysteria last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "shadowsocks",
+      "url": "https://github.com/shadowsocks",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "shadowsocks-rust",
+          "url": "https://github.com/shadowsocks/shadowsocks-rust",
+          "description": "Maintained Shadowsocks server and client in Rust."
+        },
+        {
+          "name": "shadowsocks-android",
+          "url": "https://github.com/shadowsocks/shadowsocks-android",
+          "description": "Shadowsocks client for Android."
+        }
+      ],
+      "notes": [
+        "Area: protocol core.",
+        "Checked 2026-12-16: shadowsocks-rust last push 2026-12-15; shadowsocks-android last push 2026-08-09."
+      ]
+    },
+    {
+      "login": "klzgrad",
+      "url": "https://github.com/klzgrad",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "naiveproxy",
+          "url": "https://github.com/klzgrad/naiveproxy",
+          "description": "Proxy that uses the network stack of Chromium, so that its TLS and HTTP/2 traffic matches a browser."
+        }
+      ],
+      "notes": [
+        "Area: protocol core.",
+        "Checked 2026-12-16: naiveproxy last push 2026-11-01."
+      ]
+    },
+    {
+      "login": "WireGuard",
+      "url": "https://github.com/WireGuard",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "wireguard-go",
+          "url": "https://github.com/WireGuard/wireguard-go",
+          "description": "WireGuard in user space, for systems without the kernel module."
+        },
+        {
+          "name": "wireguard-tools",
+          "url": "https://github.com/WireGuard/wireguard-tools",
+          "description": "The wg and wg-quick command-line tools."
+        }
+      ],
+      "notes": [
+        "Area: protocol core.",
+        "Checked 2026-12-16: wireguard-go last push 2026-10-24; wireguard-tools last push 2026-11-10."
+      ]
+    },
+    {
+      "login": "amnezia-vpn",
+      "url": "https://github.com/amnezia-vpn",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "amnezia-client",
+          "url": "https://github.com/amnezia-vpn/amnezia-client",
+          "description": "Client that also installs VPN containers on the user's own server."
+        },
+        {
+          "name": "amneziawg-go",
+          "url": "https://github.com/amnezia-vpn/amneziawg-go",
+          "description": "WireGuard variant in user space with changed packet headers and junk packets against DPI."
+        }
+      ],
+      "notes": [
+        "Area: protocol core, client.",
+        "Checked 2026-12-16: amnezia-client last push 2026-12-16; amneziawg-go last push 2026-12-09."
+      ]
+    },
+    {
+      "login": "OpenVPN",
+      "url": "https://github.com/OpenVPN",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "openvpn",
+          "url": "https://github.com/OpenVPN/openvpn",
+          "description": "OpenVPN server and client."
+        },
+        {
+          "name": "easy-rsa",
+          "url": "https://github.com/OpenVPN/easy-rsa",
+          "description": "Shell tool for the certificate authority that OpenVPN servers use."
+        }
+      ],
+      "notes": [
+        "Area: protocol core.",
+        "Checked 2026-12-16: openvpn last push 2026-12-16; easy-rsa last push 2026-12-05."
+      ]
+    },
+    {
+      "login": "strongswan",
+      "url": "https://github.com/strongswan",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "strongswan",
+          "url": "https://github.com/strongswan/strongswan",
+          "description": "IPsec and IKEv2 server and client."
+        }
+      ],
+      "notes": [
+        "Area: protocol core.",
+        "Checked 2026-12-16: strongswan last push 2026-12-11."
+      ]
+    },
+    {
+      "login": "libreswan",
+      "url": "https://github.com/libreswan",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "libreswan",
+          "url": "https://github.com/libreswan/libreswan",
+          "description": "IPsec and IKE daemon, the base of several IKEv2 install scripts."
+        }
+      ],
+      "notes": [
+        "Area: protocol core.",
+        "Checked 2026-12-16: libreswan last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "OutlineFoundation",
+      "url": "https://github.com/OutlineFoundation",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "outline-server",
+          "url": "https://github.com/OutlineFoundation/outline-server",
+          "description": "Shadowsocks server with a management API and a desktop manager app."
+        },
+        {
+          "name": "outline-sdk",
+          "url": "https://github.com/OutlineFoundation/outline-sdk",
+          "description": "Go library of circumvention parts that other apps can build in."
+        }
+      ],
+      "notes": [
+        "Area: self-hosting, client.",
+        "Checked 2026-12-16: outline-server last push 2026-12-16; outline-sdk last push 2026-12-14."
+      ]
+    },
+    {
+      "login": "hwdsl2",
+      "url": "https://github.com/hwdsl2",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "setup-ipsec-vpn",
+          "url": "https://github.com/hwdsl2/setup-ipsec-vpn",
+          "description": "Install scripts for an IKEv2, L2TP and XAuth server."
+        },
+        {
+          "name": "wireguard-install",
+          "url": "https://github.com/hwdsl2/wireguard-install",
+          "description": "WireGuard install script with flags for unattended use."
+        }
+      ],
+      "notes": [
+        "Area: self-hosting.",
+        "Checked 2026-12-16: setup-ipsec-vpn last push 2026-12-13; wireguard-install last push 2026-12-13."
+      ]
+    },
+    {
+      "login": "Nyr",
+      "url": "https://github.com/Nyr",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "openvpn-install",
+          "url": "https://github.com/Nyr/openvpn-install",
+          "description": "Menu script that sets up an OpenVPN server with its certificate authority."
+        },
+        {
+          "name": "wireguard-install",
+          "url": "https://github.com/Nyr/wireguard-install",
+          "description": "Menu script for a WireGuard server."
+        }
+      ],
+      "notes": [
+        "Area: self-hosting.",
+        "Checked 2026-12-16: openvpn-install last push 2026-09-22; wireguard-install last push 2026-09-16."
+      ]
+    },
+    {
+      "login": "angristan",
+      "url": "https://github.com/angristan",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "wireguard-install",
+          "url": "https://github.com/angristan/wireguard-install",
+          "description": "WireGuard install script with subcommands and JSON output."
+        },
+        {
+          "name": "openvpn-install",
+          "url": "https://github.com/angristan/openvpn-install",
+          "description": "OpenVPN install script with subcommands."
+        }
+      ],
+      "notes": [
+        "Area: self-hosting.",
+        "Checked 2026-12-16: wireguard-install last push 2026-12-14; openvpn-install last push 2026-12-08."
+      ]
+    },
+    {
+      "login": "pivpn",
+      "url": "https://github.com/pivpn",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "pivpn",
+          "url": "https://github.com/pivpn/pivpn",
+          "description": "WireGuard or OpenVPN server setup for Raspberry Pi and Debian. Best-effort maintenance."
+        }
+      ],
+      "notes": [
+        "Area: self-hosting.",
+        "Checked 2026-12-16: pivpn last push 2026-12-04."
+      ]
+    },
+    {
+      "login": "trailofbits",
+      "url": "https://github.com/trailofbits",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "algo",
+          "url": "https://github.com/trailofbits/algo",
+          "description": "Ansible playbooks that build a small WireGuard and IKEv2 server."
+        }
+      ],
+      "notes": [
+        "Area: self-hosting.",
+        "Checked 2026-12-16: algo last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "wg-easy",
+      "url": "https://github.com/wg-easy",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "wg-easy",
+          "url": "https://github.com/wg-easy/wg-easy",
+          "description": "WireGuard with a small web page in one container."
+        }
+      ],
+      "notes": [
+        "Area: self-hosting.",
+        "Checked 2026-12-16: wg-easy last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "WGDashboard",
+      "url": "https://github.com/WGDashboard",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "WGDashboard",
+          "url": "https://github.com/WGDashboard/WGDashboard",
+          "description": "Web dashboard for existing WireGuard and AmneziaWG interfaces."
+        }
+      ],
+      "notes": [
+        "Area: self-hosting.",
+        "Checked 2026-12-16: WGDashboard last push 2026-12-10."
+      ]
+    },
+    {
+      "login": "juanfont",
+      "url": "https://github.com/juanfont",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "headscale",
+          "url": "https://github.com/juanfont/headscale",
+          "description": "Self-hosted control server for Tailscale clients."
+        }
+      ],
+      "notes": [
+        "Area: self-hosting, overlay.",
+        "Checked 2026-12-16: headscale last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "netbirdio",
+      "url": "https://github.com/netbirdio",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "netbird",
+          "url": "https://github.com/netbirdio/netbird",
+          "description": "WireGuard overlay network with access rules and login by identity provider. Can be self-hosted."
+        }
+      ],
+      "notes": [
+        "Area: self-hosting, overlay.",
+        "Checked 2026-12-16: netbird last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "slackhq",
+      "url": "https://github.com/slackhq",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "nebula",
+          "url": "https://github.com/slackhq/nebula",
+          "description": "Overlay network with certificates and group firewall rules."
+        }
+      ],
+      "notes": [
+        "Area: overlay.",
+        "Checked 2026-12-16: nebula last push 2026-12-15."
+      ]
+    },
+    {
+      "login": "net4people",
+      "url": "https://github.com/net4people",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "bbs",
+          "url": "https://github.com/net4people/bbs",
+          "description": "Forum in GitHub issues about blocking methods and circumvention in many countries. The owner announced in July 2026 that it looks for another home."
+        }
+      ],
+      "notes": [
+        "Area: research.",
+        "Checked 2026-12-16: bbs last push 2026-01-25."
+      ]
+    },
+    {
+      "login": "ooni",
+      "url": "https://github.com/ooni",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "probe",
+          "url": "https://github.com/ooni/probe",
+          "description": "Entry point and issue tracker of the OONI Probe apps."
+        },
+        {
+          "name": "probe-cli",
+          "url": "https://github.com/ooni/probe-cli",
+          "description": "Measurement engine and command-line probe."
+        },
+        {
+          "name": "spec",
+          "url": "https://github.com/ooni/spec",
+          "description": "Specifications of the tests and data formats."
+        }
+      ],
+      "notes": [
+        "Area: measurement.",
+        "Checked 2026-12-16: probe last push 2026-09-10; probe-cli last push 2026-12-16; spec last push 2026-12-10."
+      ]
+    },
+    {
+      "login": "citizenlab",
+      "url": "https://github.com/citizenlab",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "test-lists",
+          "url": "https://github.com/citizenlab/test-lists",
+          "description": "Lists of websites per country for censorship tests. OONI uses them."
+        }
+      ],
+      "notes": [
+        "Area: measurement.",
+        "Checked 2026-12-16: test-lists last push 2026-11-30."
+      ]
+    },
+    {
+      "login": "gfw-report",
+      "url": "https://github.com/gfw-report",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "usenixsecurity23-artifact",
+          "url": "https://github.com/gfw-report/usenixsecurity23-artifact",
+          "description": "Code and data behind a 2023 study on the blocking of fully encrypted traffic."
+        }
+      ],
+      "notes": [
+        "Area: research.",
+        "Checked 2026-12-16: usenixsecurity23-artifact last push 2023-04-20."
+      ]
+    },
+    {
+      "login": "censoredplanet",
+      "url": "https://github.com/censoredplanet",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "censoredplanet",
+          "url": "https://github.com/censoredplanet/censoredplanet",
+          "description": "Notes and analysis code for the raw data of the Censored Planet observatory."
+        }
+      ],
+      "notes": [
+        "Area: measurement, research.",
+        "Checked 2026-12-16: censoredplanet last push 2023-02-10."
+      ]
+    },
+    {
+      "login": "RIPE-NCC",
+      "url": "https://github.com/RIPE-NCC",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "ripe-atlas-tools",
+          "url": "https://github.com/RIPE-NCC/ripe-atlas-tools",
+          "description": "Command-line client for RIPE Atlas measurements."
+        }
+      ],
+      "notes": [
+        "Area: measurement.",
+        "Checked 2026-12-16: ripe-atlas-tools last push 2026-10-22."
+      ]
+    },
+    {
+      "login": "refraction-networking",
+      "url": "https://github.com/refraction-networking",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "utls",
+          "url": "https://github.com/refraction-networking/utls",
+          "description": "Go TLS library that can copy the ClientHello of common browsers."
+        },
+        {
+          "name": "uquic",
+          "url": "https://github.com/refraction-networking/uquic",
+          "description": "QUIC library for Go with control over the first packets."
+        }
+      ],
+      "notes": [
+        "Area: pluggable transport, research.",
+        "Checked 2026-12-16: utls last push 2026-11-18; uquic last push 2026-11-18."
+      ]
+    },
+    {
+      "login": "water-transports",
+      "url": "https://github.com/water-transports",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "water-go",
+          "url": "https://github.com/water-transports/water-go",
+          "description": "Go runtime for transports shipped as WebAssembly modules, so that a transport can change without a new app."
+        }
+      ],
+      "notes": [
+        "Area: pluggable transport, research.",
+        "Checked 2026-12-16: water-go last push 2026-12-15."
+      ]
+    },
+    {
+      "login": "Psiphon-Labs",
+      "url": "https://github.com/Psiphon-Labs",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "psiphon-tunnel-core",
+          "url": "https://github.com/Psiphon-Labs/psiphon-tunnel-core",
+          "description": "Client and server core of Psiphon, with several transports that it tries in parallel."
+        }
+      ],
+      "notes": [
+        "Area: pluggable transport.",
+        "Checked 2026-12-16: psiphon-tunnel-core last push 2026-12-09."
+      ]
+    },
+    {
+      "login": "Psiphon-Inc",
+      "url": "https://github.com/Psiphon-Inc",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "conduit",
+          "url": "https://github.com/Psiphon-Inc/conduit",
+          "description": "App and command-line tool that lets volunteers relay Psiphon traffic."
+        }
+      ],
+      "notes": [
+        "Area: pluggable transport.",
+        "Checked 2026-12-16: conduit last push 2026-12-09."
+      ]
+    },
+    {
+      "login": "tladesignz",
+      "url": "https://github.com/tladesignz",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "IPtProxy",
+          "url": "https://github.com/tladesignz/IPtProxy",
+          "description": "Mobile library that bundles Lyrebird (obfs4), Snowflake and dnstt."
+        }
+      ],
+      "notes": [
+        "Area: pluggable transport.",
+        "Checked 2026-12-16: IPtProxy last push 2026-12-15."
+      ]
+    },
+    {
+      "login": "erebe",
+      "url": "https://github.com/erebe",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "wstunnel",
+          "url": "https://github.com/erebe/wstunnel",
+          "description": "Carries TCP and UDP, WireGuard included, over WebSocket or HTTP/2."
+        }
+      ],
+      "notes": [
+        "Area: pluggable transport.",
+        "Checked 2026-12-16: wstunnel last push 2026-12-09."
+      ]
+    },
+    {
+      "login": "cbeuw",
+      "url": "https://github.com/cbeuw",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "Cloak",
+          "url": "https://github.com/cbeuw/Cloak",
+          "description": "Wraps Shadowsocks or OpenVPN in TLS that looks like normal web traffic."
+        }
+      ],
+      "notes": [
+        "Area: pluggable transport.",
+        "Checked 2026-12-16: Cloak last push 2026-12-06."
+      ]
+    },
+    {
+      "login": "mullvad",
+      "url": "https://github.com/mullvad",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "mullvadvpn-app",
+          "url": "https://github.com/mullvad/mullvadvpn-app",
+          "description": "Open-source VPN app for desktop and mobile."
+        },
+        {
+          "name": "udp-over-tcp",
+          "url": "https://github.com/mullvad/udp-over-tcp",
+          "description": "Small tool that carries UDP packets over one TCP stream."
+        }
+      ],
+      "notes": [
+        "Area: client, pluggable transport.",
+        "Checked 2026-12-16: mullvadvpn-app last push 2026-12-16; udp-over-tcp last push 2026-12-15."
+      ]
+    },
+    {
+      "login": "passteque",
+      "url": "https://github.com/passteque",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "gluetun",
+          "url": "https://github.com/passteque/gluetun",
+          "description": "Container that connects other containers to a commercial VPN, with a kill switch. Moved here from qdm12."
+        }
+      ],
+      "notes": [
+        "Area: client.",
+        "Checked 2026-12-16: gluetun last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "2dust",
+      "url": "https://github.com/2dust",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "v2rayN",
+          "url": "https://github.com/2dust/v2rayN",
+          "description": "Desktop client for Xray and sing-box."
+        },
+        {
+          "name": "v2rayNG",
+          "url": "https://github.com/2dust/v2rayNG",
+          "description": "Android client for Xray."
+        }
+      ],
+      "notes": [
+        "Area: client.",
+        "Checked 2026-12-16: v2rayN last push 2026-12-16; v2rayNG last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "wgtunnel",
+      "url": "https://github.com/wgtunnel",
+      "region": "global",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "android",
+          "url": "https://github.com/wgtunnel/android",
+          "description": "Android client for WireGuard and AmneziaWG with automatic tunnels per network."
+        }
+      ],
+      "notes": [
+        "Area: client.",
+        "Checked 2026-12-16: android last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "bol-van",
+      "url": "https://github.com/bol-van",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "zapret",
+          "url": "https://github.com/bol-van/zapret",
+          "description": "Standalone DPI desync tools for Linux, OpenWrt and Windows."
+        },
+        {
+          "name": "zapret2",
+          "url": "https://github.com/bol-van/zapret2",
+          "description": "New generation of zapret with Lua strategies."
+        },
+        {
+          "name": "zapret-win-bundle",
+          "url": "https://github.com/bol-van/zapret-win-bundle",
+          "description": "Windows bundle of the zapret tools."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. zapret: last push 2026-12-06; zapret2: last push 2026-12-16; zapret-win-bundle: last push 2026-12-13."
+      ]
+    },
+    {
+      "login": "Flowseal",
+      "url": "https://github.com/Flowseal",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "zapret-discord-youtube",
+          "url": "https://github.com/Flowseal/zapret-discord-youtube",
+          "description": "Ready Windows strategies based on zapret."
+        },
+        {
+          "name": "tg-ws-proxy",
+          "url": "https://github.com/Flowseal/tg-ws-proxy",
+          "description": "Local MTProto proxy that carries Telegram over WebSocket."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. zapret-discord-youtube: last push 2026-12-12; tg-ws-proxy: last push 2026-12-13.",
+        "The author warns of fake copies outside the GitHub page."
+      ]
+    },
+    {
+      "login": "ValdikSS",
+      "url": "https://github.com/ValdikSS",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "GoodbyeDPI",
+          "url": "https://github.com/ValdikSS/GoodbyeDPI",
+          "description": "Windows DPI circumvention utility."
+        },
+        {
+          "name": "blockcheck",
+          "url": "https://github.com/ValdikSS/blockcheck",
+          "description": "Blocking type checker for Russian ISPs."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. GoodbyeDPI: last push 2026-01-19; blockcheck: last push 2022-03-29, archived."
+      ]
+    },
+    {
+      "login": "hufrea",
+      "url": "https://github.com/hufrea",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "byedpi",
+          "url": "https://github.com/hufrea/byedpi",
+          "description": "Local SOCKS proxy with DPI desync, used inside several Android apps."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. byedpi: last push 2026-12-04."
+      ]
+    },
+    {
+      "login": "romanvht",
+      "url": "https://github.com/romanvht",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "ByeByeDPI",
+          "url": "https://github.com/romanvht/ByeByeDPI",
+          "description": "Android app around byedpi, no root."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. ByeByeDPI: last push 2026-12-10."
+      ]
+    },
+    {
+      "login": "nfqws",
+      "url": "https://github.com/nfqws",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "nfqws2-keenetic",
+          "url": "https://github.com/nfqws/nfqws2-keenetic",
+          "description": "nfqws2 packages for Keenetic and other routers."
+        },
+        {
+          "name": "nfqws-keenetic",
+          "url": "https://github.com/nfqws/nfqws-keenetic",
+          "description": "Previous generation of the same packages."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. nfqws2-keenetic: last push 2026-12-15; nfqws-keenetic: last push 2026-07-22.",
+        "GitHub organisation."
+      ]
+    },
+    {
+      "login": "runetfreedom",
+      "url": "https://github.com/runetfreedom",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "russia-v2ray-rules-dat",
+          "url": "https://github.com/runetfreedom/russia-v2ray-rules-dat",
+          "description": "geoip.dat and geosite.dat for Russia, rebuilt every 6 hours."
+        },
+        {
+          "name": "russia-blocked-geosite",
+          "url": "https://github.com/runetfreedom/russia-blocked-geosite",
+          "description": "Generator and releases of the domain lists."
+        },
+        {
+          "name": "russia-blocked-geoip",
+          "url": "https://github.com/runetfreedom/russia-blocked-geoip",
+          "description": "Generator and releases of the address lists."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. russia-v2ray-rules-dat: last push 2026-12-16; russia-blocked-geosite: last push 2026-12-16; russia-blocked-geoip: last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "1andrevich",
+      "url": "https://github.com/1andrevich",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "Re-filter-lists",
+          "url": "https://github.com/1andrevich/Re-filter-lists",
+          "description": "Filtered list of blocked domains and addresses, source for several geo files."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. Re-filter-lists: last push 2026-12-13."
+      ]
+    },
+    {
+      "login": "hydraponique",
+      "url": "https://github.com/hydraponique",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "roscomvpn-routing",
+          "url": "https://github.com/hydraponique/roscomvpn-routing",
+          "description": "Routing profiles for Happ, INCY and mihomo."
+        },
+        {
+          "name": "roscomvpn-geosite",
+          "url": "https://github.com/hydraponique/roscomvpn-geosite",
+          "description": "Small geosite for Russian split routing."
+        },
+        {
+          "name": "roscomvpn-geoip",
+          "url": "https://github.com/hydraponique/roscomvpn-geoip",
+          "description": "Small geoip for Russian split routing."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. roscomvpn-routing: last push 2026-12-16; roscomvpn-geosite: last push 2026-12-05; roscomvpn-geoip: last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "hxehex",
+      "url": "https://github.com/hxehex",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "russia-mobile-internet-whitelist",
+          "url": "https://github.com/hxehex/russia-mobile-internet-whitelist",
+          "description": "Domains and addresses seen working during mobile whitelist mode."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. russia-mobile-internet-whitelist: last push 2026-07-24.",
+        "Universal list, not per operator."
+      ]
+    },
+    {
+      "login": "C24Be",
+      "url": "https://github.com/C24Be",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "AS_Network_List",
+          "url": "https://github.com/C24Be/AS_Network_List",
+          "description": "Daily lists of networks of Russian state bodies in firewall formats."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. AS_Network_List: last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "itdoginfo",
+      "url": "https://github.com/itdoginfo",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "podkop",
+          "url": "https://github.com/itdoginfo/podkop",
+          "description": "OpenWrt split routing on sing-box."
+        },
+        {
+          "name": "allow-domains",
+          "url": "https://github.com/itdoginfo/allow-domains",
+          "description": "Domain lists in router and client formats."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. podkop: last push 2026-10-24; allow-domains: last push 2026-12-15."
+      ]
+    },
+    {
+      "login": "podkop-net",
+      "url": "https://github.com/podkop-net",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "podkop-engine",
+          "url": "https://github.com/podkop-net/podkop-engine",
+          "description": "sing-box patched for podkop, adds XHTTP."
+        },
+        {
+          "name": "podkop-experimental",
+          "url": "https://github.com/podkop-net/podkop-experimental",
+          "description": "Test branch of podkop features."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. podkop-engine: last push 2026-12-16; podkop-experimental: last push 2026-12-16.",
+        "GitHub organisation."
+      ]
+    },
+    {
+      "login": "Slava-Shchipunov",
+      "url": "https://github.com/Slava-Shchipunov",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "awg-openwrt",
+          "url": "https://github.com/Slava-Shchipunov/awg-openwrt",
+          "description": "AmneziaWG packages for OpenWrt releases."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. awg-openwrt: last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "jameszeroX",
+      "url": "https://github.com/jameszeroX",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "XKeen",
+          "url": "https://github.com/jameszeroX/XKeen",
+          "description": "Maintained fork of XKeen for Keenetic routers, Xray and mihomo."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. XKeen: last push 2026-12-15."
+      ]
+    },
+    {
+      "login": "zxc-rv",
+      "url": "https://github.com/zxc-rv",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "XKeen-UI",
+          "url": "https://github.com/zxc-rv/XKeen-UI",
+          "description": "Web page for XKeen."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. XKeen-UI: last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "hoaxisr",
+      "url": "https://github.com/hoaxisr",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "awg-manager",
+          "url": "https://github.com/hoaxisr/awg-manager",
+          "description": "AmneziaWG manager with a web page for Keenetic."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. awg-manager: last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "Ground-Zerro",
+      "url": "https://github.com/Ground-Zerro",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "HydraRoute",
+          "url": "https://github.com/Ground-Zerro/HydraRoute",
+          "description": "Routing by domain and CIDR on Keenetic."
+        },
+        {
+          "name": "DomainMapper",
+          "url": "https://github.com/Ground-Zerro/DomainMapper",
+          "description": "Resolver that turns service names into route lists."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. HydraRoute: last push 2026-11-25; DomainMapper: last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "timbrs",
+      "url": "https://github.com/timbrs",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "amneziawg-mikrotik-c",
+          "url": "https://github.com/timbrs/amneziawg-mikrotik-c",
+          "description": "AmneziaWG container for RouterOS."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. amneziawg-mikrotik-c: last push 2026-12-06."
+      ]
+    },
+    {
+      "login": "hyperion-cs",
+      "url": "https://github.com/hyperion-cs",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "dpi-checkers",
+          "url": "https://github.com/hyperion-cs/dpi-checkers",
+          "description": "Browser and command line checks for the 16-20 KB freeze and whitelists."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. dpi-checkers: last push 2026-12-01."
+      ]
+    },
+    {
+      "login": "Runnin4ik",
+      "url": "https://github.com/Runnin4ik",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "dpi-detector",
+          "url": "https://github.com/Runnin4ik/dpi-detector",
+          "description": "Command line detector of DNS, TLS and TCP blocking."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. dpi-detector: last push 2026-11-09."
+      ]
+    },
+    {
+      "login": "MarkSinD",
+      "url": "https://github.com/MarkSinD",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "freeze-check",
+          "url": "https://github.com/MarkSinD/freeze-check",
+          "description": "Bash and curl test of hosting networks with published raw data."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. freeze-check: last push 2026-12-04."
+      ]
+    },
+    {
+      "login": "LowderPlay",
+      "url": "https://github.com/LowderPlay",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "cheburcheck",
+          "url": "https://github.com/LowderPlay/cheburcheck",
+          "description": "Web service that checks whether a resource is blocked in Russia."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. cheburcheck: last push 2026-11-16.",
+        "Results are strong signals, not proof. Frozen hosts can pass."
+      ]
+    },
+    {
+      "login": "xtclovver",
+      "url": "https://github.com/xtclovver",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "RKNHardering",
+          "url": "https://github.com/xtclovver/RKNHardering",
+          "description": "Android app that shows which VPN signs other apps can detect."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. RKNHardering: last push 2026-07-26."
+      ]
+    },
+    {
+      "login": "remnawave",
+      "url": "https://github.com/remnawave",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "panel",
+          "url": "https://github.com/remnawave/panel",
+          "description": "Proxy management panel on Xray."
+        },
+        {
+          "name": "node",
+          "url": "https://github.com/remnawave/node",
+          "description": "Node agent of the panel."
+        },
+        {
+          "name": "subscription-page",
+          "url": "https://github.com/remnawave/subscription-page",
+          "description": "Official subscription page."
+        },
+        {
+          "name": "migrate",
+          "url": "https://github.com/remnawave/migrate",
+          "description": "Import from other panels."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. panel: last push 2026-11-19; node: last push 2026-12-06; subscription-page: last push 2026-11-16; migrate: last push 2026-04-13.",
+        "GitHub organisation."
+      ]
+    },
+    {
+      "login": "eGamesAPI",
+      "url": "https://github.com/eGamesAPI",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "remnawave-reverse-proxy",
+          "url": "https://github.com/eGamesAPI/remnawave-reverse-proxy",
+          "description": "Installer and management menu for Remnawave with NGINX or Caddy."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. remnawave-reverse-proxy: last push 2026-10-16."
+      ]
+    },
+    {
+      "login": "DigneZzZ",
+      "url": "https://github.com/DigneZzZ",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "remnawave-scripts",
+          "url": "https://github.com/DigneZzZ/remnawave-scripts",
+          "description": "CLI scripts for Remnawave panel, node, cover site and backups."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. remnawave-scripts: last push 2026-12-10."
+      ]
+    },
+    {
+      "login": "distillium",
+      "url": "https://github.com/distillium",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "remnawave-backup-restore",
+          "url": "https://github.com/distillium/remnawave-backup-restore",
+          "description": "Backup and restore for Remnawave and known shop bots."
+        },
+        {
+          "name": "warp-native",
+          "url": "https://github.com/distillium/warp-native",
+          "description": "WARP as a WireGuard interface with a kill switch."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. remnawave-backup-restore: last push 2026-11-26; warp-native: last push 2026-10-04."
+      ]
+    },
+    {
+      "login": "legiz-ru",
+      "url": "https://github.com/legiz-ru",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "Orion",
+          "url": "https://github.com/legiz-ru/Orion",
+          "description": "Subscription page template for Remnawave."
+        },
+        {
+          "name": "mihomo-rule-sets",
+          "url": "https://github.com/legiz-ru/mihomo-rule-sets",
+          "description": "mihomo rule sets for Russia."
+        },
+        {
+          "name": "sb-rule-sets",
+          "url": "https://github.com/legiz-ru/sb-rule-sets",
+          "description": "sing-box rule sets for Russia."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. Orion: last push 2026-10-14; mihomo-rule-sets: last push 2026-12-16; sb-rule-sets: last push 2026-12-15."
+      ]
+    },
+    {
+      "login": "remnashop",
+      "url": "https://github.com/remnashop",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "remnashop",
+          "url": "https://github.com/remnashop/remnashop",
+          "description": "Shop bot, dashboard and cabinet for Remnawave."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. remnashop: last push 2026-12-16.",
+        "GitHub organisation."
+      ]
+    },
+    {
+      "login": "BEDOLAGA-DEV",
+      "url": "https://github.com/BEDOLAGA-DEV",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "remnawave-bedolaga-telegram-bot",
+          "url": "https://github.com/BEDOLAGA-DEV/remnawave-bedolaga-telegram-bot",
+          "description": "Shop bot for Remnawave with many payment providers."
+        },
+        {
+          "name": "bedolaga-cabinet",
+          "url": "https://github.com/BEDOLAGA-DEV/bedolaga-cabinet",
+          "description": "Web cabinet for the bot."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. remnawave-bedolaga-telegram-bot: last push 2026-11-13; bedolaga-cabinet: last push 2026-11-13.",
+        "GitHub organisation.",
+        "Bot licence is MIT with the Commons Clause: read it before paid use."
+      ]
+    },
+    {
+      "login": "kutovoys",
+      "url": "https://github.com/kutovoys",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "xray-checker",
+          "url": "https://github.com/kutovoys/xray-checker",
+          "description": "Prometheus exporter and status page that tests servers through Xray."
+        },
+        {
+          "name": "xray-torrent-blocker",
+          "url": "https://github.com/kutovoys/xray-torrent-blocker",
+          "description": "Log based torrent blocker for Xray nodes."
+        },
+        {
+          "name": "ru_gov_zapret",
+          "url": "https://github.com/kutovoys/ru_gov_zapret",
+          "description": "Geo file for blocking prohibited sites on a node."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. xray-checker: last push 2026-09-10; xray-torrent-blocker: last push 2026-01-24; ru_gov_zapret: last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "bivlked",
+      "url": "https://github.com/bivlked",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "amneziawg-installer",
+          "url": "https://github.com/bivlked/amneziawg-installer",
+          "description": "Signed installer and manager for AmneziaWG servers, with a cascade guide."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. amneziawg-installer: last push 2026-12-08."
+      ]
+    },
+    {
+      "login": "r-slashslash",
+      "url": "https://github.com/r-slashslash",
+      "region": "ru",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "AWG-Router",
+          "url": "https://github.com/r-slashslash/AWG-Router",
+          "description": "Web panel for AmneziaWG cascades."
+        }
+      ],
+      "notes": [
+        "Checked 2026-12-16. AWG-Router: last push 2026-12-16."
+      ]
+    },
+    {
+      "login": "anytls",
+      "url": "https://github.com/anytls",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "anytls-go",
+          "url": "https://github.com/anytls/anytls-go",
+          "description": "Reference implementation of AnyTLS in Go."
+        },
+        {
+          "name": "sing-anytls",
+          "url": "https://github.com/anytls/sing-anytls",
+          "description": "AnyTLS library for the sing ecosystem."
+        }
+      ],
+      "notes": [
+        "AnyTLS reference code. No licence file in anytls-go at review.",
+        "Checked through the GitHub API on 2026-12-16. Last push: anytls-go 2026-08-03, sing-anytls 2026-07-18."
+      ]
+    },
+    {
+      "login": "ihciah",
+      "url": "https://github.com/ihciah",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "shadow-tls",
+          "url": "https://github.com/ihciah/shadow-tls",
+          "description": "A proxy to expose real tls handshake to the firewall"
+        }
+      ],
+      "notes": [
+        "ShadowTLS reference code. Last push 2025-04-25.",
+        "Checked through the GitHub API on 2026-12-16. Last push: shadow-tls 2025-04-25."
+      ]
+    },
+    {
+      "login": "enfein",
+      "url": "https://github.com/enfein",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "mieru",
+          "url": "https://github.com/enfein/mieru",
+          "description": "mieru is a socks5 / HTTP / HTTPS proxy to bypass censorship. 見える是一款 socks5 / HTTP / HTTPS 网络代理翻墙工具。"
+        }
+      ],
+      "notes": [
+        "Mieru protocol, server and clients.",
+        "Checked through the GitHub API on 2026-12-16. Last push: mieru 2026-12-14."
+      ]
+    },
+    {
+      "login": "juicity",
+      "url": "https://github.com/juicity",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "juicity",
+          "url": "https://github.com/juicity/juicity",
+          "description": "juicity is a quic-based proxy protocol implementation."
+        }
+      ],
+      "notes": [
+        "QUIC based proxy protocol.",
+        "Checked through the GitHub API on 2026-12-16. Last push: juicity 2026-12-10."
+      ]
+    },
+    {
+      "login": "Itsusinn",
+      "url": "https://github.com/Itsusinn",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "tuic",
+          "url": "https://github.com/Itsusinn/tuic",
+          "description": "Successor of official TUIC implementation"
+        }
+      ],
+      "notes": [
+        "Maintained TUIC implementation.",
+        "Checked through the GitHub API on 2026-12-16. Last push: tuic 2026-12-16."
+      ]
+    },
+    {
+      "login": "daeuniverse",
+      "url": "https://github.com/daeuniverse",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "dae",
+          "url": "https://github.com/daeuniverse/dae",
+          "description": "eBPF-based Linux high-performance transparent proxy solution."
+        },
+        {
+          "name": "daed",
+          "url": "https://github.com/daeuniverse/daed",
+          "description": "daed, A modern web dashboard for dae."
+        }
+      ],
+      "notes": [
+        "eBPF transparent proxy for Linux. The daed dashboard repository is archived.",
+        "Checked through the GitHub API on 2026-12-16. Last push: dae 2026-11-21, daed 2026-09-24 (archived)."
+      ]
+    },
+    {
+      "login": "cedar2025",
+      "url": "https://github.com/cedar2025",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "Xboard",
+          "url": "https://github.com/cedar2025/Xboard",
+          "description": "High-performance panel based on V2board secondary development supporting new protocols and new features"
+        },
+        {
+          "name": "Xboard-Node",
+          "url": "https://github.com/cedar2025/Xboard-Node",
+          "description": "Node backend for Xboard with sing-box and Xray kernels."
+        }
+      ],
+      "notes": [
+        "Xboard panel and its node program.",
+        "Checked through the GitHub API on 2026-12-16. Last push: Xboard 2026-11-02, Xboard-Node 2026-04-19."
+      ]
+    },
+    {
+      "login": "wyx2685",
+      "url": "https://github.com/wyx2685",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "v2board",
+          "url": "https://github.com/wyx2685/v2board",
+          "description": "Maintained fork of the V2Board panel."
+        },
+        {
+          "name": "v2node",
+          "url": "https://github.com/wyx2685/v2node",
+          "description": "A v2board backend base on moddified xray-core."
+        },
+        {
+          "name": "V2bX",
+          "url": "https://github.com/wyx2685/V2bX",
+          "description": "Multi core node backend for V2Board, archived."
+        }
+      ],
+      "notes": [
+        "Maintained V2Board fork and v2node. V2bX is archived.",
+        "Checked through the GitHub API on 2026-12-16. Last push: v2board 2026-12-16, v2node 2026-12-12, V2bX 2025-12-02 (archived)."
+      ]
+    },
+    {
+      "login": "Anankke",
+      "url": "https://github.com/Anankke",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "SSPanel-UIM",
+          "url": "https://github.com/Anankke/SSPanel-UIM",
+          "description": "Multi-purpose proxy service management system"
+        },
+        {
+          "name": "sspanel-docs",
+          "url": "https://github.com/Anankke/sspanel-docs",
+          "description": "Documentation of SSPanel-UIM."
+        }
+      ],
+      "notes": [
+        "SSPanel-UIM panel and documentation.",
+        "Checked through the GitHub API on 2026-12-16. Last push: SSPanel-UIM 2026-12-12, sspanel-docs 2026-11-13."
+      ]
+    },
+    {
+      "login": "perfect-panel",
+      "url": "https://github.com/perfect-panel",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "backend",
+          "url": "https://github.com/perfect-panel/backend",
+          "description": "PPanel server in Go."
+        },
+        {
+          "name": "frontend",
+          "url": "https://github.com/perfect-panel/frontend",
+          "description": "PPanel web frontend."
+        },
+        {
+          "name": "ppanel-node",
+          "url": "https://github.com/perfect-panel/ppanel-node",
+          "description": "A PPanel node server based on xray-core, modified from v2node.   一个基于xray内核的PPanel节点服务端，修改自v2node"
+        }
+      ],
+      "notes": [
+        "PPanel project.",
+        "Checked through the GitHub API on 2026-12-16. Last push: backend 2026-12-13, frontend 2026-12-16, ppanel-node 2026-12-01."
+      ]
+    },
+    {
+      "login": "ProxyPanel",
+      "url": "https://github.com/ProxyPanel",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "ProxyPanel",
+          "url": "https://github.com/ProxyPanel/ProxyPanel",
+          "description": "A web application managing multiple proxy protocols, including features like multi-payment systems, account management, admin notifications, and product models."
+        }
+      ],
+      "notes": [
+        "Laravel based proxy service panel.",
+        "Checked through the GitHub API on 2026-12-16. Last push: ProxyPanel 2026-11-23."
+      ]
+    },
+    {
+      "login": "clash-verge-rev",
+      "url": "https://github.com/clash-verge-rev",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "clash-verge-rev",
+          "url": "https://github.com/clash-verge-rev/clash-verge-rev",
+          "description": "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience"
+        }
+      ],
+      "notes": [
+        "Desktop mihomo client. Use 2.6.0 or later.",
+        "Checked through the GitHub API on 2026-12-16. Last push: clash-verge-rev 2026-12-16."
+      ]
+    },
+    {
+      "login": "concord-net",
+      "url": "https://github.com/concord-net",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "FlClash",
+          "url": "https://github.com/concord-net/FlClash",
+          "description": "A multi-platform proxy client based on ClashMeta,simple and easy to use, open-source and ad-free."
+        }
+      ],
+      "notes": [
+        "FlClash client for Android and desktop.",
+        "Checked through the GitHub API on 2026-12-16. Last push: FlClash 2026-12-15."
+      ]
+    },
+    {
+      "login": "GUI-for-Cores",
+      "url": "https://github.com/GUI-for-Cores",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "GUI.for.Clash",
+          "url": "https://github.com/GUI-for-Cores/GUI.for.Clash",
+          "description": "Modern, lightweight desktop app built with Wails (Go) and Vue 3. Efficient, cross-platform, and fast."
+        },
+        {
+          "name": "GUI.for.SingBox",
+          "url": "https://github.com/GUI-for-Cores/GUI.for.SingBox",
+          "description": "Modern, lightweight desktop app built with Wails (Go) and Vue 3. Efficient, cross-platform, and fast."
+        }
+      ],
+      "notes": [
+        "Desktop front ends for mihomo and sing-box.",
+        "Checked through the GitHub API on 2026-12-16. Last push: GUI.for.Clash 2026-12-08, GUI.for.SingBox 2026-12-08."
+      ]
+    },
+    {
+      "login": "vernesong",
+      "url": "https://github.com/vernesong",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "OpenClash",
+          "url": "https://github.com/vernesong/OpenClash",
+          "description": "A Clash Client For OpenWrt"
+        }
+      ],
+      "notes": [
+        "mihomo on OpenWrt.",
+        "Checked through the GitHub API on 2026-12-16. Last push: OpenClash 2026-12-14."
+      ]
+    },
+    {
+      "login": "Openwrt-Passwall",
+      "url": "https://github.com/Openwrt-Passwall",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "openwrt-passwall",
+          "url": "https://github.com/Openwrt-Passwall/openwrt-passwall",
+          "description": "LuCI proxy application for OpenWrt."
+        },
+        {
+          "name": "openwrt-passwall2",
+          "url": "https://github.com/Openwrt-Passwall/openwrt-passwall2",
+          "description": "A simple powerful OpenWrt LuCI proxy application."
+        }
+      ],
+      "notes": [
+        "PassWall for OpenWrt. Current home of the project.",
+        "Checked through the GitHub API on 2026-12-16. Last push: openwrt-passwall 2026-12-16, openwrt-passwall2 2026-12-16."
+      ]
+    },
+    {
+      "login": "immortalwrt",
+      "url": "https://github.com/immortalwrt",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "homeproxy",
+          "url": "https://github.com/immortalwrt/homeproxy",
+          "description": "The modern ImmortalWrt proxy platform for ARM64/AMD64 (powered by sing-box)"
+        }
+      ],
+      "notes": [
+        "OpenWrt distribution and the sing-box based HomeProxy.",
+        "Checked through the GitHub API on 2026-12-16. Last push: homeproxy 2026-11-11."
+      ]
+    },
+    {
+      "login": "nikkinikki-org",
+      "url": "https://github.com/nikkinikki-org",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "OpenWrt-nikki",
+          "url": "https://github.com/nikkinikki-org/OpenWrt-nikki",
+          "description": "Transparent Proxy with Mihomo on OpenWrt."
+        },
+        {
+          "name": "OpenWrt-momo",
+          "url": "https://github.com/nikkinikki-org/OpenWrt-momo",
+          "description": "Transparent Proxy with sing-box on OpenWrt."
+        }
+      ],
+      "notes": [
+        "mihomo and sing-box packages for OpenWrt.",
+        "Checked through the GitHub API on 2026-12-16. Last push: OpenWrt-nikki 2026-12-16, OpenWrt-momo 2026-12-09."
+      ]
+    },
+    {
+      "login": "juewuy",
+      "url": "https://github.com/juewuy",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "ShellCrash",
+          "url": "https://github.com/juewuy/ShellCrash",
+          "description": "Run sing-box/mihomo as client in shell"
+        }
+      ],
+      "notes": [
+        "Shell manager for proxy cores on routers.",
+        "Checked through the GitHub API on 2026-12-16. Last push: ShellCrash 2026-12-15."
+      ]
+    },
+    {
+      "login": "sub-store-org",
+      "url": "https://github.com/sub-store-org",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "Sub-Store",
+          "url": "https://github.com/sub-store-org/Sub-Store",
+          "description": "Advanced Subscription Manager for QX, Loon, Surge, Stash, Egern and Shadowrocket!"
+        },
+        {
+          "name": "Sub-Store-Front-End",
+          "url": "https://github.com/sub-store-org/Sub-Store-Front-End",
+          "description": "Sub-Store Progressive Web App"
+        }
+      ],
+      "notes": [
+        "Subscription manager.",
+        "Checked through the GitHub API on 2026-12-16. Last push: Sub-Store 2026-12-16, Sub-Store-Front-End 2026-11-28."
+      ]
+    },
+    {
+      "login": "Loyalsoldier",
+      "url": "https://github.com/Loyalsoldier",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "v2ray-rules-dat",
+          "url": "https://github.com/Loyalsoldier/v2ray-rules-dat",
+          "description": "V2Ray 路由规则文件加强版，可代替 V2Ray 官方 geoip.dat 和 geosite.dat，适用于 V2Ray、Xray-core、mihomo(Clash-Meta)、hysteria、Trojan-Go 和 leaf。Enhanced edition of V2Ray rules dat files, applicable to V2Ray, Xray-core, mihomo(Clash-Meta), hysteria, Trojan-Go and leaf."
+        },
+        {
+          "name": "clash-rules",
+          "url": "https://github.com/Loyalsoldier/clash-rules",
+          "description": "Clash Premium 规则集(RULE-SET)，兼容 ClashX Pro、Clash for Windows 等基于 Clash Premium 内核的客户端。"
+        },
+        {
+          "name": "geoip",
+          "url": "https://github.com/Loyalsoldier/geoip",
+          "description": "GeoIP 增强版，自由定制多种格式 GeoIP 文件，包括但不限于 V2Ray dat 格式文件 geoip.dat、MaxMind mmdb 格式文件、sing-box SRS 格式文件、mihomo MRS 格式文件、Clash ruleset、Surge ruleset、Nginx allow & deny 规则文件等。Enhanced edition of GeoIP for Nginx, V2Ray, Xray-core, Clash, mihomo, sing-box, Shadowrocket, Quantumult X, Surge, hysteria, Trojan-Go, dae, etc."
+        }
+      ],
+      "notes": [
+        "Routing rule data with daily builds.",
+        "Checked through the GitHub API on 2026-12-16. Last push: v2ray-rules-dat 2026-12-15, clash-rules 2026-12-15, geoip 2026-12-16."
+      ]
+    },
+    {
+      "login": "ACL4SSR",
+      "url": "https://github.com/ACL4SSR",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "ACL4SSR",
+          "url": "https://github.com/ACL4SSR/ACL4SSR",
+          "description": "Ad block, GFW list and Clash rule fragments."
+        }
+      ],
+      "notes": [
+        "Rule sets used by many converter templates.",
+        "Checked through the GitHub API on 2026-12-16. Last push: ACL4SSR 2026-12-11."
+      ]
+    },
+    {
+      "login": "gaoyifan",
+      "url": "https://github.com/gaoyifan",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "china-operator-ip",
+          "url": "https://github.com/gaoyifan/china-operator-ip",
+          "description": "中国运营商IPv4/IPv6地址库-每日更新"
+        }
+      ],
+      "notes": [
+        "Address lists by Chinese carrier, useful for DNS views.",
+        "Checked through the GitHub API on 2026-12-16. Last push: china-operator-ip 2026-12-16."
+      ]
+    },
+    {
+      "login": "felixonmars",
+      "url": "https://github.com/felixonmars",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "dnsmasq-china-list",
+          "url": "https://github.com/felixonmars/dnsmasq-china-list",
+          "description": "Chinese-specific configuration to improve your favorite DNS server. Best partner for chnroutes."
+        }
+      ],
+      "notes": [
+        "Domain list for resolution at domestic servers.",
+        "Checked through the GitHub API on 2026-12-16. Last push: dnsmasq-china-list 2026-12-16."
+      ]
+    },
+    {
+      "login": "SukkaW",
+      "url": "https://github.com/SukkaW",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "Surge",
+          "url": "https://github.com/SukkaW/Surge",
+          "description": "Rule Snippet & Rule Set for Surge / Mihomo (Clash.Meta) / Clash Premium (Dreamacro) / sing-box / Surfboard for Android / Stash"
+        }
+      ],
+      "notes": [
+        "Rule sets for Surge, mihomo and sing-box.",
+        "Checked through the GitHub API on 2026-12-16. Last push: Surge 2026-12-16."
+      ]
+    },
+    {
+      "login": "pymumu",
+      "url": "https://github.com/pymumu",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "smartdns",
+          "url": "https://github.com/pymumu/smartdns",
+          "description": "A local DNS server to obtain the fastest website IP for the best Internet experience, support DoT, DoH, DoQ. 一个本地DNS服务器，获取最快的网站IP，获得最佳上网体验，支持DoH，DoT，DoQ。"
+        }
+      ],
+      "notes": [
+        "Local DNS server with speed tests.",
+        "Checked through the GitHub API on 2026-12-16. Last push: smartdns 2026-12-16."
+      ]
+    },
+    {
+      "login": "fscarmen",
+      "url": "https://github.com/fscarmen",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "sing-box",
+          "url": "https://github.com/fscarmen/sing-box",
+          "description": "One-key multi protocol script for sing-box."
+        },
+        {
+          "name": "ArgoX",
+          "url": "https://github.com/fscarmen/ArgoX",
+          "description": "One-key script for Xray with Cloudflare Tunnel."
+        }
+      ],
+      "notes": [
+        "One-key scripts. Read before use: downloads skip certificate checks.",
+        "Checked through the GitHub API on 2026-12-16. Last push: sing-box 2026-12-13, ArgoX 2026-12-10."
+      ]
+    },
+    {
+      "login": "mack-a",
+      "url": "https://github.com/mack-a",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "v2ray-agent",
+          "url": "https://github.com/mack-a/v2ray-agent",
+          "description": "Xray、Tuic、hysteria2、sing-box 八合一一键脚本"
+        }
+      ],
+      "notes": [
+        "Eight-in-one install script.",
+        "Checked through the GitHub API on 2026-12-16. Last push: v2ray-agent 2026-12-15."
+      ]
+    },
+    {
+      "login": "233boy",
+      "url": "https://github.com/233boy",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "sing-box",
+          "url": "https://github.com/233boy/sing-box",
+          "description": "One-key install and management script for sing-box."
+        },
+        {
+          "name": "Xray",
+          "url": "https://github.com/233boy/Xray",
+          "description": "One-key install and management script for Xray."
+        }
+      ],
+      "notes": [
+        "One-key scripts. Read before use: downloads skip certificate checks.",
+        "Checked through the GitHub API on 2026-12-16. Last push: sing-box 2026-11-02, Xray 2026-11-02."
+      ]
+    },
+    {
+      "login": "nxtrace",
+      "url": "https://github.com/nxtrace",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "NTrace-core",
+          "url": "https://github.com/nxtrace/NTrace-core",
+          "description": "NextTrace, an open source visual route tracking CLI tool"
+        }
+      ],
+      "notes": [
+        "NextTrace route tracing tool with network names.",
+        "Checked through the GitHub API on 2026-12-16. Last push: NTrace-core 2026-12-06."
+      ]
+    },
+    {
+      "login": "go-gost",
+      "url": "https://github.com/go-gost",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "gost",
+          "url": "https://github.com/go-gost/gost",
+          "description": "GO Simple Tunnel - a simple tunnel written in golang"
+        }
+      ],
+      "notes": [
+        "Tunnel and forwarding tool, version 3.",
+        "Checked through the GitHub API on 2026-12-16. Last push: gost 2026-12-03."
+      ]
+    },
+    {
+      "login": "zhboner",
+      "url": "https://github.com/zhboner",
+      "region": "zh",
+      "status": [
+        "community"
+      ],
+      "relevant_repositories": [
+        {
+          "name": "realm",
+          "url": "https://github.com/zhboner/realm",
+          "description": "A network relay tool"
+        }
+      ],
+      "notes": [
+        "Small TCP and UDP relay.",
+        "Checked through the GitHub API on 2026-12-16. Last push: realm 2026-08-30."
       ]
     }
-  ]
+  ],
+  "region_note": "region says which community of operators mainly uses the work: fa Persian-speaking, ru Russian-speaking, zh Chinese-speaking, global everywhere. It says nothing about the nationality of a maintainer."
 }

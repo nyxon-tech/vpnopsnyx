@@ -97,7 +97,9 @@ There is no safe generic upgrade. Use a snapshot for rollback.
 | Usage is not counted | Accounting not sent | `tcpdump` on 1813 | Turn on accounting and interim updates on the NAS |
 | Users expire at strange times | Clock or time zone | `timedatectl` | Fix time sync |
 
-## 6. Use from Iran, and leaving it
+## 6. Use from a filtered country, and leaving it
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 Keep IBSng close to the NAS. RADIUS across the border is plain UDP and gets lost, which looks like "wrong password". If the two are apart, run it through a tunnel.
 

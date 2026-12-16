@@ -99,6 +99,8 @@ That single file holds hubs, users, password hashes and keys. Restore test: same
 | Edits lost | File changed while the server ran | | Stop first |
 | Port 443 busy | Another web server | `ss -lntp` | Delete that listener |
 
-## 7. Use from Iran
+## 7. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 L2TP, SSTP and plain OpenVPN are easy to detect and often blocked to foreign addresses. Put the entry on a relay inside the country and carry it out through a tunnel. L2TP needs UDP 500 and 4500 from the relay **to one exit**, with the same source mapping for both. Azure and dynamic DNS names may not open there. See [tunnels.md](../../references/tunnels.md) and [iran-filtering.md](../../references/iran-filtering.md).

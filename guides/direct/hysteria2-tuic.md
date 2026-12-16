@@ -229,7 +229,9 @@ There is no formal link standard for TUIC. If an app rejects the link, deliver a
 | Works until the provider blocks the host | Provider reads high UDP as an attack | Provider mail | Lower caps, ask the provider |
 | Hopping works on one host, not another | nftables/iptables missing in a container | Service log | Run on a real VM, or single port |
 
-## 10. Use from Iran
+## 10. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 - Through a relay: forward raw UDP. Any relay path has the same per-flow limit, so test relay to exit with section 1 as well.
 - Keep one TCP method in the same subscription.

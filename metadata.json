@@ -18,12 +18,15 @@
   "community_snapshot": {
     "profiles_requested": 8,
     "public_repositories_catalogued": 111,
-    "readmes_reviewed": 101
+    "readmes_reviewed": 101,
+    "profiles_listed": 126
   },
   "visual_assets": [
-    "assets/readme/banner-en.jpg",
-    "assets/readme/social-preview.jpg",
-    "assets/readme/hero.png",
+    "assets/readme/banner.svg",
+    "assets/readme/banner-fa.svg",
+    "assets/readme/banner-ru.svg",
+    "assets/readme/banner-zh.svg",
+    "assets/readme/social-preview.png",
     "assets/readme/how-it-works.svg"
   ],
   "readme_languages": {
@@ -53,10 +56,10 @@
     "guide": "docs/distribution.md"
   },
   "runbooks": {
-    "panels": 21,
-    "tunnels": 22,
+    "panels": 27,
+    "tunnels": 24,
     "direct": 10,
-    "clients": 7,
+    "clients": 9,
     "security": 4,
     "server": 2
   },
@@ -65,5 +68,17 @@
     "datacenter_benchmarks": "not-run",
     "reason": "No authorized lab hosts or sanitized live benchmark endpoints are available."
   },
-  "homepage": "https://nyxon.tech/en/work/vpnopsnyx"
+  "homepage": "https://nyxon.tech/en/work/vpnopsnyx",
+  "regions": [
+    "global",
+    "iran",
+    "russia",
+    "china"
+  ],
+  "filtering_guides": [
+    "iran",
+    "russia",
+    "china",
+    "worldwide"
+  ]
 }

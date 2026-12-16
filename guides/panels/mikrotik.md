@@ -141,6 +141,8 @@ Every value is a **string**, also numbers and booleans. Ids look like `*1`. With
 | Sites load half way | MTU | `max-mtu` on the server | Use 1400 and clamp MSS |
 | No more users than N | Licence level | `/system/license/print` | Upgrade the licence |
 
-## 7. Use from Iran
+## 7. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 A MikroTik in Iran is often a good **entry**: users connect inside the country with L2TP or SSTP, and the router sends their traffic to the exit through a tunnel ([gre.md](../tunnels/gre.md), [tunnels.md](../../references/tunnels.md)). L2TP straight to a foreign address is often blocked. Never leave Winbox (8291), API (8728, 8729), WebFig or DNS open to the internet. An open resolver here is used in attacks. See [firewall.md](../security/firewall.md).

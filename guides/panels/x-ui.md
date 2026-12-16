@@ -110,6 +110,8 @@ Upgrade: run the reviewed installer with an explicit tag. Rollback: stop the ser
 
 Treat an old x-ui exposed to the internet as possibly compromised. Follow [incident-response.md](../security/incident-response.md) before you copy its data to a new server.
 
-## 8. Use from Iran
+## 8. Use from a filtered country
 
-Same shape as [3x-ui](3x-ui.md#9-use-from-iran): the panel on the foreign exit, two or more relays in Iran, relay names in the links, and downloads done on the exit and copied in.
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
+
+Same shape as [3x-ui](3x-ui.md#9-use-from-a-filtered-country): the panel on the foreign exit, two or more relays in Iran, relay names in the links, and downloads done on the exit and copied in.

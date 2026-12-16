@@ -191,7 +191,9 @@ Database migrations run at container start. **Rollback** therefore needs the old
 
 **Rollback:** the source panel is only read, so keep it running and point DNS back.
 
-## 9. Use from Iran
+## 9. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 - Panel and nodes abroad. Put relay names in Hosts. At least two relays per location. See [architecture.md](../../references/architecture.md).
 - The panel connects **to** the node. If a node must sit behind a relay, forward `NODE_PORT` for the panel address only.

@@ -67,6 +67,8 @@ Restore on a new host: install Docker, unpack to `/opt/outline`, run the install
 | One key stopped | 30-day limit reached | `metrics/transfer` | Raise the limit |
 | Version changed at night | `watchtower` | `docker logs watchtower` | Section 4 |
 
-## 6. Use from Iran
+## 6. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 Direct use is the weak point. Put the key port behind a relay that forwards TCP and UDP, and set the relay name as the hostname before you create keys. For customers prefer VLESS with Reality or another protocol from [iran-filtering.md](../../references/iran-filtering.md).

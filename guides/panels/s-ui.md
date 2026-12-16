@@ -131,7 +131,9 @@ tar -czf "/root/backup/s-ui-cert-$TS.tgz" /root/cert 2>/dev/null
 | Bot gets a login page or an error on `/api` | Cookie API used | URL | Use `/apiv2` with `Token:` |
 | Hysteria2 or TUIC works for a minute, then dies | UDP limits on the path | Long test, not an echo | [iran-filtering.md](../../references/iran-filtering.md#1-signature-table) |
 
-## 7. Use from Iran
+## 7. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 - Run it on the foreign exit and put two or more relays in front. TCP protocols (VLESS with Reality, Trojan, AnyTLS) survive relays better than QUIC ones.
 - Relays carry one exit each, because there are no nodes. Several exits means several panels and several subscription links, or a bot that merges them.

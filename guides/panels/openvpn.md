@@ -115,6 +115,8 @@ Restore (impact: full outage): `systemctl stop openvpnas`, build each `.db` agai
 | Two users kick each other | One file on two devices | `client list`, status | One file per device, or `--multi-client` |
 | Slow on TCP | TCP inside TCP on a lossy path | Compare with UDP inside a tunnel | Use UDP inside the tunnel |
 
-## 7. Use from Iran
+## 7. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 Shape that works: user to relay in Iran, relay to exit through an encrypted tunnel ([tunnels.md](../../references/tunnels.md)), OpenVPN server on the exit. The first hop stays inside the country. The endpoint in the `.ovpn` file is the relay name. Put two `remote` lines in each file, one per relay. `tls-crypt` hides the control channel but does not hide that this is OpenVPN.

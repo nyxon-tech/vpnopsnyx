@@ -1,6 +1,6 @@
 # Tunnel Runbooks: Choose, Build, Switch
 
-A tunnel carries traffic from a relay inside Iran to an exit abroad. This page turns **measured facts** into a method. Then open one runbook. Every tunnel change needs two-sided
+A tunnel carries traffic from a relay inside a filtered country to an exit abroad. The measurements were collected in Iran; the method is the same everywhere. For country specifics read [Russian entry servers](russia-entry-relays.md) or [mainland and Hong Kong entries](china-relays.md). This page turns **measured facts** into a method. Then open one runbook. Every tunnel change needs two-sided
 configuration capture, an out-of-band management path, verification through the transported application, and a timed rollback.
 
 **Two rules that have no exception**
@@ -124,7 +124,7 @@ Never repair the live path in place. Build beside it, then move.
 | 8. Clean up | disable the old unit, delete its rules, close its port, write down the final state | `ss -lntup` shows only what you expect |
 
 ```bash
-P=21901; R=203.0.113.10        # run on a third server in Iran
+P=21901; R=203.0.113.10        # run on a third server in the same country
 for i in $(seq 20); do curl -sk -m 8 -o /dev/null -w '%{http_code}\n' --resolve www.example.com:$P:$R https://www.example.com:$P/; done | sort | uniq -c
 ```
 

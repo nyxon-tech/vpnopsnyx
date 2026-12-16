@@ -7,7 +7,7 @@ Upstream activity checked 2026-12-16.
 |---|---|---|---|---|
 | OpenVPN | https://github.com/OpenVPN/openvpn | `official` | GPL-2.0 | 2.7.10 (2026-12-02) |
 | OpenVPN installers | angristan/openvpn-install, Nyr/openvpn-install, hwdsl2/openvpn-install | `third-party` | MIT | pushes in 2026-12 and 2026-09 |
-| L2TP/IPsec + IKEv2 | https://github.com/hwdsl2/setup-ipsec-vpn (Libreswan, xl2tpd) | `third-party` | see repo | push 2026-12-13 |
+| L2TP/IPsec + IKEv2 | https://github.com/hwdsl2/setup-ipsec-vpn (Libreswan, xl2tpd) | `third-party` | CC BY-SA 3.0 | push 2026-12-13 |
 | IKEv2 | https://github.com/strongswan/strongswan | `official` | GPL-2.0 | 6.2.0 (2026-12-07) |
 | SSTP and others | https://github.com/SoftEtherVPN/SoftEtherVPN | `official` | Apache-2.0 | 5.2.5192 (2026-11-23) |
 | AnyConnect compatible | https://gitlab.com/ocserv/ocserv | `official` | GPL-2.0 or later | 1.6.1 (2026-12-05). The GitHub copy is an archive from 2021 |
@@ -60,6 +60,8 @@ Back up the whole `/etc/openvpn` directory (mode 0600, it holds the CA key). Res
 - `AUTH_FAILED`, `TLS key negotiation failed to occur within 60 seconds` and `Cannot resolve host` are the three lines to look for in a customer's log.
 
 ## 3. L2TP/IPsec and IKEv2 with the hwdsl2 script
+
+`vpnsetup.sh` is only a loader: it fetches the real script from `master`, so pinning it pins nothing. To run what you read, download the script for your system from a fixed commit: [self-hosted-classics.md](../panels/self-hosted-classics.md).
 
 ```bash
 curl -fsSL -o vpnsetup.sh https://raw.githubusercontent.com/hwdsl2/setup-ipsec-vpn/master/vpnsetup.sh
@@ -228,7 +230,9 @@ vpncmd localhost /SERVER /ADMINHUB:DEFAULT /CMD UserList
 | ocserv: `Login failed` with camouflage | URL without the secret | Server log | Full URL |
 | SSTP: 0x800B0109 | Untrusted certificate | Browser test of the same host | Public certificate |
 
-## 8. Use from Iran
+## 8. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 - UDP 500, 4500 and 1194 are the first ports to close, and OpenVPN is recognised on any port.
 - TLS-based ones (ocserv, SSTP) share the fate of any TLS server: IP or domain block. ocserv with camouflage is the best of this page.

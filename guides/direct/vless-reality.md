@@ -177,7 +177,7 @@ vless://UUID@203.0.113.10:443?type=xhttp&encryption=none&security=reality&sni=ww
 ```
 
 - Every value is URL-encoded. `fp` is mandatory for REALITY.
-- Use `fp=chrome` or `fp=firefox`. Upstream guarantees only chrome, firefox and safari; `randomized` can fail against a new server (XTLS/Xray-core issue 6714).
+- Use `fp=chrome` or `fp=firefox`. In Russia test `firefox` first, and prefer your own domain as the target over a famous one: [russia-filtering.md](../../references/russia-filtering.md). Upstream guarantees only chrome, firefox and safari; `randomized` can fail against a new server (XTLS/Xray-core issue 6714).
 - `pbk` is the public key. If a client says `invalid "password"`, the value is cut or is not a key (the new name of `publicKey` is `password`).
 
 ## 9. Verify
@@ -220,7 +220,9 @@ vless://UUID@203.0.113.10:443?type=xhttp&encryption=none&security=reality&sni=ww
 - `mldsa65Seed` and `mldsa65Verify`: extra post-quantum signature. The target certificate chain must be larger than 3500 bytes.
 - VLESS Encryption (`xray vlessenc`): encrypts VLESS itself. Useful when there is no TLS or REALITY around it, and needs a new core on both sides.
 
-## 12. Use from Iran
+## 12. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 - Short IDs, keys and paths do not protect against an address block. Rotation of IPs and low user count per IP do.
 - Direct REALITY from an in-country datacentre server at high volume has led to destination blocks lasting hours. See [../../references/iran-filtering.md](../../references/iran-filtering.md). Customer devices at home are a different case.

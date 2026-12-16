@@ -148,7 +148,9 @@ sqlite3 /root/backup/marzban.sqlite3 'PRAGMA integrity_check;'
 | Node connected, no traffic | Firewall or filtered path on the inbound port | Test with a real client from Iran | [iran-filtering.md](../../references/iran-filtering.md) |
 | `database is locked` | SQLite under load | Logs | Move to MariaDB in a planned window |
 
-## 7. Use from Iran
+## 7. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 - The panel and nodes sit abroad. Users reach nodes through relays. Put the relay's name in the host settings, not the node's IP.
 - If the panel sits inside Iran and the nodes outside, the panel must open 62050 and 62051 outwards. These links can be throttled. A panel abroad is simpler.

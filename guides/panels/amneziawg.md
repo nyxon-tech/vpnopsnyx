@@ -95,7 +95,9 @@ NAT and forwarding are the same as [wireguard.md](../tunnels/wireguard.md).
 | Works, then dies after minutes | UDP is limited on this path | Long transfer test | Other port, other operator, or a TCP protocol |
 | Need details | | `echo "module amneziawg +p" > /sys/kernel/debug/dynamic_debug/control; dmesg -wT` | Turn off again with `-p` |
 
-## 6. Use from Iran
+## 6. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 - It hides WireGuard from signature filters. It does **not** help where UDP itself is limited or the exit address is blocked. See the UDP row in [iran-filtering.md](../../references/iran-filtering.md#1-signature-table).
 - Relays must forward UDP. A relay does not need to know the parameters.

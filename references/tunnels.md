@@ -150,13 +150,16 @@ table ip relay_dnat {
   chain pre  { type nat hook prerouting priority -110;
     tcp dport 21001 counter dnat to EXIT_DE_IP:21001
     tcp dport 21003 counter dnat to EXIT_FI_IP:21003
-    tcp dport 8000  counter dnat to PANEL_IP:8000 }
+    tcp dport 8000  counter dnat to PANEL_IP:8000
+  }
   chain post { type nat hook postrouting priority 90;
     ip daddr EXIT_DE_IP tcp dport 21001 masquerade
     ip daddr EXIT_FI_IP tcp dport 21003 masquerade
-    ip daddr PANEL_IP   tcp dport 8000  masquerade }
+    ip daddr PANEL_IP   tcp dport 8000  masquerade
+  }
   chain mssclamp { type filter hook forward priority -150;
-    tcp flags syn tcp option maxseg size set rt mtu }
+    tcp flags syn tcp option maxseg size set rt mtu
+  }
 }
 ```
 Plus `net.ipv4.ip_forward=1`, a systemd oneshot unit that reloads the file at boot, and conntrack sizing:

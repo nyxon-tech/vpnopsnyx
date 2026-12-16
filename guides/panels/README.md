@@ -21,11 +21,12 @@ echo "== containers"
 docker ps -a --format '{{.Names}}|{{.Image}}|{{.Status}}' 2>/dev/null
 echo "== services"
 systemctl list-units --type=service --all --no-legend --plain 2>/dev/null | awk '{print $1,$3,$4}' \
- | grep -iE 'x-ui|s-ui|rebecca|marz|pasar|pg-node|hiddify|hysteria|wg-|awg|openvpn|vpnserver|softether|headscale|ibs|sing-box|xray'
+ | grep -iE 'x-ui|s-ui|rebecca|marz|pasar|pg-node|hiddify|hysteria|v2node|V2bX|XrayR|ppanel|horizon|wg-|awg|openvpn|vpnserver|softether|headscale|ibs|sing-box|xray'
 echo "== paths"
 ls -d /usr/local/x-ui /etc/x-ui /usr/local/s-ui /opt/marzban /opt/marzban-node /opt/Marzban-node \
   /etc/opt/marzneshin /var/lib/marznode /opt/pasarguard /opt/pg-node /opt/rebecca /opt/hiddify-manager \
   /opt/remnawave /opt/remnanode /etc/hysteria /opt/WGDashboard /etc/wireguard /etc/amnezia/amneziawg \
+  /opt/Xboard /etc/v2node /etc/V2bX /etc/XrayR /opt/ppanel-server /etc/PPanel-node \
   /etc/openvpn /usr/local/openvpn_as /usr/local/vpnserver /opt/outline /usr/local/IBSng /opt/ibsng 2>/dev/null
 echo "== ports"
 ss -lntupH 2>/dev/null | awk '{print $1,$5,$7}' | sort -u
@@ -38,6 +39,11 @@ echo "== x-ui family"
 | `/usr/local/x-ui`, and the script names `MHSanaei/3x-ui` | 3x-ui | [3x-ui.md](3x-ui.md) |
 | `/usr/local/x-ui`, and the script names something else | alireza0, TX-UI, vaxilu or a fork | [x-ui.md](x-ui.md) |
 | `/usr/local/s-ui`, ports 2095 and 2096 | S-UI | [s-ui.md](s-ui.md) |
+| port 7001, container `xboard`, `.docker/.data/` next to `compose.yaml` | Xboard | [xboard-v2board.md](xboard-v2board.md) |
+| `config/v2board.php`, `php artisan horizon` running | V2Board or a fork | [xboard-v2board.md](xboard-v2board.md) |
+| `config/.config.php` and a file `xcat` | SSPanel-UIM | [sspanel-uim.md](sspanel-uim.md) |
+| `/etc/v2node`, `/etc/V2bX`, `/etc/XrayR` | **Node** of a V2Board, Xboard or SSPanel panel | [node-backends.md](node-backends.md) |
+| `/opt/ppanel-server`, `/etc/PPanel-node` | PPanel, its node | [chinese-ecosystem.md](chinese-ecosystem.md#1-ppanel) |
 | `/opt/marzban`, image `gozargah/marzban` | Marzban | [marzban.md](marzban.md) |
 | `/etc/opt/marzneshin`, image `dawsh/marzneshin` | Marzneshin | [marzneshin.md](marzneshin.md) |
 | only `/var/lib/marznode`, port 53042 | Marzneshin **node** | [marzneshin.md](marzneshin.md) |
@@ -75,6 +81,20 @@ Several can be true: an old panel is often left behind. The live one is the one 
 | [x-ui (alireza0)](x-ui.md) | Xray | No | As Xray | Cookie | One server, one admin | Same paths as 3x-ui |
 | [GoGuard](goguard.md) | Uses other panels | n/a | n/a | `X-API-Key` | Buyers of such a service | Closed, `unverified` |
 | [Blitz](blitz.md) | Hysteria2 | No | Hysteria2 | n/a | Nothing new | `deprecated`, archived |
+
+### Shop panels with separate nodes
+
+Shop, plans, tickets and users in one web application. Mostly used by Chinese-speaking sellers.
+
+| Panel | State | Best for | Watch out |
+|---|---|---|---|
+| [Xboard](xboard-v2board.md) | Fixes only, last commit 2026-11-02 | A new install of this family | Account takeovers in 2026. Keep it updated |
+| [V2Board fork of wyx2685](xboard-v2board.md) | Active | Already on V2Board | No releases, you follow `master` |
+| V2Board original | `deprecated` since 2023-06 | Nothing | Security fixes are not merged |
+| [SSPanel-UIM](sspanel-uim.md) | Active, 26.3.0 | Existing SSPanel sites | Weak REALITY support. XrayR is gone |
+| [PPanel](chinese-ecosystem.md#1-ppanel) | Active, young | A new project with signed releases | Version 2 is from 2026-11 |
+
+The node programs (v2node, Xboard-Node, V2bX, XrayR and what replaced them): [node-backends.md](node-backends.md). Panels, shop bots, router packages and installers of the Russian-speaking community: [russian-ecosystem.md](russian-ecosystem.md). Algo, hwdsl2, PiVPN, Pritunl, Firezone, Defguard, Nebula: [self-hosted-classics.md](self-hosted-classics.md), for personal and team use, not for selling plans.
 
 ### Classic VPN and WireGuard
 

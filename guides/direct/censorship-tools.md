@@ -186,6 +186,8 @@ docker logs --tail 50 mtg
 | [ValdikSS/GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI) | Windows | Release 0.2.2 from 2022, push 2026-01-19 |
 | [hufrea/byedpi](https://github.com/hufrea/byedpi) | Linux, Windows, used inside Android apps | v0.17.3 |
 | dovecoteescapee/ByeDPIAndroid | Android | Last push 2024-09-05: unmaintained |
+| romanvht/ByeByeDPI | Android | Active fork, last push 2026-12-10 |
+| bol-van/zapret, zapret2 | Linux, OpenWrt, Windows | Active, last push 2026-12-06 and 2026-12-16. Details: [russian-ecosystem.md](../panels/russian-ecosystem.md) |
 
 They open sites that are blocked by name, and need settings per carrier. They cannot reach blocked addresses and they encrypt nothing. Do not offer them as a VPN.
 

@@ -185,7 +185,9 @@ Users and links survive when the subscription path and JWT secret come across wi
 
 Marzneshin and x-ui sources: [PasarGuard/migrations](https://github.com/PasarGuard/migrations) (last push 2026-05-31). It writes a map of old to new links and a small redirect service so old subscription URLs keep working.
 
-## 9. Use from Iran
+## 9. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 - Keep the panel and nodes abroad, with two or more relays per location. Hosts carry the relay name. Details: [references/pasarguard.md](../../references/pasarguard.md), [architecture.md](../../references/architecture.md).
 - For a server inside Iran the scripts repo has an offline path in `iran-sanction/`: `pasarguard-standalone.tar.gz` and `pg-node-standalone.tar.gz` in the releases. The bundles contain scripts, **not** images. Pull the images abroad, `docker save`, copy, `docker load`.

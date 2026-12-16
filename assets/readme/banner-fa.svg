@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="t d" xml:lang="fa"><title id="t">VPNOpsNyx</title><desc id="d">An example session tests relays in Iran, Russia and China against six exits, finds one dead leg and one lossy link, and waits for the operator's approval before a DNS change.</desc>
+<rect width="1200" height="600" rx="24" fill="#090b14"/><path fill="#f3f0e8" d="M726.4 150 704.4 94.5H716L732.9 139.4H728.5L745.6 94.5H757L734.9 150ZM770.8 129.4V120.7H783.7Q786.3 120.7 788.3 119.6Q790.4 118.6 791.5 116.6Q792.7 114.7 792.7 111.9Q792.7 109.2 791.5 107.3Q790.4 105.3 788.3 104.3Q786.3 103.2 783.7 103.2H770.8V94.5H784.9Q790.1 94.5 794.3 96.6Q798.5 98.7 801 102.7Q803.4 106.6 803.4 111.9Q803.4 117.3 801 121.2Q798.5 125.1 794.3 127.3Q790.1 129.4 784.9 129.4ZM762.9 150V94.5H773.7V150ZM810.3 150V94.5H817.8L821.1 105.2V150ZM848.7 150 815.7 107.3 817.8 94.5 850.8 137.1ZM848.7 150 845.7 139.6V94.5H856.4V150ZM892.5 150.9Q886.4 150.9 881.1 148.7Q875.9 146.4 871.9 142.5Q868 138.6 865.8 133.4Q863.6 128.2 863.6 122.2Q863.6 116.1 865.8 111Q868 105.8 871.9 101.9Q875.8 97.9 881 95.8Q886.2 93.6 892.3 93.6Q898.4 93.6 903.6 95.8Q908.8 97.9 912.8 101.9Q916.7 105.8 918.9 111Q921.1 116.2 921.1 122.2Q921.1 128.2 918.9 133.4Q916.7 138.7 912.8 142.6Q908.9 146.5 903.7 148.7Q898.5 150.9 892.5 150.9ZM892.3 140.9Q897.6 140.9 901.6 138.5Q905.6 136.1 907.8 131.9Q910.1 127.7 910.1 122.2Q910.1 118 908.8 114.6Q907.5 111.2 905.1 108.7Q902.8 106.3 899.5 104.9Q896.3 103.6 892.3 103.6Q887.1 103.6 883.1 105.9Q879.1 108.2 876.9 112.4Q874.6 116.6 874.6 122.2Q874.6 126.3 875.9 129.8Q877.2 133.2 879.5 135.7Q881.9 138.2 885.1 139.5Q888.4 140.9 892.3 140.9ZM948.4 150.8Q944.3 150.8 941 149.1Q937.7 147.4 935.7 144.5Q933.7 141.5 933.5 137.8V124.2Q933.7 120.5 935.7 117.5Q937.7 114.5 941 112.8Q944.3 111.1 948.4 111.1Q953.7 111.1 957.9 113.7Q962.1 116.3 964.5 120.8Q966.9 125.3 966.9 131Q966.9 136.6 964.5 141.1Q962.1 145.6 957.9 148.2Q953.7 150.8 948.4 150.8ZM927.2 166V111.8H937.6V121.9L935.8 131.2L937.5 140.4V166ZM946.6 141.2Q949.5 141.2 951.7 139.9Q953.8 138.6 955.1 136.3Q956.3 133.9 956.3 130.9Q956.3 127.9 955.1 125.6Q953.8 123.2 951.7 121.9Q949.5 120.6 946.6 120.6Q943.8 120.6 941.6 121.9Q939.4 123.2 938.2 125.6Q937 127.9 937 130.9Q937 133.9 938.2 136.3Q939.4 138.6 941.6 139.9Q943.8 141.2 946.6 141.2ZM985.5 150.9Q982.3 150.9 979.2 150Q976.1 149.2 973.4 147.6Q970.8 146 968.9 143.8L975.1 137.6Q977.1 139.8 979.7 140.9Q982.2 142.1 985.4 142.1Q987.9 142.1 989.2 141.3Q990.6 140.6 990.6 139.2Q990.6 137.6 989.2 136.7Q987.8 135.9 985.6 135.3Q983.4 134.7 981 133.9Q978.5 133.2 976.3 132Q974.1 130.7 972.7 128.5Q971.4 126.4 971.4 122.9Q971.4 119.2 973.2 116.6Q974.9 113.9 978.2 112.4Q981.5 110.9 986.1 110.9Q990.8 110.9 994.6 112.6Q998.5 114.2 1001 117.5L994.8 123.8Q993 121.7 990.8 120.7Q988.6 119.7 986.2 119.7Q983.8 119.7 982.6 120.4Q981.4 121.1 981.4 122.4Q981.4 123.8 982.8 124.6Q984.2 125.4 986.4 126Q988.6 126.6 991 127.4Q993.4 128.1 995.6 129.5Q997.8 130.8 999.2 133Q1000.5 135.2 1000.5 138.7Q1000.5 144.3 996.5 147.6Q992.4 150.9 985.5 150.9ZM1007.3 150V94.5H1014.8L1018 105.2V150ZM1045.7 150 1012.7 107.3 1014.8 94.5 1047.8 137.1ZM1045.7 150 1042.6 139.6V94.5H1053.4V150ZM1074.3 150.3 1058.3 111.8H1069.6L1080.1 141.2H1076.4L1087.4 111.8H1098.7L1081.6 150.3ZM1063.7 166 1075.4 141.4 1081.6 150.3 1074.7 166ZM1126.4 150 1116.4 134.5 1114.3 133 1099.4 111.8H1111.7L1120.9 125.9L1122.9 127.3L1138.6 150ZM1098.6 150 1114.2 128.2 1120.1 135.2 1110.3 150ZM1123.2 132.9 1117.2 125.9 1126.3 111.8H1137.9Z"/>
+<text x="1138" y="212" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei','Noto Sans SC','Vazirmatn','Noto Sans Arabic',Tahoma,'Helvetica Neue',Arial,sans-serif" font-size="29" font-weight="400" fill="#f3f0e8" text-anchor="start" direction="rtl">مهارتی که ایجنت هوش مصنوعی</text>
+<text x="1138" y="254" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei','Noto Sans SC','Vazirmatn','Noto Sans Arabic',Tahoma,'Helvetica Neue',Arial,sans-serif" font-size="29" font-weight="400" fill="#f3f0e8" text-anchor="start" direction="rtl">با آن ناوگان VPN را می‌گرداند.</text>
+<text x="1138" y="324" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei','Noto Sans SC','Vazirmatn','Noto Sans Arabic',Tahoma,'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="400" fill="#aaaec4" text-anchor="start" direction="rtl">با دیتای واقعی می‌سنجد.</text>
+<text x="1138" y="355" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei','Noto Sans SC','Vazirmatn','Noto Sans Arabic',Tahoma,'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="400" fill="#aaaec4" text-anchor="start" direction="rtl">فقط با تأیید شما تغییر می‌دهد.</text>
+<text x="1138" y="438" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei','Noto Sans SC','Vazirmatn','Noto Sans Arabic',Tahoma,'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="600" fill="#a8b2ff" text-anchor="start" direction="rtl">پنل‌ها</text>
+<text x="990" y="438" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei','Noto Sans SC','Vazirmatn','Noto Sans Arabic',Tahoma,'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="600" fill="#a8b2ff" text-anchor="start" direction="rtl">تونل‌ها</text>
+<text x="842" y="438" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei','Noto Sans SC','Vazirmatn','Noto Sans Arabic',Tahoma,'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="600" fill="#a8b2ff" text-anchor="start" direction="rtl">رله‌ها</text>
+<text x="1138" y="482" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei','Noto Sans SC','Vazirmatn','Noto Sans Arabic',Tahoma,'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="600" fill="#a8b2ff" text-anchor="start" direction="rtl">برنامه‌ها</text>
+<text x="990" y="482" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei','Noto Sans SC','Vazirmatn','Noto Sans Arabic',Tahoma,'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="600" fill="#a8b2ff" text-anchor="start" direction="rtl">دیداس</text>
+<text x="842" y="482" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei','Noto Sans SC','Vazirmatn','Noto Sans Arabic',Tahoma,'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="600" fill="#a8b2ff" text-anchor="start" direction="rtl">سرورها</text>
+<text x="1138" y="548" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei','Noto Sans SC','Vazirmatn','Noto Sans Arabic',Tahoma,'Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="400" fill="#7d82a3" text-anchor="end" >nyxon.tech</text>
+<g transform="translate(-500 0)">
+<rect x="548" y="44" width="604" height="512" rx="16" fill="#0e1120" stroke="#303345" stroke-width="1.5"/><path d="M548 90H1152" stroke="#303345" stroke-width="1.5"/>
+<circle cx="574" cy="67" r="6" fill="#303345"/>
+<circle cx="594" cy="67" r="6" fill="#303345"/>
+<circle cx="614" cy="67" r="6" fill="#303345"/>
+<text x="850" y="73" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="16" font-weight="400" fill="#7d82a3" text-anchor="middle" >example session</text>
+<text x="576" y="126" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="20" font-weight="400" fill="#a8b2ff" text-anchor="start" >›</text>
+<text x="598" y="126" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="19" font-weight="600" fill="#f3f0e8" text-anchor="start" >check every relay to every exit</text>
+<text x="792" y="166" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="16" font-weight="400" fill="#7d82a3" text-anchor="middle" >DE</text>
+<text x="854" y="166" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="16" font-weight="400" fill="#7d82a3" text-anchor="middle" >NL</text>
+<text x="916" y="166" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="16" font-weight="400" fill="#7d82a3" text-anchor="middle" >FI</text>
+<text x="978" y="166" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="16" font-weight="400" fill="#7d82a3" text-anchor="middle" >US</text>
+<text x="1040" y="166" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="16" font-weight="400" fill="#7d82a3" text-anchor="middle" >SG</text>
+<text x="1102" y="166" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="16" font-weight="400" fill="#7d82a3" text-anchor="middle" >JP</text>
+<text x="576" y="200" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="18" font-weight="400" fill="#f3f0e8" text-anchor="start" >tehran</text>
+<circle cx="792" cy="194" r="7" fill="#7ee2a8"/>
+<circle cx="854" cy="194" r="7" fill="#7ee2a8"/>
+<circle cx="916" cy="194" r="7" fill="#7ee2a8"/>
+<circle cx="978" cy="194" r="7" fill="#7ee2a8"/>
+<circle cx="1040" cy="194" r="7" fill="#7ee2a8"/>
+<circle cx="1102" cy="194" r="7" fill="#7ee2a8"/>
+<text x="576" y="234" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="18" font-weight="400" fill="#f3f0e8" text-anchor="start" >moscow</text>
+<circle cx="792" cy="228" r="7" fill="#7ee2a8"/>
+<circle cx="854" cy="228" r="7" fill="#7ee2a8"/>
+<circle cx="916" cy="228" r="7" fill="#7ee2a8"/>
+<circle cx="978" cy="228" r="6" fill="none" stroke="#ffc069" stroke-width="2.5"/><path d="M978 222a6 6 0 0 0 0 12z" fill="#ffc069"/>
+<circle cx="1040" cy="228" r="7" fill="#7ee2a8"/>
+<circle cx="1102" cy="228" r="7" fill="#7ee2a8"/>
+<text x="576" y="268" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="18" font-weight="400" fill="#f3f0e8" text-anchor="start" >st-petersburg</text>
+<circle cx="792" cy="262" r="7" fill="#7ee2a8"/>
+<circle cx="854" cy="262" r="7" fill="#7ee2a8"/>
+<circle cx="916" cy="262" r="7" fill="#7ee2a8"/>
+<circle cx="978" cy="262" r="7" fill="#7ee2a8"/>
+<circle cx="1040" cy="262" r="7" fill="#7ee2a8"/>
+<circle cx="1102" cy="262" r="7" fill="#7ee2a8"/>
+<text x="576" y="302" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="18" font-weight="400" fill="#f3f0e8" text-anchor="start" >shanghai</text>
+<circle cx="792" cy="296" r="7" fill="#7ee2a8"/>
+<path d="M848 290l12 12m0-12l-12 12" stroke="#ff7b8b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="916" cy="296" r="7" fill="#7ee2a8"/>
+<circle cx="978" cy="296" r="7" fill="#7ee2a8"/>
+<circle cx="1040" cy="296" r="7" fill="#7ee2a8"/>
+<circle cx="1102" cy="296" r="7" fill="#7ee2a8"/>
+<text x="576" y="336" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="18" font-weight="400" fill="#f3f0e8" text-anchor="start" >guangzhou</text>
+<circle cx="792" cy="330" r="7" fill="#7ee2a8"/>
+<circle cx="854" cy="330" r="7" fill="#7ee2a8"/>
+<circle cx="916" cy="330" r="7" fill="#7ee2a8"/>
+<circle cx="978" cy="330" r="7" fill="#7ee2a8"/>
+<circle cx="1040" cy="330" r="7" fill="#7ee2a8"/>
+<circle cx="1102" cy="330" r="7" fill="#7ee2a8"/>
+<text x="576" y="382" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="17" font-weight="600" fill="#ffc069" text-anchor="start" >!</text>
+<text x="598" y="382" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="17" font-weight="400" fill="#aaaec4" text-anchor="start" >moscow to US: 35% loss, 11 s per page</text>
+<text x="576" y="410" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="17" font-weight="600" fill="#ff7b8b" text-anchor="start" >×</text>
+<text x="598" y="410" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="17" font-weight="400" fill="#aaaec4" text-anchor="start" >shanghai to NL: stalls after 16 KB</text>
+<rect x="576" y="434" width="548" height="98" rx="12" fill="#090b14" stroke="#a8b2ff" stroke-width="1.5"/>
+<text x="598" y="468" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="18" font-weight="600" fill="#f3f0e8" text-anchor="start" >Pull shanghai from nl.example.com?</text>
+<text x="598" y="496" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="16" font-weight="400" fill="#7d82a3" text-anchor="start" >4 relays stay</text>
+<text x="598" y="517" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="16" font-weight="400" fill="#7d82a3" text-anchor="start" >rollback ready</text>
+<rect x="886" y="486" width="112" height="30" rx="6" fill="#a8b2ff"/><rect x="1010" y="486" width="92" height="30" rx="6" fill="none" stroke="#303345" stroke-width="1.5"/>
+<text x="942" y="507" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="16" font-weight="600" fill="#090b14" text-anchor="middle" >y approve</text>
+<text x="1056" y="507" font-family="'SF Mono','Cascadia Mono','JetBrains Mono',Menlo,Consolas,ui-monospace,monospace" font-size="16" font-weight="400" fill="#aaaec4" text-anchor="middle" >n keep</text>
+</g></svg>

@@ -1,6 +1,6 @@
 # wg-easy runbook
 
-**Source:** https://github.com/wg-easy/wg-easy (docs: https://wg-easy.github.io/wg-easy/)
+**Source:** https://github.com/wg-easy/wg-easy (docs: https://wg-easy.github.io/wg-easy/latest/)
 **Trust:** `verified`, `official`. **Licence:** AGPL-3.0.
 **Upstream activity:** v15.5.0 (2026-10-24), last push 2026-12-16 (checked 2026-12-16).
 **One line:** WireGuard plus a small web page in one container, for one interface.
@@ -84,6 +84,8 @@ docker compose start
 | No handshake | UDP 51820 closed or filtered | `tcpdump -ni any udp port 51820` on the host | Firewall or a relay |
 | Container fails on start | No kernel module | `modprobe wireguard` on the host | Install the kernel package |
 
-## 7. Use from Iran
+## 7. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 Same limits as any WireGuard: often blocked on direct paths. Version 15 has **experimental** AmneziaWG support (`EXPERIMENTAL_AWG=true` with the kernel module on the host). For customers use [amneziawg.md](amneziawg.md) or an Xray panel behind relays.

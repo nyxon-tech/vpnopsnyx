@@ -1,0 +1,1991 @@
+{
+  "schema_version": "1.0",
+  "reviewed_at": "2026-12-16",
+  "note": "Tools described in the country and community runbooks. Panels, tunnels, clients and cores used everywhere are in the other registry files.",
+  "items": [
+    {
+      "name": "Algo VPN",
+      "repository": "https://github.com/trailofbits/algo",
+      "category": "vpn-installer",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/self-hosted-classics.md",
+      "region": "global"
+    },
+    {
+      "name": "setup-ipsec-vpn",
+      "repository": "https://github.com/hwdsl2/setup-ipsec-vpn",
+      "category": "vpn-installer",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "CC-BY-SA-3.0",
+      "last_push": "2026-12-13",
+      "runbook": "guides/panels/self-hosted-classics.md",
+      "region": "global"
+    },
+    {
+      "name": "hwdsl2 wireguard-install",
+      "repository": "https://github.com/hwdsl2/wireguard-install",
+      "category": "vpn-installer",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-13",
+      "runbook": "guides/panels/self-hosted-classics.md",
+      "region": "global"
+    },
+    {
+      "name": "Nyr openvpn-install",
+      "repository": "https://github.com/Nyr/openvpn-install",
+      "category": "vpn-installer",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "MIT",
+      "last_push": "2026-09-22",
+      "runbook": "guides/panels/self-hosted-classics.md",
+      "region": "global"
+    },
+    {
+      "name": "Nyr wireguard-install",
+      "repository": "https://github.com/Nyr/wireguard-install",
+      "category": "vpn-installer",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "MIT",
+      "last_push": "2026-09-16",
+      "runbook": "guides/panels/self-hosted-classics.md",
+      "region": "global"
+    },
+    {
+      "name": "angristan wireguard-install",
+      "repository": "https://github.com/angristan/wireguard-install",
+      "category": "vpn-installer",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-14",
+      "runbook": "guides/panels/self-hosted-classics.md",
+      "region": "global"
+    },
+    {
+      "name": "PiVPN",
+      "repository": "https://github.com/pivpn/pivpn",
+      "category": "vpn-installer",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-04",
+      "runbook": "guides/panels/self-hosted-classics.md",
+      "region": "global"
+    },
+    {
+      "name": "Pritunl",
+      "repository": "https://github.com/pritunl/pritunl",
+      "category": "team-vpn-server",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "proprietary, non-commercial use only",
+      "last_push": "2026-12-13",
+      "runbook": "guides/panels/self-hosted-classics.md",
+      "region": "global"
+    },
+    {
+      "name": "Firezone",
+      "repository": "https://github.com/firezone/firezone",
+      "category": "zero-trust-access",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "Apache-2.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/self-hosted-classics.md",
+      "region": "global"
+    },
+    {
+      "name": "Defguard",
+      "repository": "https://github.com/DefGuard/defguard",
+      "category": "team-vpn-server",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "AGPL-3.0 core, separate enterprise licence",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/self-hosted-classics.md",
+      "region": "global"
+    },
+    {
+      "name": "WireGuard Portal",
+      "repository": "https://github.com/h44z/wg-portal",
+      "category": "wireguard-dashboard",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-14",
+      "runbook": "guides/panels/self-hosted-classics.md",
+      "region": "global"
+    },
+    {
+      "name": "Nebula",
+      "repository": "https://github.com/slackhq/nebula",
+      "category": "overlay-network",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-15",
+      "runbook": "guides/panels/self-hosted-classics.md",
+      "region": "global"
+    },
+    {
+      "name": "Streisand",
+      "repository": "https://github.com/StreisandEffect/streisand",
+      "category": "vpn-installer",
+      "status": [
+        "deprecated"
+      ],
+      "license": "unknown, see repository",
+      "last_push": "2021-05-04",
+      "runbook": "guides/panels/self-hosted-classics.md",
+      "region": "global"
+    },
+    {
+      "name": "subscription-page",
+      "repository": "https://github.com/remnawave/subscription-page",
+      "category": "panel-addon",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-11-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "remnawave-reverse-proxy",
+      "repository": "https://github.com/eGamesAPI/remnawave-reverse-proxy",
+      "category": "panel-addon",
+      "status": [
+        "verified",
+        "third-party"
+      ],
+      "license": "MIT",
+      "last_push": "2026-10-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "remnawave-scripts",
+      "repository": "https://github.com/DigneZzZ/remnawave-scripts",
+      "category": "panel-addon",
+      "status": [
+        "verified",
+        "third-party"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-10",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "RemnaSetup",
+      "repository": "https://github.com/Capybara-z/RemnaSetup",
+      "category": "panel-addon",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-08-09",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "remnawave-installer",
+      "repository": "https://github.com/xxphantom/remnawave-installer",
+      "category": "panel-addon",
+      "status": [
+        "community"
+      ],
+      "license": "none",
+      "last_push": "2026-09-05",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "remnawave-backup-restore",
+      "repository": "https://github.com/distillium/remnawave-backup-restore",
+      "category": "panel-addon",
+      "status": [
+        "verified",
+        "third-party"
+      ],
+      "license": "MIT",
+      "last_push": "2026-11-26",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "warp-native",
+      "repository": "https://github.com/distillium/warp-native",
+      "category": "panel-addon",
+      "status": [
+        "verified",
+        "third-party"
+      ],
+      "license": "MIT",
+      "last_push": "2026-10-04",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "Orion",
+      "repository": "https://github.com/legiz-ru/Orion",
+      "category": "panel-addon",
+      "status": [
+        "third-party"
+      ],
+      "license": "MIT",
+      "last_push": "2026-10-14",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "remnawave-telegram-sub-mini-app",
+      "repository": "https://github.com/maposia/remnawave-telegram-sub-mini-app",
+      "category": "panel-addon",
+      "status": [
+        "third-party"
+      ],
+      "license": "none",
+      "last_push": "2026-08-01",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "remnawave-admin",
+      "repository": "https://github.com/Case211/remnawave-admin",
+      "category": "panel-addon",
+      "status": [
+        "third-party"
+      ],
+      "license": "AGPL-3.0 with plugin exception",
+      "last_push": "2026-12-14",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "remnawave-cloudflare-nodes",
+      "repository": "https://github.com/hteppl/remnawave-cloudflare-nodes",
+      "category": "panel-addon",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-09-11",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "amneziawg-installer",
+      "repository": "https://github.com/bivlked/amneziawg-installer",
+      "category": "amneziawg-panel",
+      "status": [
+        "verified",
+        "third-party"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-08",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "AWG-Router",
+      "repository": "https://github.com/r-slashslash/AWG-Router",
+      "category": "amneziawg-panel",
+      "status": [
+        "verified",
+        "third-party"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "Amnezia-Web-Panel",
+      "repository": "https://github.com/PRVTPRO/Amnezia-Web-Panel",
+      "category": "amneziawg-panel",
+      "status": [
+        "verified",
+        "third-party"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-15",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "amneziawg-ui",
+      "repository": "https://github.com/mycelium-mesh/amneziawg-ui",
+      "category": "amneziawg-panel",
+      "status": [
+        "third-party"
+      ],
+      "license": "Apache-2.0",
+      "last_push": "2026-12-10",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "amneziawg-web-ui",
+      "repository": "https://github.com/AlexisHW/amneziawg-web-ui",
+      "category": "amneziawg-panel",
+      "status": [
+        "community"
+      ],
+      "license": "none",
+      "last_push": "2026-12-09",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "w0rng/amnezia-wg-easy",
+      "repository": "https://github.com/w0rng/amnezia-wg-easy",
+      "category": "amneziawg-panel",
+      "status": [
+        "deprecated"
+      ],
+      "license": "custom",
+      "last_push": "2024-09-22",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "spcfox/amnezia-wg-easy (archived)",
+      "repository": "https://github.com/spcfox/amnezia-wg-easy",
+      "category": "amneziawg-panel",
+      "status": [
+        "deprecated"
+      ],
+      "license": "custom",
+      "last_push": "2025-11-24",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "lucx-ui",
+      "repository": "https://github.com/AlexeyLCP/lucx-ui",
+      "category": "xray-panel",
+      "status": [
+        "third-party"
+      ],
+      "license": "GPL-3.0 and PolyForm-Noncommercial-1.0.0 (own parts)",
+      "last_push": "2026-12-13",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "3ax-ui",
+      "repository": "https://github.com/coinman-dev/3ax-ui",
+      "category": "xray-panel",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-13",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "3x-ui-dual-domain",
+      "repository": "https://github.com/Shepard86rus/3x-ui-dual-domain",
+      "category": "xray-panel",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-15",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "mistgate",
+      "repository": "https://github.com/Mistgate/mistgate",
+      "category": "xray-panel",
+      "status": [
+        "community"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "meridian",
+      "repository": "https://github.com/getmeridian/meridian",
+      "category": "xray-panel",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "CELERITY-panel",
+      "repository": "https://github.com/ClickDevTech/CELERITY-panel",
+      "category": "hysteria-panel",
+      "status": [
+        "third-party"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-12",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "remnashop",
+      "repository": "https://github.com/remnashop/remnashop",
+      "category": "shop-bot",
+      "status": [
+        "verified",
+        "third-party"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "remnawave-telegram-shop",
+      "repository": "https://github.com/Jolymmiels/remnawave-telegram-shop",
+      "category": "shop-bot",
+      "status": [
+        "verified",
+        "third-party"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-12-02",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "remnawave-bedolaga-telegram-bot",
+      "repository": "https://github.com/BEDOLAGA-DEV/remnawave-bedolaga-telegram-bot",
+      "category": "shop-bot",
+      "status": [
+        "verified",
+        "third-party"
+      ],
+      "license": "MIT with Commons Clause",
+      "last_push": "2026-11-13",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "remnawave-minishop",
+      "repository": "https://github.com/3252a8/remnawave-minishop",
+      "category": "shop-bot",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "Solo_bot",
+      "repository": "https://github.com/Vladless/Solo_bot",
+      "category": "shop-bot",
+      "status": [
+        "community"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "XRay-bot",
+      "repository": "https://github.com/QueenDekim/XRay-bot",
+      "category": "shop-bot",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-07-13",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "3xui-shop (archived)",
+      "repository": "https://github.com/snoups/3xui-shop",
+      "category": "shop-bot",
+      "status": [
+        "deprecated"
+      ],
+      "license": "MIT",
+      "last_push": "2025-11-02",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "remnawave-tg-shop (archived)",
+      "repository": "https://github.com/kavore/remnawave-tg-shop",
+      "category": "shop-bot",
+      "status": [
+        "deprecated"
+      ],
+      "license": "MIT",
+      "last_push": "2026-05-03",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "xray-checker",
+      "repository": "https://github.com/kutovoys/xray-checker",
+      "category": "monitoring",
+      "status": [
+        "community"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-09-10",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "whitebox",
+      "repository": "https://github.com/quyxishi/whitebox",
+      "category": "monitoring",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-10-14",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "xray-torrent-blocker",
+      "repository": "https://github.com/kutovoys/xray-torrent-blocker",
+      "category": "monitoring",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-01-24",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "remnawave-limiter",
+      "repository": "https://github.com/syvlech/remnawave-limiter",
+      "category": "monitoring",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-07",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "AS_Network_List",
+      "repository": "https://github.com/C24Be/AS_Network_List",
+      "category": "monitoring",
+      "status": [
+        "community"
+      ],
+      "license": "BSD-2-Clause",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "podkop",
+      "repository": "https://github.com/itdoginfo/podkop",
+      "category": "router",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-2.0",
+      "last_push": "2026-10-24",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "podkop-engine",
+      "repository": "https://github.com/podkop-net/podkop-engine",
+      "category": "router",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "SSClash",
+      "repository": "https://github.com/zerolabnet/SSClash",
+      "category": "router",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-2.0",
+      "last_push": "2026-08-02",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "awg-openwrt",
+      "repository": "https://github.com/Slava-Shchipunov/awg-openwrt",
+      "category": "router",
+      "status": [
+        "community"
+      ],
+      "license": "none",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "jameszeroX/XKeen",
+      "repository": "https://github.com/jameszeroX/XKeen",
+      "category": "router",
+      "status": [
+        "community"
+      ],
+      "license": "BSD-3-Clause",
+      "last_push": "2026-12-15",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "Skrill0/XKeen",
+      "repository": "https://github.com/Skrill0/XKeen",
+      "category": "router",
+      "status": [
+        "deprecated"
+      ],
+      "license": "none",
+      "last_push": "2024-02-25",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "XKeen-UI",
+      "repository": "https://github.com/zxc-rv/XKeen-UI",
+      "category": "router",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "awg-manager",
+      "repository": "https://github.com/hoaxisr/awg-manager",
+      "category": "router",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "HydraRoute",
+      "repository": "https://github.com/Ground-Zerro/HydraRoute",
+      "category": "router",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-11-25",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "amneziawg-mikrotik-c",
+      "repository": "https://github.com/timbrs/amneziawg-mikrotik-c",
+      "category": "router",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-06",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "mihomo-proxy-ros",
+      "repository": "https://github.com/Medium1992/mihomo-proxy-ros",
+      "category": "router",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "zapret2",
+      "repository": "https://github.com/bol-van/zapret2",
+      "category": "local-dpi-tool",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "zapret-discord-youtube",
+      "repository": "https://github.com/Flowseal/zapret-discord-youtube",
+      "category": "local-dpi-tool",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-12",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "zapret-openwrt",
+      "repository": "https://github.com/remittor/zapret-openwrt",
+      "category": "local-dpi-tool",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-08-06",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "nfqws2-keenetic",
+      "repository": "https://github.com/nfqws/nfqws2-keenetic",
+      "category": "local-dpi-tool",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-15",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "byedpi",
+      "repository": "https://github.com/hufrea/byedpi",
+      "category": "local-dpi-tool",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-04",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "ByeByeDPI",
+      "repository": "https://github.com/romanvht/ByeByeDPI",
+      "category": "local-dpi-tool",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-10",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "ByeDPIAndroid",
+      "repository": "https://github.com/dovecoteescapee/ByeDPIAndroid",
+      "category": "local-dpi-tool",
+      "status": [
+        "deprecated"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2024-09-05",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "GoodbyeDPI",
+      "repository": "https://github.com/ValdikSS/GoodbyeDPI",
+      "category": "local-dpi-tool",
+      "status": [
+        "community"
+      ],
+      "license": "Apache-2.0",
+      "last_push": "2026-01-19",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "spoofdpi",
+      "repository": "https://github.com/xvzc/spoofdpi",
+      "category": "local-dpi-tool",
+      "status": [
+        "community"
+      ],
+      "license": "Apache-2.0",
+      "last_push": "2026-12-13",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "youtubeUnblock",
+      "repository": "https://github.com/Waujito/youtubeUnblock",
+      "category": "local-dpi-tool",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-08-30",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "tg-ws-proxy",
+      "repository": "https://github.com/Flowseal/tg-ws-proxy",
+      "category": "local-dpi-tool",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-13",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "roscomvpn-routing",
+      "repository": "https://github.com/hydraponique/roscomvpn-routing",
+      "category": "routing-list",
+      "status": [
+        "community"
+      ],
+      "license": "none",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "amnezia-tunneling-ru",
+      "repository": "https://github.com/lib4u/amnezia-tunneling-ru",
+      "category": "routing-list",
+      "status": [
+        "community"
+      ],
+      "license": "none",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "ru-direct",
+      "repository": "https://github.com/kyoresuas/ru-direct",
+      "category": "routing-list",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "ru-blocklist",
+      "repository": "https://github.com/UnRKN/ru-blocklist",
+      "category": "routing-list",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-05",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "ru_gov_zapret",
+      "repository": "https://github.com/kutovoys/ru_gov_zapret",
+      "category": "routing-list",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "RKNHardering",
+      "repository": "https://github.com/xtclovver/RKNHardering",
+      "category": "checker",
+      "status": [
+        "community"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-07-26",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "VPN-Detector",
+      "repository": "https://github.com/cherepavel/VPN-Detector",
+      "category": "checker",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-08-19",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "olcrtc (archived)",
+      "repository": "https://github.com/openlibrecommunity/olcrtc",
+      "category": "research",
+      "status": [
+        "deprecated"
+      ],
+      "license": "none",
+      "last_push": "2026-12-13",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "twl (archived)",
+      "repository": "https://github.com/openlibrecommunity/twl",
+      "category": "research",
+      "status": [
+        "deprecated"
+      ],
+      "license": "none",
+      "last_push": "2026-09-30",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "russia-mobile-internet-whitelist",
+      "repository": "https://github.com/hxehex/russia-mobile-internet-whitelist",
+      "category": "whitelist-data",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-07-24",
+      "runbook": "references/russia-filtering.md",
+      "region": "ru"
+    },
+    {
+      "name": "freeze-check",
+      "repository": "https://github.com/MarkSinD/freeze-check",
+      "category": "checker",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-04",
+      "runbook": "references/russia-filtering.md",
+      "region": "ru"
+    },
+    {
+      "name": "dpi-checkers",
+      "repository": "https://github.com/hyperion-cs/dpi-checkers",
+      "category": "checker",
+      "status": [
+        "community"
+      ],
+      "license": "Apache-2.0",
+      "last_push": "2026-12-01",
+      "runbook": "references/russia-filtering.md",
+      "region": "ru"
+    },
+    {
+      "name": "dpi-detector",
+      "repository": "https://github.com/Runnin4ik/dpi-detector",
+      "category": "checker",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-11-09",
+      "runbook": "references/russia-filtering.md",
+      "region": "ru"
+    },
+    {
+      "name": "cascade-configs",
+      "repository": "https://github.com/Tenvpn/cascade-configs",
+      "category": "cascade-guide",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-11-16",
+      "runbook": "guides/tunnels/russia-entry-relays.md",
+      "region": "ru"
+    },
+    {
+      "name": "russia-v2ray-rules-dat",
+      "repository": "https://github.com/runetfreedom/russia-v2ray-rules-dat",
+      "category": "routing-list",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/tunnels/russia-entry-relays.md",
+      "region": "ru"
+    },
+    {
+      "name": "russia-blocked-geosite",
+      "repository": "https://github.com/runetfreedom/russia-blocked-geosite",
+      "category": "routing-list",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/tunnels/russia-entry-relays.md",
+      "region": "ru"
+    },
+    {
+      "name": "russia-blocked-geoip",
+      "repository": "https://github.com/runetfreedom/russia-blocked-geoip",
+      "category": "routing-list",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/tunnels/russia-entry-relays.md",
+      "region": "ru"
+    },
+    {
+      "name": "roscomvpn-geosite",
+      "repository": "https://github.com/hydraponique/roscomvpn-geosite",
+      "category": "routing-list",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-05",
+      "runbook": "guides/tunnels/russia-entry-relays.md",
+      "region": "ru"
+    },
+    {
+      "name": "roscomvpn-geoip",
+      "repository": "https://github.com/hydraponique/roscomvpn-geoip",
+      "category": "routing-list",
+      "status": [
+        "community"
+      ],
+      "license": "none",
+      "last_push": "2026-12-16",
+      "runbook": "guides/tunnels/russia-entry-relays.md",
+      "region": "ru"
+    },
+    {
+      "name": "allow-domains",
+      "repository": "https://github.com/itdoginfo/allow-domains",
+      "category": "routing-list",
+      "status": [
+        "community"
+      ],
+      "license": "none",
+      "last_push": "2026-12-15",
+      "runbook": "guides/tunnels/russia-entry-relays.md",
+      "region": "ru"
+    },
+    {
+      "name": "Re-filter-lists",
+      "repository": "https://github.com/1andrevich/Re-filter-lists",
+      "category": "routing-list",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-13",
+      "runbook": "guides/tunnels/russia-entry-relays.md",
+      "region": "ru"
+    },
+    {
+      "name": "bedolaga-cabinet",
+      "repository": "https://github.com/BEDOLAGA-DEV/bedolaga-cabinet",
+      "category": "shop-bot",
+      "status": [
+        "community"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-11-13",
+      "runbook": "guides/panels/russian-ecosystem.md",
+      "region": "ru"
+    },
+    {
+      "name": "z-i",
+      "repository": "https://github.com/zapret-info/z-i",
+      "category": "routing-list",
+      "status": [
+        "deprecated"
+      ],
+      "license": "none",
+      "last_push": "2025-10-01",
+      "runbook": "guides/tunnels/russia-entry-relays.md",
+      "region": "ru"
+    },
+    {
+      "name": "V2Board",
+      "repository": "https://github.com/v2board/v2board",
+      "category": "panel",
+      "status": [
+        "deprecated",
+        "unmaintained"
+      ],
+      "license": "MIT",
+      "last_push": "2024-03-19",
+      "runbook": "guides/panels/xboard-v2board.md",
+      "region": "zh"
+    },
+    {
+      "name": "V2Board (wyx2685 fork)",
+      "repository": "https://github.com/wyx2685/v2board",
+      "category": "panel",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/xboard-v2board.md",
+      "region": "zh"
+    },
+    {
+      "name": "Xboard",
+      "repository": "https://github.com/cedar2025/Xboard",
+      "category": "panel",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "MIT",
+      "last_push": "2026-11-02",
+      "runbook": "guides/panels/xboard-v2board.md",
+      "region": "zh"
+    },
+    {
+      "name": "SSPanel-UIM",
+      "repository": "https://github.com/Anankke/SSPanel-UIM",
+      "category": "panel",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-12",
+      "runbook": "guides/panels/sspanel-uim.md",
+      "region": "zh"
+    },
+    {
+      "name": "Xboard-Node",
+      "repository": "https://github.com/cedar2025/Xboard-Node",
+      "category": "node-backend",
+      "status": [
+        "community"
+      ],
+      "license": "none",
+      "last_push": "2026-04-19",
+      "runbook": "guides/panels/node-backends.md",
+      "region": "zh"
+    },
+    {
+      "name": "v2node",
+      "repository": "https://github.com/wyx2685/v2node",
+      "category": "node-backend",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "MPL-2.0",
+      "last_push": "2026-12-12",
+      "runbook": "guides/panels/node-backends.md",
+      "region": "zh"
+    },
+    {
+      "name": "V2bX (wyx2685)",
+      "repository": "https://github.com/wyx2685/V2bX",
+      "category": "node-backend",
+      "status": [
+        "deprecated",
+        "archived"
+      ],
+      "license": "MPL-2.0",
+      "last_push": "2025-12-02",
+      "runbook": "guides/panels/node-backends.md",
+      "region": "zh"
+    },
+    {
+      "name": "V2bX (original)",
+      "repository": "https://github.com/InazumaV/V2bX",
+      "category": "node-backend",
+      "status": [
+        "deprecated",
+        "archived"
+      ],
+      "license": "MPL-2.0",
+      "last_push": "2024-11-23",
+      "runbook": "guides/panels/node-backends.md",
+      "region": "zh"
+    },
+    {
+      "name": "XrayR",
+      "repository": "https://github.com/XrayR-project/XrayR",
+      "category": "node-backend",
+      "status": [
+        "deprecated",
+        "emptied"
+      ],
+      "license": "none",
+      "last_push": "2026-07-02",
+      "runbook": "guides/panels/node-backends.md",
+      "region": "zh"
+    },
+    {
+      "name": "XrayR (modusnyan)",
+      "repository": "https://github.com/modusnyan/XrayR",
+      "category": "node-backend",
+      "status": [
+        "unverified"
+      ],
+      "license": "MPL-2.0",
+      "last_push": "2026-07-15",
+      "runbook": "guides/panels/node-backends.md",
+      "region": "zh"
+    },
+    {
+      "name": "XrayRP",
+      "repository": "https://github.com/Mtoly/XrayRP",
+      "category": "node-backend",
+      "status": [
+        "unverified"
+      ],
+      "license": "MPL-2.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/node-backends.md",
+      "region": "zh"
+    },
+    {
+      "name": "XrayR (HoshinoNeko)",
+      "repository": "https://github.com/HoshinoNeko/XrayR",
+      "category": "node-backend",
+      "status": [
+        "unverified"
+      ],
+      "license": "MPL-2.0",
+      "last_push": "2026-12-11",
+      "runbook": "guides/panels/sspanel-uim.md",
+      "region": "zh"
+    },
+    {
+      "name": "V2bX (Shannon-x)",
+      "repository": "https://github.com/Shannon-x/V2bX",
+      "category": "node-backend",
+      "status": [
+        "unverified"
+      ],
+      "license": "MPL-2.0",
+      "last_push": "2026-12-10",
+      "runbook": "guides/panels/node-backends.md",
+      "region": "zh"
+    },
+    {
+      "name": "PPanel backend",
+      "repository": "https://github.com/perfect-panel/backend",
+      "category": "panel",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-13",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "PPanel frontend",
+      "repository": "https://github.com/perfect-panel/frontend",
+      "category": "panel",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "PPanel node",
+      "repository": "https://github.com/perfect-panel/ppanel-node",
+      "category": "node-backend",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "MPL-2.0",
+      "last_push": "2026-12-01",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "ProxyPanel",
+      "repository": "https://github.com/ProxyPanel/ProxyPanel",
+      "category": "panel",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-11-23",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "slinxlink node",
+      "repository": "https://github.com/slinxlink/node",
+      "category": "panel",
+      "status": [
+        "unverified"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-13",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "rust-xboard",
+      "repository": "https://github.com/huangming774/rust-xboard",
+      "category": "panel",
+      "status": [
+        "unverified"
+      ],
+      "license": "Apache-2.0",
+      "last_push": "2026-12-09",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "233boy sing-box",
+      "repository": "https://github.com/233boy/sing-box",
+      "category": "install-script",
+      "status": [
+        "community",
+        "high-impact"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-11-02",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "233boy Xray",
+      "repository": "https://github.com/233boy/Xray",
+      "category": "install-script",
+      "status": [
+        "community",
+        "high-impact"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-11-02",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "v2ray-agent",
+      "repository": "https://github.com/mack-a/v2ray-agent",
+      "category": "install-script",
+      "status": [
+        "community",
+        "high-impact"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-12-15",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "fscarmen sing-box",
+      "repository": "https://github.com/fscarmen/sing-box",
+      "category": "install-script",
+      "status": [
+        "community",
+        "high-impact"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-13",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "ArgoX",
+      "repository": "https://github.com/fscarmen/ArgoX",
+      "category": "install-script",
+      "status": [
+        "community",
+        "high-impact"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-10",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "sba",
+      "repository": "https://github.com/fscarmen/sba",
+      "category": "install-script",
+      "status": [
+        "community",
+        "high-impact"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-11-15",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "x-ui-yg",
+      "repository": "https://github.com/yonggekkk/x-ui-yg",
+      "category": "install-script",
+      "status": [
+        "unverified",
+        "high-impact"
+      ],
+      "license": "none",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "argosbx",
+      "repository": "https://github.com/yonggekkk/argosbx",
+      "category": "install-script",
+      "status": [
+        "unverified",
+        "high-impact"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "sing-box-yg",
+      "repository": "https://github.com/yonggekkk/sing-box-yg",
+      "category": "install-script",
+      "status": [
+        "unverified",
+        "high-impact"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "xray-vless-reality",
+      "repository": "https://github.com/crazypeace/xray-vless-reality",
+      "category": "install-script",
+      "status": [
+        "community"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-11-23",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "naive script",
+      "repository": "https://github.com/crazypeace/naive",
+      "category": "install-script",
+      "status": [
+        "community"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2025-12-31",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "across",
+      "repository": "https://github.com/teddysun/across",
+      "category": "install-script",
+      "status": [
+        "community"
+      ],
+      "license": "Apache-2.0",
+      "last_push": "2026-04-04",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "hysteria-install",
+      "repository": "https://github.com/Misaka-blog/hysteria-install",
+      "category": "install-script",
+      "status": [
+        "deprecated",
+        "unmaintained"
+      ],
+      "license": "none",
+      "last_push": "2024-04-18",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "subconverter",
+      "repository": "https://github.com/tindy2013/subconverter",
+      "category": "converter",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-07-09",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "subconverter (MetaCubeX)",
+      "repository": "https://github.com/MetaCubeX/subconverter",
+      "category": "converter",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-02-09",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "subconverter (asdlokj1qpi233)",
+      "repository": "https://github.com/asdlokj1qpi233/subconverter",
+      "category": "converter",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-10-27",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "Sub-Store",
+      "repository": "https://github.com/sub-store-org/Sub-Store",
+      "category": "converter",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "sublink-worker",
+      "repository": "https://github.com/7Sageer/sublink-worker",
+      "category": "converter",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-01",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "sublinkX",
+      "repository": "https://github.com/gooaclok819/sublinkX",
+      "category": "converter",
+      "status": [
+        "deprecated",
+        "unmaintained"
+      ],
+      "license": "MIT",
+      "last_push": "2025-06-14",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "CF-Workers-SUB",
+      "repository": "https://github.com/cmliu/CF-Workers-SUB",
+      "category": "converter",
+      "status": [
+        "deprecated",
+        "archived"
+      ],
+      "license": "Apache-2.0",
+      "last_push": "2026-06-25",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "clash-rules",
+      "repository": "https://github.com/Loyalsoldier/clash-rules",
+      "category": "rules",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-15",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "v2ray-rules-dat",
+      "repository": "https://github.com/Loyalsoldier/v2ray-rules-dat",
+      "category": "rules",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-15",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "meta-rules-dat",
+      "repository": "https://github.com/MetaCubeX/meta-rules-dat",
+      "category": "rules",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "ACL4SSR",
+      "repository": "https://github.com/ACL4SSR/ACL4SSR",
+      "category": "rules",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "last_push": "2026-12-11",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "ios_rule_script",
+      "repository": "https://github.com/blackmatrix7/ios_rule_script",
+      "category": "rules",
+      "status": [
+        "deprecated",
+        "archived"
+      ],
+      "license": "GPL-2.0",
+      "last_push": "2026-10-27",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "Nezha",
+      "repository": "https://github.com/nezhahq/nezha",
+      "category": "monitoring",
+      "status": [
+        "community",
+        "active",
+        "high-impact"
+      ],
+      "license": "WTFPL",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "Nezha agent",
+      "repository": "https://github.com/nezhahq/agent",
+      "category": "monitoring",
+      "status": [
+        "community",
+        "active",
+        "high-impact"
+      ],
+      "license": "WTFPL",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "Komari",
+      "repository": "https://github.com/komari-monitor/komari",
+      "category": "monitoring",
+      "status": [
+        "community",
+        "active",
+        "high-impact"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-15",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "Komari agent",
+      "repository": "https://github.com/komari-monitor/komari-agent",
+      "category": "monitoring",
+      "status": [
+        "community",
+        "active",
+        "high-impact"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-14",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "ServerStatus",
+      "repository": "https://github.com/cppla/ServerStatus",
+      "category": "monitoring",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-02",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "ServerStatus-Hotaru",
+      "repository": "https://github.com/cokemine/ServerStatus-Hotaru",
+      "category": "monitoring",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2025-12-09",
+      "runbook": "guides/panels/chinese-ecosystem.md",
+      "region": "zh"
+    },
+    {
+      "name": "flux-panel",
+      "repository": "https://github.com/bqlpfy/flux-panel",
+      "category": "forwarding-panel",
+      "status": [
+        "community",
+        "paused",
+        "high-impact"
+      ],
+      "license": "Apache-2.0",
+      "last_push": "2026-04-23",
+      "runbook": "guides/tunnels/china-relays.md",
+      "region": "zh"
+    },
+    {
+      "name": "FLVX",
+      "repository": "https://github.com/Sagit-chu/flvx",
+      "category": "forwarding-panel",
+      "status": [
+        "community",
+        "active",
+        "high-impact"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-14",
+      "runbook": "guides/tunnels/china-relays.md",
+      "region": "zh"
+    },
+    {
+      "name": "ForwardX",
+      "repository": "https://github.com/poouo/Forwardx",
+      "category": "forwarding-panel",
+      "status": [
+        "community",
+        "active",
+        "high-impact"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/tunnels/china-relays.md",
+      "region": "zh"
+    },
+    {
+      "name": "Nekopass",
+      "repository": "https://github.com/hajidishu/nekopass",
+      "category": "forwarding-panel",
+      "status": [
+        "unverified",
+        "high-impact"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-15",
+      "runbook": "guides/tunnels/china-relays.md",
+      "region": "zh"
+    },
+    {
+      "name": "realm script",
+      "repository": "https://github.com/wcwq99/realm",
+      "category": "forwarding-panel",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-06-13",
+      "runbook": "guides/tunnels/china-relays.md",
+      "region": "zh"
+    },
+    {
+      "name": "china-operator-ip",
+      "repository": "https://github.com/gaoyifan/china-operator-ip",
+      "category": "dns-data",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-16",
+      "runbook": "guides/tunnels/china-relays.md",
+      "region": "zh"
+    },
+    {
+      "name": "NextTrace",
+      "repository": "https://github.com/nxtrace/NTrace-core",
+      "category": "diagnostics",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-06",
+      "runbook": "references/china-filtering.md",
+      "region": "zh"
+    },
+    {
+      "name": "backtrace (oneclickvirt)",
+      "repository": "https://github.com/oneclickvirt/backtrace",
+      "category": "diagnostics",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "Apache-2.0",
+      "last_push": "2026-12-16",
+      "runbook": "references/china-filtering.md",
+      "region": "zh"
+    },
+    {
+      "name": "backtrace",
+      "repository": "https://github.com/zhanghanyun/backtrace",
+      "category": "diagnostics",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2025-06-10",
+      "runbook": "references/china-filtering.md",
+      "region": "zh"
+    },
+    {
+      "name": "OpenClash",
+      "repository": "https://github.com/vernesong/OpenClash",
+      "category": "router-client",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-14",
+      "runbook": "guides/clients/support-playbook-zh.md",
+      "region": "zh"
+    },
+    {
+      "name": "PassWall",
+      "repository": "https://github.com/Openwrt-Passwall/openwrt-passwall",
+      "category": "router-client",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/clients/support-playbook-zh.md",
+      "region": "zh"
+    },
+    {
+      "name": "HomeProxy",
+      "repository": "https://github.com/immortalwrt/homeproxy",
+      "category": "router-client",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "GPL-2.0",
+      "last_push": "2026-11-11",
+      "runbook": "guides/clients/support-playbook-zh.md",
+      "region": "zh"
+    },
+    {
+      "name": "Nikki",
+      "repository": "https://github.com/nikkinikki-org/OpenWrt-nikki",
+      "category": "router-client",
+      "status": [
+        "community",
+        "active"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/clients/support-playbook-zh.md",
+      "region": "zh"
+    },
+    {
+      "name": "nyanpass",
+      "repository": "https://nyanpass.pages.dev/",
+      "category": "forwarding-panel",
+      "status": [
+        "unverified",
+        "closed-source",
+        "high-impact"
+      ],
+      "license": "proprietary",
+      "last_push": null,
+      "runbook": "guides/tunnels/china-relays.md",
+      "region": "zh"
+    }
+  ]
+}

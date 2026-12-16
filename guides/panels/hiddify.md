@@ -162,7 +162,9 @@ On a new server change DNS for every domain, then let it issue certificates. Unt
 | One operator in Iran cannot connect | That domain or IP is filtered there | Data test per operator | Add another domain type or a relay. [iran-filtering.md](../../references/iran-filtering.md) |
 | Disk full | Logs or old JSON dumps | `du -sh /opt/hiddify-manager/data/*` | Set `backup_keep_days`, trim logs |
 
-## 7. Use from Iran
+## 7. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 - Run it abroad. Users reach it straight, through a CDN domain, or through relays.
 - The panel has domain types for direct, CDN, relay and Reality use. For a relay add the relay's name as a **relay** domain, so links carry it. Keep two or more relays per location.

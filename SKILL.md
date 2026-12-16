@@ -1,14 +1,14 @@
 ---
 name: vpnopsnyx
 description: >
-  Operate, install, verify, secure and troubleshoot production VPN/proxy infrastructure: panels, nodes,
-  cores, relays, tunnels, direct connection methods, subscriptions, client apps, DNS, certificates and the
-  servers under them. Use when an operator asks about 3x-ui/Sanaei, x-ui, PasarGuard, Marzban, Marzneshin,
-  Remnawave, Hiddify, S-UI, Rebecca, GoGuard, WGDashboard, wg-easy, MikroTik, IBSng, OpenVPN, L2TP, Xray,
-  sing-box, Reality, XHTTP, Hysteria2, TUIC, WireGuard, AmneziaWG, Backhaul, BackPack, rathole, FRP, GOST,
-  Paqet, GRE/IPIP/SIT/VXLAN, DNAT relays, Cloudflare DNS or CDN, filtering in Iran, client apps such as
-  Happ, Hiddify, v2rayNG, Streisand or Throne, a customer who cannot connect, a slow or dead location,
-  DDoS, firewall, SSH hardening, abuse tickets, backups, monitoring, capacity, or moving a server.
+  Operate, install, secure and troubleshoot production VPN/proxy infrastructure in Iran, Russia, China and
+  elsewhere: panels, nodes, cores, relays, tunnels, direct methods, subscriptions, client apps, DNS and servers.
+  Use when an operator asks about 3x-ui, x-ui, PasarGuard, Marzban, Marzneshin, Remnawave, Hiddify, S-UI,
+  Xboard, V2Board, SSPanel, XrayR, Amnezia, WGDashboard, MikroTik, OpenVPN, L2TP, Xray, sing-box, mihomo,
+  Reality, XHTTP, Hysteria2, TUIC, AnyTLS, Shadowsocks, WireGuard, AmneziaWG, Backhaul, rathole, FRP, GOST,
+  realm, GRE, DNAT or IEPL relays, Cloudflare, DPI, TSPU, GFW or Iran filtering, apps such as Happ, Hiddify,
+  v2rayNG or Clash, a customer who cannot connect, a slow or dead location, DDoS, firewall, SSH hardening,
+  abuse tickets, backups, monitoring, capacity, or moving a server.
 license: MIT
 metadata:
   short-description: AI skill for VPN and network operations
@@ -109,16 +109,28 @@ Load one file for the problem, then follow its links. Do not load the whole repo
 | "check everything" | Live Fleet Data, then `scripts/node/health.sh` and `scripts/relay/data_matrix.sh` | `guides/server/README.md` §11 |
 | "every location died at once" | panel host and its keep-alive, before any tunnel | `references/incidents.md` 93, `references/pasarguard.md` §24 |
 | "a location is slow or dead" | Real Data Test through every advertised relay | `references/tunnels.md` §20 to §24, `references/incidents.md` |
-| "it works for some and fails for others" | `scripts/relay/split_legs.sh`, then the customer's carrier | `references/tunnels.md` §23, `references/iran-filtering.md` |
-| "everything through one relay is dead" | quota, then international path, then tunnel | `references/capacity.md` §12, `references/iran-filtering.md` |
-| "the IP is blocked" | test from two in-country probes and one abroad | `references/iran-filtering.md`, `guides/direct/README.md` |
-| "a customer cannot connect" | app, operator, time, one or all configs | `guides/clients/support-playbook.md` |
+| "it works for some and fails for others" | `scripts/relay/split_legs.sh`, then the customer's carrier | `references/tunnels.md` §23, the country's filtering page |
+| "everything through one relay is dead" | quota, then international path, then tunnel | `references/capacity.md` §12, the country's filtering page |
+| "the IP is blocked" | test from two in-country probes and one abroad | the country's filtering page, `guides/direct/README.md` |
+| "a customer cannot connect" | app, operator, time, one or all configs | `guides/clients/support-playbook.md` (Russia: `-ru`, China: `-zh`) |
 | "the subscription does not update" | fetch it through every address with the app's user agent | `guides/clients/subscriptions.md`, `references/pasarguard.md` §16 |
 | "are we under DDoS?" | `scripts/node/ddos_triage.sh` (read-only) | `guides/security/ddos.md` |
 | "we were hacked", leaked key, abuse ticket | contain and keep evidence | `guides/security/incident-response.md` |
 | "the bot cannot create or renew users" | test a POST from the bot's server | `references/bot-panel-integration.md` |
 | "a node is offline" | is the port listening on the node? | `references/pasarguard.md` §12, §15 |
 | "which panel or tunnel should I use?" | facts first, then the decision tables | `guides/panels/README.md`, `guides/tunnels/README.md`, `guides/direct/README.md` |
+
+### Start from the country
+
+Ask where the customers are when it is not clear. What is blocked, which relay works and which apps exist differ by country,
+so never carry a finding from one country to another without a test there.
+
+| Customers in | Filtering and diagnosis | Entry servers and relays | Panels and tools used there | Support replies |
+|---|---|---|---|---|
+| Iran | `references/iran-filtering.md` | `guides/tunnels/README.md` | `guides/panels/README.md` | `guides/clients/support-playbook.md` |
+| Russia | `references/russia-filtering.md` | `guides/tunnels/russia-entry-relays.md` | `guides/panels/russian-ecosystem.md` | `guides/clients/support-playbook-ru.md` |
+| China | `references/china-filtering.md` | `guides/tunnels/china-relays.md` | `guides/panels/xboard-v2board.md`, `guides/panels/sspanel-uim.md`, `guides/panels/node-backends.md`, `guides/panels/chinese-ecosystem.md` | `guides/clients/support-playbook-zh.md` |
+| Anywhere else, or a hotel, campus or office network | `references/filtering-worldwide.md` | `guides/tunnels/README.md`, only if the direct path fails | `guides/panels/README.md`, `guides/panels/self-hosted-classics.md` | `guides/clients/support-playbook.md` |
 
 ### Panels, tunnels, direct methods, clients
 
@@ -137,7 +149,6 @@ Load one file for the problem, then follow its links. Do not load the whole repo
 | Need | Read |
 |---|---|
 | Relay-fleet architecture and port planning | `references/architecture.md` |
-| Iran filtering and DPI diagnosis | `references/iran-filtering.md` |
 | Field depth on Backhaul, DNAT, GRE, BackPack, WireGuard paths | `references/tunnels.md` |
 | Cloudflare DNS operations, brand domains, failover | `references/cloudflare.md` |
 | Adding, moving, rebooting, retiring servers; a relay whose IP changed | `references/node-lifecycle.md` |
@@ -160,7 +171,7 @@ Load one file for the problem, then follow its links. Do not load the whole repo
 | Need | Read |
 |---|---|
 | Install commands and preflight checks | `docs/install-recipes.md` |
-| Tool inventories | `registries/panels.json`, `registries/tunnels.json`, `registries/clients.json`, `registries/cores.json`, `registries/tools.json`, `registries/ecosystem.json` |
+| Tool inventories | `registries/panels.json`, `registries/tunnels.json`, `registries/clients.json`, `registries/cores.json`, `registries/tools.json`, `registries/ecosystem.json`, `registries/regional.json` |
 | Choosing between tools | `docs/ecosystem-guide.md` |
 | Validated sources, community profiles and reviews | `docs/sources.md`, `docs/community-review.md`, `registries/community.json`, `registries/community-repositories.json` |
 | Sanitized operator observations and their limits | `docs/field-observations-2026-09.md` to `docs/field-observations-2026-12.md` |

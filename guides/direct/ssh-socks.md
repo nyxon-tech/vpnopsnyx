@@ -150,7 +150,9 @@ Ready-made "SSH panel" scripts that install all of this with one pipe usually op
 | Server load high, many logins in the log | Password guessing | `lastb \| head` | Rate limit, other port, long passwords |
 | IP dead from Iran after hours of heavy use | Block after long encrypted flow | [README flow](README.md#my-ip-got-blocked-flow) | Other method |
 
-## 8. Use from Iran
+## 8. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 - The SSH banner is sent in clear text on any port. Recognition is trivial.
 - One public report (June 2026) saw server addresses blocked within about eight hours of dynamic forwarding. Do not do it on the address you need for administration.

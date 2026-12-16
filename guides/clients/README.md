@@ -6,6 +6,8 @@ Repo and store data checked 2026-12-16 (GitHub API, Apple lookup API for the US 
 | File | Use it for |
 |---|---|
 | [support-playbook.md](support-playbook.md) | Customer sentence to cause, with ready replies in Persian and English |
+| [support-playbook-ru.md](support-playbook-ru.md) | The same for customers in Russia, replies in Russian |
+| [support-playbook-zh.md](support-playbook-zh.md) | The same for customers in China, replies in Chinese |
 | [subscriptions.md](subscriptions.md) | How subscription links work, headers, formats, deep links, testing with curl, HWID |
 | [happ.md](happ.md) | Happ |
 | [hiddify-app.md](hiddify-app.md) | Hiddify app |
@@ -72,7 +74,7 @@ mihomo itself is at v1.19.35 (2026-12-12).
 ## Store availability
 
 - **Iran:** there is no Iranian App Store region. Customers use a foreign Apple ID. Google Play pages of VPN apps often do not open without a VPN: send the APK from the project's own GitHub release, never a channel copy.
-- **Russia:** Apple removed v2RayTun, Streisand, V2Box and Happ from the Russian store in March 2026, and INCY in October 2026 (press reports). Installed copies keep working but get no updates. Happ publishes a separate "Happ Lite" for that store.
+- **Russia:** Apple removed v2RayTun, Streisand, V2Box and Happ from the Russian store in March 2026, and INCY in October 2026 (press reports). Installed copies keep working but get no updates. On 2026-12-16 the Apple lookup showed Happ, Streisand, V2Box, Hiddify, AmneziaVPN and INCY missing there; Karing, Clash Mi, Shadowrocket and AmneziaWG were present. Happ publishes a separate "Happ Lite" for that store.
 - An app can disappear from one country only. Ask which country the Apple ID belongs to.
 
 ## Warnings

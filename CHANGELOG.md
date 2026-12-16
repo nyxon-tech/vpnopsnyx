@@ -17,10 +17,13 @@ All notable changes to VPNOpsNyx are documented here.
 - Scripts: `node/ddos_triage.sh`, `node/edge_guard.sh`, `node/egress_guard.sh`, `node/security_audit.sh`, `node/ssh_harden.sh`, `node/steal.sh`, `relay/split_legs.sh`, `relay/relay_conns.sh`.
 - CI: shellcheck, Python compile, behaviour tests of the firewall guards in network namespaces (`tests/guards.sh`), a scan for public server addresses, and a check of every relative link and script path.
 
+- Country by country: dated filtering pages for Russia, China and the rest of the world next to Iran, entry-server runbooks for Russia and China, the panels and tools used in each community, and support playbooks with ready replies in Russian and Chinese.
+- Community registry extended to worldwide, Russian-speaking and Chinese-speaking projects.
+
 ### Changed
 
-- `SKILL.md` routes from the symptom first, then by topic.
-- The README in four languages has a new banner, section pictures and a link to the project page on nyxon.tech.
+- `SKILL.md` routes from the symptom first, then by country, then by topic.
+- The README in four languages has a new banner in each language, a country table and a link to the project page on nyxon.tech.
 - 3x-ui API paths updated: the client endpoints moved to `/panel/api/clients/` in v3.1.0.
 
 ### Fixed

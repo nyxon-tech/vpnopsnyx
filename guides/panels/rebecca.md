@@ -95,6 +95,8 @@ Take a snapshot and a Marzban backup, run it on a clone first, then check one ol
 | Bot creates users with no servers | Marzban bot sends old tags | `GET /api/v2/services` | Send `service_id` |
 | Guides say `docker compose`, nothing runs | Binary mode | `.install-mode` | `systemctl status rebecca` |
 
-## 8. Use from Iran
+## 8. Use from a filtered country
 
-Panel and nodes abroad, two or more relays per location, relay names in the hosts. "Node to master" helps when the panel cannot reach a node but the node can reach the panel. It also accepts a proxy for that link. The rest is as in [marzban.md](marzban.md#7-use-from-iran).
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
+
+Panel and nodes abroad, two or more relays per location, relay names in the hosts. "Node to master" helps when the panel cannot reach a node but the node can reach the panel. It also accepts a proxy for that link. The rest is as in [marzban.md](marzban.md#7-use-from-a-filtered-country).

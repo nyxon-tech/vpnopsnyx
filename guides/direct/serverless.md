@@ -89,7 +89,9 @@ Defaults that come from third parties (proxy IP, subscription converter) send us
 | Dead for everybody at once | Account or Worker suspended | Cloudflare e-mail | New separate account is not a plan. Move to a server |
 | Connects, stops after some minutes | WebSocket closed by the edge | Normal on deploys and limits | Client reconnects |
 
-## 6. Use from Iran
+## 6. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 - The visible part is your domain in the SNI. When it is blocked, every clean IP fails too.
 - Keep one spare domain already attached to the Worker.

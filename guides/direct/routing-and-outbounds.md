@@ -18,6 +18,7 @@ Two places can route, and they do different jobs:
 | Bundled with Xray (from XTLS/Xray-rules-dat: `geoip-lite`, `geosite` standard) | `geoip:ir`, `geoip:private`, `geoip:google`, `geoip:telegram`, `geoip:cloudflare`, `geosite:category-ir`, `geosite:google`, `geosite:openai` | Daily upstream | The lite GeoIP has country sets for cn, ru and ir only |
 | Chocolate4U/Iran-v2ray-rules | `geosite:ir`, `geoip:ir`, `geoip:arvancloud`, `geosite:malware`, `geosite:phishing`, `geosite:category-ads-all` | Daily | Also `-lite` and `security` files |
 | Loyalsoldier/v2ray-rules-dat | Wide, China-oriented | Daily | Default in Happ and Hysteria 2 |
+| runetfreedom/russia-v2ray-rules-dat | Russian sites direct, blocked sites through the proxy | Daily | Names and examples: [russia-entry-relays.md](../tunnels/russia-entry-relays.md) |
 
 Traps:
 - `geosite:ir` exists only in the Chocolate4U set. In the v2fly based sets the name is `geosite:category-ir`. A wrong category stops Xray at start: `failed to load code ... from geosite.dat`.

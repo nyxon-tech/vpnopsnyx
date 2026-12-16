@@ -212,7 +212,9 @@ Never run `wg-quick up` with that profile on a production server: `AllowedIPs = 
 | IPv6 sites leak or stall | `::/0` routed, no IPv6 on the server | `curl -6` | Add IPv6 NAT or remove the IPv6 address, keep `::/0` blocked |
 | Android disconnects at night | Battery saver | App settings | Exclude the app, keepalive 25 |
 
-## 7. Use from Iran
+## 7. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 - Plain WireGuard to a foreign address is recognised from its fixed header and packet sizes. Expect seconds to days.
 - AmneziaWG helps against recognition, not against a general UDP limit or an IP block.

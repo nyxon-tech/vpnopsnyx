@@ -102,6 +102,8 @@ systemctl start wg-dashboard
 | Handshake, no internet | Forwarding or NAT off | `sysctl net.ipv4.ip_forward`, NAT rules | Add them to PostUp |
 | No handshake | UDP blocked, wrong key or endpoint | `wg show`, `tcpdump -ni any udp port 51820` | [wireguard.md](../tunnels/wireguard.md) |
 
-## 7. Use from Iran
+## 7. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 WireGuard has a fixed handshake and is easy to block. It can work on one operator and fail on the next, or stop after a few minutes. Options: run it inside a relay tunnel, or use [AmneziaWG](amneziawg.md), which this panel also manages. Relays must forward **UDP**. Set the relay name as the peer endpoint. See [iran-filtering.md](../../references/iran-filtering.md).

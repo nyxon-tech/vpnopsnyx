@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://nyxon.tech/en/work/vpnopsnyx"><img src="./assets/readme/banner-en.jpg" width="100%" alt="VPNOpsNyx banner: lit tunnels cross dark water from a few relay towers to a row of far exit towers"></a>
+  <a href="https://nyxon.tech/en/work/vpnopsnyx"><img src="./assets/readme/banner.svg" width="100%" alt="VPNOpsNyx, the operator skill that lets AI agents run your VPN fleet. An example session tests relays in Iran, Russia and China against six exits, finds a lossy link and a dead leg, and waits for approval before a DNS change"></a>
 </p>
 
 <h1 align="center">VPNOpsNyx</h1>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://nyxon.tech/en/work/vpnopsnyx"><b>Project page on nyxon.tech</b></a> · <a href="#install">Install</a> · <a href="#start-from-the-symptom">Start from a symptom</a> · <a href="#what-it-covers">What it covers</a>
+  <a href="https://nyxon.tech/en/work/vpnopsnyx"><b>Project page on nyxon.tech</b></a> · <a href="#install">Install</a> · <a href="#start-from-the-symptom">Start from a symptom</a> · <a href="#what-it-covers">What it covers</a> · <a href="#country-by-country">Iran, Russia, China</a>
 </p>
 
 <p align="center">
@@ -27,10 +27,6 @@
 A VPN fleet breaks in ways a status page never shows. A relay answers `200` and then stalls after 15 KB. A tunnel pings fine and carries nothing. One of three exits behind a location dies and only a third of the customers complain.
 
 **VPNOpsNyx** gives your AI agent the playbook an experienced operator carries in their head. The agent measures every path with delivered bytes, finds the cause, proposes a fix with its rollback, and waits for your yes. It is not a VPN, a tunnel or a panel. It is Markdown, JSON and small scripts that any agent can load.
-
-<p align="center">
-  <img src="./assets/readme/hero.png" width="100%" alt="An agent session: a relay-by-exit matrix measured in delivered bytes, the health of two panels, and a DNS change waiting for the operator's approval">
-</p>
 
 ## Install
 
@@ -53,6 +49,7 @@ Then just ask, in any language:
 ```text
 check every server and tell me what my customers feel
 Germany is slow since last night, find out why
+it works on Wi-Fi but not on MTS mobile data, what changed?
 a customer on Happ cannot connect, what do I tell them?
 are we under DDoS right now?
 move the panel to a new server without losing users
@@ -60,46 +57,27 @@ move the panel to a new server without losing users
 
 ## What it covers
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="guides/panels/README.md"><img src="./assets/readme/card-panels.jpg" width="100%" alt="Illustration: a control desk with five lit tubes leading to five towers"></a>
-      <h3><a href="guides/panels/README.md">Panels</a></h3>
-      Install, API, backup, upgrade, troubleshooting and moving users. 3x-ui, x-ui, PasarGuard, Marzban, Marzneshin, Remnawave, Hiddify, S-UI, Rebecca, GoGuard, WGDashboard, wg-easy, MikroTik, IBSng, OpenVPN, SoftEther and more.
-    </td>
-    <td width="50%" valign="top">
-      <a href="guides/tunnels/README.md"><img src="./assets/readme/card-tunnels.jpg" width="100%" alt="Illustration: four different kinds of lit tubes crossing a gap between two cliffs"></a>
-      <h3><a href="guides/tunnels/README.md">Tunnels and relays</a></h3>
-      Configs for both ends and how to choose by measured facts. DNAT, GRE, IPIP, SIT, VXLAN, Backhaul, BackPack, rathole, FRP, GOST, Paqet, WireGuard, wstunnel, Chisel, SSH, DaggerConnect and more.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="guides/direct/README.md"><img src="./assets/readme/card-direct.jpg" width="100%" alt="Illustration: one lit line running straight from a small house to a tall tower"></a>
-      <h3><a href="guides/direct/README.md">Direct methods</a></h3>
-      Connections without a relay: Reality, XHTTP and WebSocket behind a CDN, Hysteria2, TUIC, Trojan, Shadowsocks, WireGuard, AmneziaWG, OpenVPN, L2TP, IKEv2, SSTP, SSH, Workers, WARP and routing rules.
-    </td>
-    <td width="50%" valign="top">
-      <a href="guides/clients/README.md"><img src="./assets/readme/card-clients.jpg" width="100%" alt="Illustration: a phone, a tablet and a laptop joined to one lit tube"></a>
-      <h3><a href="guides/clients/README.md">Client apps</a></h3>
-      Which app for which phone, import links, subscription formats and headers, and ready answers for customers. Happ, Hiddify, v2rayNG, v2rayN, Streisand, V2Box, Throne, sing-box, Clash family, WireGuard and more.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="guides/security/README.md"><img src="./assets/readme/card-security.jpg" width="100%" alt="Illustration: dark pellets bounce off a glass dome over a quiet group of towers"></a>
-      <h3><a href="guides/security/README.md">DDoS and security</a></h3>
-      Tell an attack from a busy evening, limit per source without cutting mobile carriers, key-only SSH with an automatic undo, break-ins, leaked secrets and abuse tickets.
-    </td>
-    <td width="50%" valign="top">
-      <a href="guides/server/README.md"><img src="./assets/readme/card-servers.jpg" width="100%" alt="Illustration: a tower opened like a doll's house, with tidy shelves of small servers"></a>
-      <h3><a href="guides/server/README.md">Servers</a></h3>
-      Everyday commands, tools worth installing, backups that really restore, monitoring that reaches you, capacity, quotas, safe upgrades, moving and retiring servers.
-    </td>
-  </tr>
-</table>
+| | |
+| --- | --- |
+| **[Panels](guides/panels/README.md)** | Install, API, backup, upgrade, troubleshooting and moving users. 3x-ui, x-ui, PasarGuard, Marzban, Marzneshin, Remnawave, Hiddify, S-UI, Rebecca, GoGuard, WGDashboard, wg-easy, MikroTik, Xboard, V2Board, SSPanel, OpenVPN, SoftEther and more. |
+| **[Tunnels and relays](guides/tunnels/README.md)** | Configs for both ends and how to choose by measured facts. DNAT, GRE, IPIP, SIT, VXLAN, Backhaul, BackPack, rathole, FRP, GOST, Paqet, WireGuard, wstunnel, Chisel, SSH, DaggerConnect and more. |
+| **[Direct methods](guides/direct/README.md)** | Connections without a relay: Reality, XHTTP and WebSocket behind a CDN, Hysteria2, TUIC, Trojan, Shadowsocks, WireGuard, AmneziaWG, OpenVPN, L2TP, IKEv2, SSTP, SSH, Workers, WARP and routing rules. |
+| **[Client apps](guides/clients/README.md)** | Which app for which phone, import links, subscription formats and headers, and ready answers for customers. Happ, Hiddify, v2rayNG, v2rayN, Streisand, V2Box, Throne, sing-box, Clash family, WireGuard and more. |
+| **[DDoS and security](guides/security/README.md)** | Tell an attack from a busy evening, limit per source without cutting mobile carriers, key-only SSH with an automatic undo, break-ins, leaked secrets and abuse tickets. |
+| **[Servers](guides/server/README.md)** | Everyday commands, tools worth installing, backups that really restore, monitoring that reaches you, capacity, quotas, safe upgrades, moving and retiring servers. |
 
-Also inside: [filtering in Iran](references/iran-filtering.md), [Cloudflare and DNS](references/cloudflare.md), [gaming and smart DNS](references/gaming-and-dns.md), [connecting sales bots to panels](references/bot-panel-integration.md), and [113 real incidents](references/incidents.md) with how each one was found.
+Also inside: [Cloudflare and DNS](references/cloudflare.md), [gaming and smart DNS](references/gaming-and-dns.md), [connecting sales bots to panels](references/bot-panel-integration.md), and [113 real incidents](references/incidents.md) with how each one was found.
+
+## Country by country
+
+Filtering differs by country, carrier and month. Each country has its own dated page, and the agent opens the right one.
+
+|  | What gets blocked, how to tell | Relays and entry servers | Panels and tools used there | Ready support replies |
+| --- | --- | --- | --- | --- |
+| **Iran** | [Filtering in Iran](references/iran-filtering.md) | [Tunnel chooser](guides/tunnels/README.md) | [Panels](guides/panels/README.md) | [Persian](guides/clients/support-playbook.md) |
+| **Russia** | [TSPU, whitelists, the 16 KB freeze](references/russia-filtering.md) | [Russian entry servers](guides/tunnels/russia-entry-relays.md) | [Russian-speaking ecosystem](guides/panels/russian-ecosystem.md) | [Russian](guides/clients/support-playbook-ru.md) |
+| **China** | [GFW, carrier routes, CN2 and IEPL](references/china-filtering.md) | [Mainland and Hong Kong entries](guides/tunnels/china-relays.md) | [Xboard and V2Board](guides/panels/xboard-v2board.md), [SSPanel](guides/panels/sspanel-uim.md), [more](guides/panels/chinese-ecosystem.md) | [Chinese](guides/clients/support-playbook-zh.md) |
+| **Everywhere else** | [Turkey, Pakistan, the Gulf, India, hotel and office networks](references/filtering-worldwide.md) | [Tunnel chooser](guides/tunnels/README.md) | [Self-hosted classics](guides/panels/self-hosted-classics.md) | [English](guides/clients/support-playbook.md) |
 
 ## Start from the symptom
 
@@ -171,21 +149,23 @@ Small, readable helpers in [`scripts/`](scripts/README.md). Every one says in it
 
 ## Community
 
-VPNOpsNyx stands on the public work of maintainers who keep VPN, proxy, routing and anti-censorship tools open. Their repositories informed the community registry and source review:
+VPNOpsNyx stands on the public work of people who keep VPN, proxy, routing and anti-censorship tools open, in Iran, Russia, China and everywhere else.
 
-erfjabplus · [AsanFillter](https://github.com/AsanFillter) · [rezazoom](https://github.com/rezazoom) · [azavaxhuman](https://github.com/azavaxhuman) · [ircfspace](https://github.com/ircfspace) · [primeZdev](https://github.com/primeZdev) · [ppouria](https://github.com/ppouria) · [MHSanaei](https://github.com/MHSanaei)
+**Worldwide projects and research:** [XTLS](https://github.com/XTLS) · [SagerNet](https://github.com/SagerNet) · [v2fly](https://github.com/v2fly) · [MetaCubeX](https://github.com/MetaCubeX) · [HyNetworks](https://github.com/HyNetworks) · [shadowsocks](https://github.com/shadowsocks) · [klzgrad](https://github.com/klzgrad) · [WireGuard](https://github.com/WireGuard) · [amnezia-vpn](https://github.com/amnezia-vpn) · [OpenVPN](https://github.com/OpenVPN) · [strongswan](https://github.com/strongswan) · [libreswan](https://github.com/libreswan) · [OutlineFoundation](https://github.com/OutlineFoundation) · [hwdsl2](https://github.com/hwdsl2) · [Nyr](https://github.com/Nyr) · [angristan](https://github.com/angristan) · [pivpn](https://github.com/pivpn) · [trailofbits](https://github.com/trailofbits) · [wg-easy](https://github.com/wg-easy) · [WGDashboard](https://github.com/WGDashboard) · [juanfont](https://github.com/juanfont) · [netbirdio](https://github.com/netbirdio) · [slackhq](https://github.com/slackhq) · [net4people](https://github.com/net4people) · [ooni](https://github.com/ooni) · [citizenlab](https://github.com/citizenlab) · [gfw-report](https://github.com/gfw-report) · [censoredplanet](https://github.com/censoredplanet) · [RIPE-NCC](https://github.com/RIPE-NCC) · [refraction-networking](https://github.com/refraction-networking) · [water-transports](https://github.com/water-transports) · [Psiphon-Labs](https://github.com/Psiphon-Labs) · [Psiphon-Inc](https://github.com/Psiphon-Inc) · [tladesignz](https://github.com/tladesignz) · [erebe](https://github.com/erebe) · [cbeuw](https://github.com/cbeuw) · [mullvad](https://github.com/mullvad) · [passteque](https://github.com/passteque) · [2dust](https://github.com/2dust) · [wgtunnel](https://github.com/wgtunnel)
 
-And the panels, tunnels and tools referenced throughout:
+**Widely used by Persian-speaking operators:** erfjabplus · [AsanFillter](https://github.com/AsanFillter) · [rezazoom](https://github.com/rezazoom) · [azavaxhuman](https://github.com/azavaxhuman) · [ircfspace](https://github.com/ircfspace) · [primeZdev](https://github.com/primeZdev) · [ppouria](https://github.com/ppouria) · [MHSanaei](https://github.com/MHSanaei) · [Azumi67](https://github.com/Azumi67) · [PasarGuard](https://github.com/PasarGuard) · [vpaneladmin](https://github.com/vpaneladmin) · [Gozargah](https://github.com/Gozargah) · [marzneshin](https://github.com/marzneshin) · [hiddify](https://github.com/hiddify) · [alireza0](https://github.com/alireza0) · [Musixal](https://github.com/Musixal) · [behzadea12](https://github.com/behzadea12) · [opiran-club](https://github.com/opiran-club) · [itsFLoKi](https://github.com/itsFLoKi) · [AminMGMT](https://github.com/AminMGMT)
 
-[Azumi67](https://github.com/Azumi67) · [PasarGuard](https://github.com/PasarGuard) · [vpaneladmin](https://github.com/vpaneladmin) · [Gozargah](https://github.com/Gozargah) · [marzneshin](https://github.com/marzneshin) · [hiddify](https://github.com/hiddify) · [remnawave](https://github.com/remnawave) · [alireza0](https://github.com/alireza0) · [Musixal](https://github.com/Musixal) · [behzadea12](https://github.com/behzadea12) · [opiran-club](https://github.com/opiran-club) · [itsFLoKi](https://github.com/itsFLoKi) · [AminMGMT](https://github.com/AminMGMT)
+**Widely used by Russian-speaking operators:** [bol-van](https://github.com/bol-van) · [Flowseal](https://github.com/Flowseal) · [ValdikSS](https://github.com/ValdikSS) · [hufrea](https://github.com/hufrea) · [romanvht](https://github.com/romanvht) · [nfqws](https://github.com/nfqws) · [runetfreedom](https://github.com/runetfreedom) · [1andrevich](https://github.com/1andrevich) · [hydraponique](https://github.com/hydraponique) · [hxehex](https://github.com/hxehex) · [C24Be](https://github.com/C24Be) · [itdoginfo](https://github.com/itdoginfo) · [podkop-net](https://github.com/podkop-net) · [Slava-Shchipunov](https://github.com/Slava-Shchipunov) · [jameszeroX](https://github.com/jameszeroX) · [zxc-rv](https://github.com/zxc-rv) · [hoaxisr](https://github.com/hoaxisr) · [Ground-Zerro](https://github.com/Ground-Zerro) · [timbrs](https://github.com/timbrs) · [hyperion-cs](https://github.com/hyperion-cs) · [Runnin4ik](https://github.com/Runnin4ik) · [MarkSinD](https://github.com/MarkSinD) · [LowderPlay](https://github.com/LowderPlay) · [xtclovver](https://github.com/xtclovver) · [remnawave](https://github.com/remnawave) · [eGamesAPI](https://github.com/eGamesAPI) · [DigneZzZ](https://github.com/DigneZzZ) · [distillium](https://github.com/distillium) · [legiz-ru](https://github.com/legiz-ru) · [remnashop](https://github.com/remnashop) · [BEDOLAGA-DEV](https://github.com/BEDOLAGA-DEV) · [kutovoys](https://github.com/kutovoys) · [bivlked](https://github.com/bivlked) · [r-slashslash](https://github.com/r-slashslash)
 
-Inclusion is recognition and source attribution, not a security endorsement. See [docs/community-review.md](docs/community-review.md) for repository-level notes.
+**Widely used by Chinese-speaking operators:** [anytls](https://github.com/anytls) · [ihciah](https://github.com/ihciah) · [enfein](https://github.com/enfein) · [juicity](https://github.com/juicity) · [Itsusinn](https://github.com/Itsusinn) · [daeuniverse](https://github.com/daeuniverse) · [cedar2025](https://github.com/cedar2025) · [wyx2685](https://github.com/wyx2685) · [Anankke](https://github.com/Anankke) · [perfect-panel](https://github.com/perfect-panel) · [ProxyPanel](https://github.com/ProxyPanel) · [clash-verge-rev](https://github.com/clash-verge-rev) · [concord-net](https://github.com/concord-net) · [GUI-for-Cores](https://github.com/GUI-for-Cores) · [vernesong](https://github.com/vernesong) · [Openwrt-Passwall](https://github.com/Openwrt-Passwall) · [immortalwrt](https://github.com/immortalwrt) · [nikkinikki-org](https://github.com/nikkinikki-org) · [juewuy](https://github.com/juewuy) · [sub-store-org](https://github.com/sub-store-org) · [Loyalsoldier](https://github.com/Loyalsoldier) · [ACL4SSR](https://github.com/ACL4SSR) · [gaoyifan](https://github.com/gaoyifan) · [felixonmars](https://github.com/felixonmars) · [SukkaW](https://github.com/SukkaW) · [pymumu](https://github.com/pymumu) · [fscarmen](https://github.com/fscarmen) · [mack-a](https://github.com/mack-a) · [233boy](https://github.com/233boy) · [nxtrace](https://github.com/nxtrace) · [go-gost](https://github.com/go-gost) · [zhboner](https://github.com/zhboner)
+
+Being listed means thanks and source attribution. It is not a security endorsement and says nothing about anyone's nationality. The full list with repositories is in [registries/community.json](registries/community.json), with notes in [docs/community-review.md](docs/community-review.md).
 
 ## Contribute
 
 New panels, tunnels, client apps, verified install steps, safer rollbacks, source corrections and translations are welcome. Open a pull request to `nyxon-tech/vpnopsnyx` with links to authoritative sources. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and never include credentials, subscription URLs, production IPs or user data.
 
-MIT licensed. Unofficial and not affiliated with any panel, tunnel or VPN project it documents. The banner and the six section pictures are AI-generated illustrations, not photographs of real servers.
+MIT licensed. Unofficial and not affiliated with any panel, tunnel or VPN project it documents. The banner shows an example session, not a live fleet.
 
 <p align="center">
   <a href="https://nyxon.tech/en/work/vpnopsnyx"><img src="./assets/readme/made-by-nyxon.svg" width="250" alt="Made by Nyxon"></a>

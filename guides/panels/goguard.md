@@ -1,6 +1,6 @@
 # GoGuard notes
 
-**Source:** no public source code. Public site: https://goguard.erfjab.com (did not answer from our location on 2026-12-16).
+**Source:** no public source code. Public site: `goguard.erfjab.com` (did not answer from our location on 2026-12-16).
 **Trust:** `third-party`, `unverified`. **Licence:** not published.
 **One line:** a closed panel by the author "erfjab" that gives out subscriptions backed by services on other panels **(verify)**.
 

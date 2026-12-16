@@ -62,7 +62,7 @@ the node's own headroom to locate the bottleneck (relay, tunnel, or exit).
 
 ## 5. Peak hours
 
-In Iran the evening peak runs about 19:30–00:30 local (16:00–21:00 UTC). Plan any risky change outside
+The evening peak is the customers' evening, not yours. In Iran it runs about 19:30–00:30 local (16:00–21:00 UTC); measure it for other countries. Plan any risky change outside
 that window. Size nodes for peak: in one fleet a 2-core exit ran at 35% CPU on ~105 Mbit/s, while a
 2-core node with more connections sat at 66–75% CPU, which is the point to upgrade.
 

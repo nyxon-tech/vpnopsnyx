@@ -4,7 +4,7 @@ Use this folder when the customer device talks straight to the foreign server, o
 When the traffic enters through an in-country relay, start at [../tunnels/README.md](../tunnels/README.md) instead.
 
 Facts here were checked against upstream repos and docs on 2026-12-16. Anything marked **(verify)** was not confirmed upstream.
-What works from Iran changes by week, carrier and city. Treat every "works" below as a hypothesis and test it from the customer's own network.
+What works changes by country, week, carrier and city: see the pages for [Iran](../../references/iran-filtering.md), [Russia](../../references/russia-filtering.md) and [China](../../references/china-filtering.md). Treat every "works" below as a hypothesis and test it from the customer's own network.
 
 ## Runbooks
 
@@ -22,6 +22,15 @@ What works from Iran changes by week, carrier and city. Treat every "works" belo
 | [routing-and-outbounds.md](routing-and-outbounds.md) | Split domestic traffic, geo files, WARP outbound, torrent and private-range blocks, DNS leaks |
 
 ## Decision table
+
+The table is the general order. Country changes it:
+
+| Customers in | Change |
+|---|---|
+| Iran | TCP first. UDP flows often die after a few packets. [Details](../../references/iran-filtering.md) |
+| Russia | Own domain as the REALITY target, `firefox` fingerprint first. Test with a 1 MB download, not a 204 check. [Details](../../references/russia-filtering.md#8-what-to-choose-today) |
+| China | One TCP and one UDP method on two networks. In October 2026 TCP to whole ranges died while UDP and IPv6 lived. Quality depends on the return route. [Details](../../references/china-filtering.md#5-choose-today) |
+| Elsewhere | [Worldwide page](../../references/filtering-worldwide.md) |
 
 | Situation | Start with | Second choice |
 |---|---|---|
@@ -64,7 +73,7 @@ Keep two methods of different kinds in every subscription, for example REALITY o
 | Serverless | TCP 443 | 443 | CDN's TLS | No, DNS only | Recommended | Is the CDN | Medium | Subdomain blocked, quota, account action |
 | dnstt | DNS | 53, 443, 853 | DoH or DoT to a resolver | No | Yes | No | Very low | Resolver blocked |
 
-## Public reports worth knowing
+## Public reports worth knowing (Iran)
 
 All are limited evidence. Use them to form a test, not a conclusion.
 
@@ -84,7 +93,7 @@ Do not buy a new IP before step 4. Most "blocked IP" tickets are a dead service,
    journalctl -u xray -n 50 --no-pager    # or x-ui, sing-box, hysteria-server
    ```
 
-2. **Is it reachable from outside Iran?** From any other foreign host:
+2. **Is it reachable from outside the filtered country?** From any other foreign host:
 
    ```bash
    nc -vz -w 5 203.0.113.10 443
@@ -93,7 +102,7 @@ Do not buy a new IP before step 4. Most "blocked IP" tickets are a dead service,
 
    If this fails, it is not filtering. Fix the server, its firewall or the provider.
 
-3. **Is it reachable from inside Iran, on two carriers?** Use a relay you own, a customer on mobile data and one on fixed line. Watch arrivals at the same time:
+3. **Is it reachable from inside the country, on two carriers?** Use a relay you own, a customer on mobile data and one on fixed line. Watch arrivals at the same time:
 
    ```bash
    tcpdump -ni any 'tcp port 443 and host 198.51.100.7' -c 20
@@ -107,7 +116,7 @@ Do not buy a new IP before step 4. Most "blocked IP" tickets are a dead service,
    | Short requests work, long ones stall | Throttling or MTU | [iran-filtering.md](../../references/iran-filtering.md) patterns |
    | UDP starts, then stops | Per-flow UDP limit | Move to TCP |
 
-4. **Is it the port or the address?** Open a second temporary port and test it from Iran. If the second port works, move the port. If SSH and ping are also dead from Iran only, the address is blocked.
+4. **Is it the port or the address?** Open a second temporary port and test it from inside. If the second port works, move the port. If SSH and ping are also dead from inside only, the address is blocked.
 5. **Replace in this order**, cheapest first: other port, other SNI, CDN in front (domain methods only), second IP on the same server, new server.
 6. **Keep the old address for at least a few days.** Some destination blocks expire by themselves. Re-test before you cancel it.
 7. **Switch customers by DNS or subscription**, never by asking them to edit a config. Impact of a subscription change: clients use the old address until their next update. Rollback: restore the previous host entry.

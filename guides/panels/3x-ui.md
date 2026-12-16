@@ -190,7 +190,9 @@ Limits to know: each node is a full panel with its own login to protect, and a n
 | Panel fine, no traffic | Firewall, dead SNI target, or filtered path | Test from a real client, not from the server | [iran-filtering.md](../../references/iran-filtering.md) |
 | Config files moved and the service fails | The systemd unit is sandboxed | `systemctl cat x-ui` | Reinstall so the drop-in is rewritten |
 
-## 9. Use from Iran
+## 9. Use from a filtered country
+
+> Collected in Iran. The relay pattern is the same elsewhere; what gets blocked is not: [Russia](../../references/russia-filtering.md), [China](../../references/china-filtering.md).
 
 - Put the panel and Xray on the foreign exit. Put relays in Iran in front. See [architecture.md](../../references/architecture.md) and [tunnels.md](../../references/tunnels.md).
 - Give customers relay names through "Hosts" or the client link's address, never the raw exit IP.

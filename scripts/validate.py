@@ -71,6 +71,7 @@ secret_patterns = {
 # Public addresses that may appear in text. Everything else public is treated as a leaked server address.
 PUBLIC_OK = {
     "1.0.0.1", "1.1.1.1", "8.8.4.4", "8.8.8.8", "9.9.9.9",  # public resolvers
+    "77.88.8.8", "223.5.5.5", "119.29.29.29", "114.114.114.114",  # public resolvers in Russia and China
     "188.114.98.0", "188.114.99.0",  # Cloudflare anycast
     "185.199.108.133",  # GitHub, named only to say "do not pin it"
     "5.1.1.10",  # an Amnezia VPN app version, not an address

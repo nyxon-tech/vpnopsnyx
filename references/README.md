@@ -10,7 +10,10 @@ load only the references required by the task.
 | Capacity and saturation | [Capacity](capacity.md) |
 | DNS operations | [Cloudflare](cloudflare.md) |
 | Incident patterns | [Incidents](incidents.md) |
-| Filtering and DPI diagnosis | [Iran filtering](iran-filtering.md) |
+| Filtering in Iran | [Iran filtering](iran-filtering.md) |
+| Filtering in Russia | [Russia filtering](russia-filtering.md) |
+| Other countries, hotels, offices | [Filtering worldwide](filtering-worldwide.md) |
+| Filtering in China, carrier routes | [China filtering](china-filtering.md) |
 | Node deployment and retirement | [Node lifecycle](node-lifecycle.md) |
 | Shared panel patterns | [Panels](panels.md) |
 | PasarGuard internals | [PasarGuard](pasarguard.md) |
