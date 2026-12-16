@@ -9,3 +9,6 @@
 
 # Answers browsers but rejects automated checks with HTTP 403.
 ^https://manual\.mikrotik\.com/
+^https://www\.esafety\.gov\.au/
+^https://www\.lexology\.com/
+^https://docs\.selectel\.ru/
