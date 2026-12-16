@@ -15,6 +15,8 @@ load only the references required by the task.
 | Shared panel patterns | [Panels](panels.md) |
 | PasarGuard internals | [PasarGuard](pasarguard.md) |
 | Shared tunnel patterns | [Tunnels](tunnels.md) |
+| Sales bots and panel APIs | [Bot and panel integration](bot-panel-integration.md) |
+| Gaming paths, smart DNS, DNS services | [Gaming and DNS](gaming-and-dns.md) |
 
 Never place credentials, subscription URLs, private keys, or real production
 inventories in these files.

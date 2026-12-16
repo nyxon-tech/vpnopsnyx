@@ -7,6 +7,7 @@
 4. The subscription-domain trap
 5. How traffic is metered
 6. What "healthy" means at each layer
+7. Single points of failure, and where to put things
 
 ## 1. Components
 
@@ -76,7 +77,7 @@ Resellers often CNAME their own branded domain to one of your location names
   server's volume. Many foreign hosts include a monthly allowance (e.g. 20 TB) and charge per TB beyond it.
 - Rough planning numbers from a real fleet: ~2.3–2.6 TB/day on each of three relays at ~1–2k concurrent
   users per location. That is ~70–80 TB/month per relay.
-- Measure volumes with `sar -n DEV` history (`scripts/node/sar_traffic.sh`) or `vnstat`. Per node and
+- Measure volumes with `sar -n DEV` history or `vnstat -d`. Per node and
   per user from the panel DB: `node_usages`, `node_user_usages`.
 
 ## 6. What "healthy" means at each layer
@@ -85,6 +86,37 @@ Resellers often CNAME their own branded domain to one of your location names
 |---|---|---|
 | Panel ↔ node | "connected" | users and bytes per node in the last hour, compared with the same hour yesterday |
 | Tunnel | unit `active`, "control channel established", TCP connects | data test through the relay; established connections to `remote_addr`; forward port listening |
+| GRE link | unit `active`, interface up, the exit's public address answers ping | ping the peer's tunnel address from **both** ends, then data probes through that leg alone |
+| Exit | a monitor says "blacklisted from every relay" | the location's advertised port on each relay (`iran-filtering.md` §6) |
+| Backup | cron ran, messages in the chat | the number of pieces delivered, and a rehearsed restore |
 | Relay | ping 0% loss | data test per advertised location from another in-country vantage point |
 | Node | container up | Xray listening on all location ports; no `exit status 255` loop; no keep-alive stops |
 | DNS | record exists | every advertised IP passes the data test for that name's port |
+
+## 7. Single Points Of Failure, And Where To Put Things
+
+December 2026 showed which parts stop everything when one host goes (`incidents.md` 93 to 96, 102 to 104).
+
+| Part | What stops with it | Rule |
+|---|---|---|
+| Panel host | after `keep_alive`, **every** node; subscriptions, bots, purchases at once | longer `keep_alive`, standby host, rehearsed restore |
+| Panel address | being public makes it the attack target | publish it through relays; nodes accept only that address |
+| Monitoring | silence while the fleet is down | another provider, another account, never on the panel host or on a relay |
+| Alert channel | a bot on the dead host cannot report | the sender lives with the monitor; a second channel for "monitor is silent" |
+| Last relay of a location | the location | at least two relays per name, in different datacenters |
+| Relay that everyone overflows to | the remaining locations, minutes later | plan for one relay less than you have |
+| SSH jump host | management of everything behind it | two jump paths, and provider console access |
+| Backups in one chat | the fleet's memory | a second copy on disk elsewhere |
+| WireGuard names on one relay | all WireGuard users | the same two-relay rule for UDP names |
+
+**What not to put on a relay.** A relay's address can be blocked, attacked or cut by quota on any day, and its ports 80
+and 443 usually belong to tunnels.
+
+- No shop, payment page, customer website or web-hosting panel. Hosting panels expect to own the web server, the
+  database, mail, DNS and the firewall, and a hacked customer site next to tunnel keys endangers the fleet.
+- No monitoring, no only copy of anything.
+- When a co-tenant exists anyway, give it its own system user, hide the tunnel configuration directories from it, use a
+  free port, get its certificate with DNS validation (port 80 is taken), and write down that a relay reboot stops it.
+
+**Two brands on one exit** share its port, its address reputation and its CPU. Keep separate node directories, ports and
+reservations (`pasarguard.md` §8), and decide in writing whose traffic moves first when the port is full.

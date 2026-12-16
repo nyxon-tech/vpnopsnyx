@@ -1,7 +1,7 @@
 interface:
   display_name: "VPNOpsNyx"
-  short_description: "Safe VPN panel and tunnel operations runbooks"
-  brand_color: "#00C8D7"
+  short_description: "Run VPN panels, tunnels, relays, clients and servers safely"
+  brand_color: "#A8B2FF"
   default_prompt: "Use $vpnopsnyx to inspect, plan, verify, or troubleshoot this VPN and network operations task safely. Load the matching product runbook, preserve secrets, and include verification and rollback."
 
 policy:

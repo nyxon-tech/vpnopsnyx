@@ -1,10 +1,10 @@
 {
   "name": "vpnopsnyx",
   "title": "VPNOpsNyx",
-  "description": "AI skill for VPN, proxy, panel, node, tunnel, and network operations across Claude, Codex, ChatGPT, and other AI coding agents.",
+  "description": "AI skill for running VPN and proxy fleets: panels, tunnels, relays, direct methods, client apps, DNS, security and servers, for Claude, Codex, ChatGPT and other AI coding agents.",
   "repository": "https://github.com/nyxon-tech/vpnopsnyx",
   "license": "MIT",
-  "version": "0.6.0",
+  "version": "1.0.0",
   "categories": [
     "ai-skill",
     "vpn",
@@ -14,15 +14,17 @@
   ],
   "primary_entrypoint": "SKILL.md",
   "contains_secrets": false,
-  "last_source_review": "2026-09-28",
+  "last_source_review": "2026-12-16",
   "community_snapshot": {
     "profiles_requested": 8,
     "public_repositories_catalogued": 111,
     "readmes_reviewed": 101
   },
   "visual_assets": [
-    "assets/vpnopsnyx-hero.png",
-    "assets/vpnopsnyx-architecture.png"
+    "assets/readme/banner-en.jpg",
+    "assets/readme/social-preview.jpg",
+    "assets/readme/hero.png",
+    "assets/readme/how-it-works.svg"
   ],
   "readme_languages": {
     "en": "README.md",
@@ -51,12 +53,17 @@
     "guide": "docs/distribution.md"
   },
   "runbooks": {
-    "panels": 6,
-    "tunnels": 8
+    "panels": 21,
+    "tunnels": 22,
+    "direct": 10,
+    "clients": 7,
+    "security": 4,
+    "server": 2
   },
   "evidence_status": {
     "panel_labs": "not-run",
     "datacenter_benchmarks": "not-run",
     "reason": "No authorized lab hosts or sanitized live benchmark endpoints are available."
-  }
+  },
+  "homepage": "https://nyxon.tech/en/work/vpnopsnyx"
 }

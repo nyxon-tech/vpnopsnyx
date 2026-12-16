@@ -1,5 +1,8 @@
 # VPN panels: fast setup of a new panel, and the APIs bots use
 
+This file holds what the panels share. Commands, paths and version notes for one product live in its own runbook under
+[`guides/panels/`](../guides/panels/README.md), which is newer and wins when the two differ.
+
 Items marked **(verify)** come from general knowledge of the upstream projects and change between
 versions. Check them against the version you install, for example by opening the panel's `/docs`
 (FastAPI panels) or its GitHub README.
@@ -23,9 +26,9 @@ versions. Check them against the version you install, for example by opening the
 | Panel | Model | Good for | Watch out |
 |---|---|---|---|
 | **PasarGuard** (Marzban fork) | central panel + remote nodes, groups → inbounds, multiple cores, resellers | multi-location fleets with relays | restart = Xray restart on all nodes; DB writes need a restart |
-| **Marzban** | panel + nodes, per-user inbound selection | smaller fleets, huge ecosystem of bots | project is less active; migration path to PasarGuard |
-| **Marzneshin** | panel + marznode, "services" instead of inbounds | teams that like its service model | different API shape (services, expire strategies) |
-| **3x-ui (Sanaei)** | single server, clients live inside inbounds | one-box resellers, quick personal panels | no real multi-node; version-specific traps (section 9) |
+| **Marzban** | panel + nodes, per-user inbound selection | existing installs with many bots | no stable release since January 2025; migration path to PasarGuard |
+| **Marzneshin** | panel + marznode, "services" instead of inbounds | existing installs | no pushes since October 2025; different API shape (services, expire strategies) |
+| **3x-ui (Sanaei)** | single server, clients live inside inbounds | one-box resellers, quick personal panels | from v3 it can use other 3x-ui panels as nodes; client API changed in v3.1.0; traps in section 9 |
 | **Hiddify Manager** | all-in-one with many protocols and its own apps | customers who use the Hiddify app | API v1/v2 differences; forks behave differently |
 
 ## 2. Rules for every install
@@ -46,10 +49,11 @@ versions. Check them against the version you install, for example by opening the
 
 1. **Server prep:** key-only SSH, updates, swap 2–4 GB, BBR and buffer sysctls, `tcp_mtu_probing=0`,
    reserved ports (`node-lifecycle.md`).
-2. **Install** with the official script, choosing the DB (MySQL/MariaDB/PostgreSQL for anything beyond a
-   toy; SQLite only for tests) **(verify)**:
-   `sudo bash -c "$(curl -sL https://github.com/PasarGuard/scripts/raw/main/pasarguard.sh)" @ install --database mysql`
-3. **Admin:** the operator runs `pasarguard cli admin create --sudo` **(verify)** and types the password.
+2. **Install** with the official script, choosing the DB (upstream recommends TimescaleDB; MySQL, MariaDB and
+   PostgreSQL also work; SQLite only for tests):
+   `sudo bash -c "$(curl -sL https://github.com/PasarGuard/scripts/raw/main/pasarguard.sh)" @ install --database timescaledb`
+3. **Admin:** on v5 the operator runs `pasarguard cli generate-temp-key`, opens the login page, and creates the owner
+   there with that key. The older `cli admin create --sudo` is gone in v5.
 4. **HTTPS:** issue a certificate for the panel/subscription hostname. DNS-01 with a zone-scoped
    Cloudflare token avoids depending on port 80 being forwarded through relays. Set the cert/key paths in
    `/opt/pasarguard/.env` (`UVICORN_SSL_CERTFILE`, `UVICORN_SSL_KEYFILE`) and restart.
@@ -81,7 +85,7 @@ versions. Check them against the version you install, for example by opening the
    `subId` across inbounds, so that one subscription link lists all of them.
 5. Subscription service: enable it, set its port/path, and keep HWID limits **off** unless every client
    app the customers use supports them (section 9).
-6. For bots: a web base path makes the API base `https://host:port/<webBasePath>/panel/api/...`.
+6. Bots: use a Bearer API token. From v3.0.0 the cookie login also needs a CSRF token. A web base path makes the API base `https://host:port/<webBasePath>/panel/api/...`.
 
 ## 5. Marzban, Marzneshin, Hiddify: what differs
 
@@ -102,6 +106,8 @@ versions. Check them against the version you install, for example by opening the
 - `dest`/`serverNames`: a large TLS 1.3 site that is reachable and fast **from the exit node**, and whose
   name is plausible for traffic leaving the country. Different locations can use different ones.
 - `flow: xtls-rprx-vision` for TCP Reality.
+- New REALITY servers refuse clients without the X25519MLKEM768 key share, so old apps fail after a core upgrade, and
+  `fp=randomized` can fail the same way. Keys, target choice and errors: `guides/direct/vless-reality.md`.
 - The Reality fallback forwards non-Reality clients to `dest`. That makes the data test possible (any
   HTTP code = path OK) and hides the server from active probing.
 - Routing on exits: block private ranges (`geoip:private`). Decide explicitly how to handle
@@ -124,29 +130,34 @@ All values are illustrative; field names and units **(verify)** against your ver
 
 | | 3x-ui | Marzban | Marzneshin | PasarGuard | Hiddify |
 |---|---|---|---|---|---|
-| Auth | `POST /login` (form) → session cookie | `POST /api/admin/token` (form) → Bearer | `POST /api/admins/token` → Bearer | `POST /api/admin/token` → Bearer | `Hiddify-API-Key: ADMIN_UUID` header on `/ADMIN_PATH/api/v2/admin/…` |
-| Create user | `POST /panel/api/inbounds/addClient` (`id`, `settings` = JSON string with `clients[]`) | `POST /api/user` | `POST /api/users` | `POST /api/user` (with `group_ids`) | `POST …/admin/user/` |
-| Read user | `GET /panel/api/inbounds/getClientTraffics/{email}` | `GET /api/user/{username}` | `GET /api/users/{username}` | `GET /api/user/{username}` | `GET …/admin/user/{uuid}/` |
-| Update | `POST /panel/api/inbounds/updateClient/{uuid}` | `PUT /api/user/{username}` | `PUT /api/users/{username}` | `PUT /api/user/{username}` | `PATCH …/admin/user/{uuid}/` |
-| Reset usage | `POST /panel/api/inbounds/{id}/resetClientTraffic/{email}` | `POST /api/user/{username}/reset` | `POST /api/users/{username}/reset` | `POST /api/user/{username}/reset` | set `current_usage_GB` to 0 |
+| Auth | `POST /login` (form) → session cookie, or a Bearer API token | `POST /api/admin/token` (form) → Bearer | `POST /api/admins/token` → Bearer | `POST /api/admin/token` → Bearer | `Hiddify-API-Key: ADMIN_UUID` header on `/ADMIN_PATH/api/v2/admin/…` |
+| Create user | `POST /panel/api/clients/add` (up to v3.0.2: `/panel/api/inbounds/addClient`) | `POST /api/user` | `POST /api/users` | `POST /api/user` (with `group_ids`) | `POST …/admin/user/` |
+| Read user | `GET /panel/api/clients/traffic/{email}` (up to v3.0.2: `/panel/api/inbounds/getClientTraffics/{email}`) | `GET /api/user/{username}` | `GET /api/users/{username}` | `GET /api/user/{username}` | `GET …/admin/user/{uuid}/` |
+| Update | `POST /panel/api/clients/update/{email}` (up to v3.0.2: `/panel/api/inbounds/updateClient/{uuid}`) | `PUT /api/user/{username}` | `PUT /api/users/{username}` | `PUT /api/user/{username}` | `PATCH …/admin/user/{uuid}/` |
+| Reset usage | `POST /panel/api/clients/resetTraffic/{email}` (older: `/panel/api/inbounds/{id}/resetClientTraffic/{email}`) | `POST /api/user/{username}/reset` | `POST /api/users/{username}/reset` | `POST /api/user/{username}/reset` | set `current_usage_GB` to 0 |
 | Volume unit | bytes (field `totalGB`, despite the name), 0 = unlimited | bytes, 0/null = unlimited | bytes | bytes | GB (float) |
-| Expiry | `expiryTime` ms epoch; 0 = none; negative = days after first use | `expire` unix seconds; 0/null = none | strategy + date/duration | datetime; `on_hold` status for start-on-first-use | `package_days` from `start_date` |
+| Expiry | `expiryTime` ms epoch; 0 = none; negative = a duration in **milliseconds** that starts at first use (30 days = -2592000000) | `expire` unix seconds; 0/null = none | strategy + date/duration | datetime; `on_hold` status for start-on-first-use | `package_days` from `start_date` |
 | Sub link | `http(s)://host:subPort/subPath/{subId}` | `subscription_url` in the user object | `subscription_url` | `subscription_url` | `https://host/CLIENT_PATH/{uuid}/` |
+
+A 3x-ui create or update is applied per inbound: `success:false` can still have changed some of them, so read back before
+a retry. A dashboard answers unknown paths with 200 and HTML, so check the content type, not only the code. The full
+integration guide, with a pre-sale checklist, is `bot-panel-integration.md`.
 
 Log in once per process and reuse the token or cookie until it expires. On 401, log in again once, then
 fail loudly.
 
 ## 9. Traps that break customers
 
-- **3x-ui HWID limit (v3.8-era):** `limitHwid > 0` makes the subscription endpoint return 404 to clients
-  that don't send an HWID header (v2rayNG, the Hiddify app), so their subscriptions look deleted. Keep it
+- **3x-ui HWID limit (v3.8-era):** `limitHwid > 0` refuses clients that don't send an HWID header
+  (v2rayNG, the Hiddify app before 6.0): a 404, or with the newer "reject with config" option a 200 with a dummy server.
+  Their subscriptions look deleted or broken. Keep it
   off by default and enable it per customer only when their app supports it.
 - **3x-ui HTTPS via CLI:** the CLI's certificate option, answered "yes" to also applying to the panel,
   puts the certificate on the subscription server too. Every `http://` subscription link then breaks. Use
   the web settings, and move the subscription to HTTPS only on purpose.
 - **Panels hosted inside Iran, reached from abroad over plain HTTP,** stall after ~5 KB. Big responses
   such as the inbound list never finish, while HTTPS works. Use HTTPS, or reach the panel through
-  SOCKS5/SSH. Bots should say "panel did not answer" rather than "inbound not found".
+  an encrypted path (SSH, WireGuard or Shadowsocks). SOCKS5 alone does not encrypt, so large answers still stall. Bots should say "panel did not answer" rather than "inbound not found".
 - **Hiddify forks** answering v2 user calls with 500: switch that panel to v1.
 - **Reseller data limits** with "disconnect users when limited" cut every user of that reseller at once
   (`pasarguard.md` §6).
@@ -159,8 +170,9 @@ fail loudly.
   otherwise hangs a purchase for 10+ minutes.
 - **Send non-idempotent writes once.** If "add client" or "renew" times out, don't blindly resend it. Read
   back, and only retry when the read proves that the write did not happen.
-- **Don't re-read a list that just timed out** in the same operation. Fail fast, refund or keep the order
-  pending, and tell the user that the panel did not answer.
+- **Don't re-read a list that just timed out** in the same operation. Fail fast, keep the order
+  pending, and tell the user that the panel did not answer. Refund only after the panel answered and showed that
+  nothing changed: refunding an unknown result gave free service when the write had landed.
 - **Order matters on renewals:** extend the expiry first and confirm it, and only then reset usage. If the
   panel dies halfway, the customer must not end up with free zero usage and no renewal.
 - Map errors honestly: timeout → "panel did not answer"; confirmed-missing client → "client not found";

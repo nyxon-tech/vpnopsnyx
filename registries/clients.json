@@ -1,0 +1,875 @@
+{
+  "schema_version": "1.0",
+  "reviewed_at": "2026-12-16",
+  "items": [
+    {
+      "name": "Happ",
+      "site": "https://www.happ.su",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux",
+        "tv"
+      ],
+      "core": "xray",
+      "status": [
+        "official"
+      ],
+      "license": "closed source",
+      "last_push": "2026-12-14",
+      "runbook": "guides/clients/happ.md",
+      "note": "Date is the iOS 6.6.0 release. Android 4.13.0 on 2026-11-27, desktop 4.8.17 on 2026-12-04."
+    },
+    {
+      "name": "Hiddify app",
+      "repository": "https://github.com/hiddify/hiddify-app",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "core": "sing-box fork",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/clients/hiddify-app.md"
+    },
+    {
+      "name": "v2rayNG",
+      "repository": "https://github.com/2dust/v2rayNG",
+      "platforms": [
+        "android"
+      ],
+      "core": "xray",
+      "status": [
+        "official"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/clients/v2ray-family.md"
+    },
+    {
+      "name": "v2rayN",
+      "repository": "https://github.com/2dust/v2rayN",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "core": "xray, sing-box",
+      "status": [
+        "official"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/clients/v2ray-family.md"
+    },
+    {
+      "name": "NekoBox for Android",
+      "repository": "https://github.com/MatsuriDayo/NekoBoxForAndroid",
+      "platforms": [
+        "android"
+      ],
+      "core": "sing-box",
+      "status": [
+        "deprecated"
+      ],
+      "license": "see repository",
+      "last_push": "2026-02-09",
+      "runbook": "guides/clients/v2ray-family.md",
+      "note": "Archived. Last release 1.4.2, 2026-02-09."
+    },
+    {
+      "name": "NekoRay",
+      "repository": "https://github.com/MatsuriDayo/nekoray",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "core": "sing-box, xray",
+      "status": [
+        "deprecated"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2024-12-12",
+      "runbook": "guides/clients/v2ray-family.md",
+      "note": "Archived. Last release 4.0.1, 2024-12-12. Successor: Throne."
+    },
+    {
+      "name": "Throne",
+      "repository": "https://github.com/throneproj/Throne",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "core": "sing-box, xray",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/clients/v2ray-family.md"
+    },
+    {
+      "name": "Exclave",
+      "repository": "https://github.com/ExclaveNetwork/Exclave",
+      "platforms": [
+        "android"
+      ],
+      "core": "v2ray based",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-15",
+      "runbook": "guides/clients/v2ray-family.md",
+      "note": "Date is release 0.17.85."
+    },
+    {
+      "name": "Streisand",
+      "site": "https://apps.apple.com/app/id6450534064",
+      "platforms": [
+        "ios",
+        "macos"
+      ],
+      "core": "verify",
+      "status": [
+        "third-party"
+      ],
+      "license": "closed source",
+      "last_push": "2026-11-11",
+      "runbook": "guides/clients/v2ray-family.md",
+      "note": "Date is App Store version 1.7.1."
+    },
+    {
+      "name": "V2Box",
+      "site": "https://apps.apple.com/app/id6446814690",
+      "platforms": [
+        "ios",
+        "macos"
+      ],
+      "core": "verify",
+      "status": [
+        "third-party"
+      ],
+      "license": "closed source",
+      "last_push": "2026-11-30",
+      "runbook": "guides/clients/v2ray-family.md",
+      "note": "Date is App Store version 10.2.1."
+    },
+    {
+      "name": "Shadowrocket",
+      "site": "https://apps.apple.com/app/id932747118",
+      "platforms": [
+        "ios"
+      ],
+      "core": "own",
+      "status": [
+        "third-party"
+      ],
+      "license": "closed source, paid",
+      "last_push": "2026-10-29",
+      "runbook": "guides/clients/v2ray-family.md",
+      "note": "Date is App Store version 2.2.93."
+    },
+    {
+      "name": "FoXray",
+      "site": "https://apps.apple.com/app/id6448898396",
+      "platforms": [
+        "ios"
+      ],
+      "core": "xray",
+      "status": [
+        "deprecated"
+      ],
+      "license": "unknown",
+      "last_push": null,
+      "runbook": "guides/clients/v2ray-family.md",
+      "note": "Not found in the US, RU, TR, DE and AE stores on 2026-12-16. Repositories gone."
+    },
+    {
+      "name": "Karing",
+      "repository": "https://github.com/KaringX/karing",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "core": "sing-box",
+      "status": [
+        "community"
+      ],
+      "license": "see repository",
+      "last_push": "2026-12-16",
+      "runbook": "guides/clients/singbox-clash.md"
+    },
+    {
+      "name": "sing-box apps (SFA, SFI, SFM, Desktop)",
+      "repository": "https://github.com/SagerNet/sing-box",
+      "platforms": [
+        "android",
+        "ios",
+        "tv",
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "core": "sing-box",
+      "status": [
+        "official"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-11",
+      "runbook": "guides/clients/singbox-clash.md",
+      "note": "Date is core release 1.14.9."
+    },
+    {
+      "name": "Clash Verge Rev",
+      "repository": "https://github.com/clash-verge-rev/clash-verge-rev",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "core": "mihomo",
+      "status": [
+        "official"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-15",
+      "runbook": "guides/clients/singbox-clash.md",
+      "note": "Date is release 2.6.0."
+    },
+    {
+      "name": "FlClash",
+      "repository": "https://github.com/concord-net/FlClash",
+      "platforms": [
+        "android",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "core": "mihomo",
+      "status": [
+        "official"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-15",
+      "runbook": "guides/clients/singbox-clash.md",
+      "note": "Date is release 0.9.6. Formerly chen08209/FlClash."
+    },
+    {
+      "name": "Clash Meta for Android",
+      "repository": "https://github.com/MetaCubeX/ClashMetaForAndroid",
+      "platforms": [
+        "android"
+      ],
+      "core": "mihomo",
+      "status": [
+        "official"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-12",
+      "runbook": "guides/clients/singbox-clash.md",
+      "note": "Date is release 2.11.38."
+    },
+    {
+      "name": "WireGuard",
+      "site": "https://www.wireguard.com/install/",
+      "platforms": [
+        "android",
+        "ios",
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "core": "wireguard",
+      "status": [
+        "official"
+      ],
+      "license": "per app: Apache-2.0, MIT, GPL-2.0",
+      "last_push": "2026-09-26",
+      "runbook": "guides/clients/wireguard-openvpn-apps.md",
+      "note": "Windows push. Android 2026-06-29, Apple 2024-08-09."
+    },
+    {
+      "name": "WG Tunnel",
+      "repository": "https://github.com/wgtunnel/android",
+      "platforms": [
+        "android",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "core": "wireguard, amneziawg",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-16",
+      "runbook": "guides/clients/wireguard-openvpn-apps.md",
+      "note": "Desktop app lives in wgtunnel/desktop."
+    },
+    {
+      "name": "AmneziaWG",
+      "repository": "https://github.com/amnezia-vpn/amneziawg-android",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos"
+      ],
+      "core": "amneziawg",
+      "status": [
+        "official"
+      ],
+      "license": "Apache-2.0 (Android), MIT (Apple, Windows)",
+      "last_push": "2026-11-25",
+      "runbook": "guides/clients/wireguard-openvpn-apps.md",
+      "note": "Date is the Apple repository push."
+    },
+    {
+      "name": "Amnezia VPN",
+      "repository": "https://github.com/amnezia-vpn/amnezia-client",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "core": "amneziawg, openvpn, xray",
+      "status": [
+        "official"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-11-19",
+      "runbook": "guides/clients/wireguard-openvpn-apps.md",
+      "note": "Date is release 5.1.1.10."
+    },
+    {
+      "name": "OpenVPN Connect",
+      "site": "https://openvpn.net/client/",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos"
+      ],
+      "core": "openvpn3",
+      "status": [
+        "official"
+      ],
+      "license": "closed app, open core",
+      "last_push": "2026-11-02",
+      "runbook": "guides/clients/wireguard-openvpn-apps.md",
+      "note": "Date is iOS version 3.7.4."
+    },
+    {
+      "name": "OpenVPN for Android",
+      "repository": "https://github.com/schwabe/ics-openvpn",
+      "platforms": [
+        "android"
+      ],
+      "core": "openvpn",
+      "status": [
+        "community"
+      ],
+      "license": "see repository",
+      "last_push": "2026-12-05",
+      "runbook": "guides/clients/wireguard-openvpn-apps.md",
+      "note": "Latest release 0.7.69, 2026-10-25."
+    },
+    {
+      "name": "Outline client",
+      "repository": "https://github.com/OutlineFoundation/outline-apps",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "core": "shadowsocks",
+      "status": [
+        "official"
+      ],
+      "license": "Apache-2.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/clients/wireguard-openvpn-apps.md"
+    },
+    {
+      "name": "NPV Tunnel",
+      "site": "https://apps.apple.com/app/id1629465476",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "core": "ssh, v2ray",
+      "status": [
+        "third-party"
+      ],
+      "license": "closed source",
+      "last_push": "2026-10-02",
+      "runbook": "guides/clients/wireguard-openvpn-apps.md",
+      "note": "Date is iOS version 57.2."
+    },
+    {
+      "name": "HTTP Injector",
+      "site": "https://apps.apple.com/app/id1659992827",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "core": "ssh, others",
+      "status": [
+        "third-party"
+      ],
+      "license": "closed source",
+      "last_push": "2026-01-02",
+      "runbook": "guides/clients/wireguard-openvpn-apps.md",
+      "note": "Date is iOS version 3.0.6."
+    },
+    {
+      "name": "RealiTLScanner",
+      "repository": "https://github.com/XTLS/RealiTLScanner",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "core": "tool",
+      "status": [
+        "official"
+      ],
+      "license": "MPL-2.0",
+      "last_push": "2026-05-30",
+      "runbook": "guides/direct/vless-reality.md",
+      "note": "Date is release 0.2.3."
+    },
+    {
+      "name": "Hysteria 2",
+      "repository": "https://github.com/HyNetworks/hysteria",
+      "platforms": [
+        "server"
+      ],
+      "core": "hysteria",
+      "status": [
+        "official"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-16",
+      "runbook": "guides/direct/hysteria2-tuic.md"
+    },
+    {
+      "name": "TUIC (Itsusinn)",
+      "repository": "https://github.com/Itsusinn/tuic",
+      "platforms": [
+        "server"
+      ],
+      "core": "tuic",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/direct/hysteria2-tuic.md"
+    },
+    {
+      "name": "TUIC (original)",
+      "repository": "https://github.com/tuic-protocol/tuic",
+      "platforms": [
+        "server"
+      ],
+      "core": "tuic",
+      "status": [
+        "deprecated"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2025-05-15",
+      "runbook": "guides/direct/hysteria2-tuic.md",
+      "note": "Unmaintained. Formerly EAimTY/tuic."
+    },
+    {
+      "name": "shadowsocks-rust",
+      "repository": "https://github.com/shadowsocks/shadowsocks-rust",
+      "platforms": [
+        "server"
+      ],
+      "core": "shadowsocks",
+      "status": [
+        "official"
+      ],
+      "license": "MIT",
+      "last_push": "2026-08-26",
+      "runbook": "guides/direct/trojan-vmess-shadowsocks.md",
+      "note": "Date is release 1.25.0."
+    },
+    {
+      "name": "AmneziaWG kernel module",
+      "repository": "https://github.com/amnezia-vpn/amneziawg-linux-kernel-module",
+      "platforms": [
+        "server"
+      ],
+      "core": "amneziawg",
+      "status": [
+        "official"
+      ],
+      "license": "GPL-2.0",
+      "last_push": "2026-11-13",
+      "runbook": "guides/direct/wireguard-amneziawg.md"
+    },
+    {
+      "name": "amneziawg-go",
+      "repository": "https://github.com/amnezia-vpn/amneziawg-go",
+      "platforms": [
+        "server"
+      ],
+      "core": "amneziawg",
+      "status": [
+        "official"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-09",
+      "runbook": "guides/direct/wireguard-amneziawg.md"
+    },
+    {
+      "name": "wgcf",
+      "repository": "https://github.com/ViRb3/wgcf",
+      "platforms": [
+        "server"
+      ],
+      "core": "warp",
+      "status": [
+        "third-party"
+      ],
+      "license": "MIT",
+      "last_push": "2026-10-11",
+      "runbook": "guides/direct/wireguard-amneziawg.md",
+      "note": "Date is release 2.3.1."
+    },
+    {
+      "name": "openvpn-install (angristan)",
+      "repository": "https://github.com/angristan/openvpn-install",
+      "platforms": [
+        "server"
+      ],
+      "core": "openvpn",
+      "status": [
+        "third-party"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-08",
+      "runbook": "guides/direct/openvpn-l2tp-ikev2-sstp.md"
+    },
+    {
+      "name": "setup-ipsec-vpn",
+      "repository": "https://github.com/hwdsl2/setup-ipsec-vpn",
+      "platforms": [
+        "server"
+      ],
+      "core": "libreswan, xl2tpd",
+      "status": [
+        "third-party"
+      ],
+      "license": "see repository",
+      "last_push": "2026-12-13",
+      "runbook": "guides/direct/openvpn-l2tp-ikev2-sstp.md"
+    },
+    {
+      "name": "strongSwan",
+      "repository": "https://github.com/strongswan/strongswan",
+      "platforms": [
+        "server"
+      ],
+      "core": "ikev2",
+      "status": [
+        "official"
+      ],
+      "license": "see repository",
+      "last_push": "2026-12-11",
+      "runbook": "guides/direct/openvpn-l2tp-ikev2-sstp.md",
+      "note": "Latest release 6.2.0, 2026-12-07."
+    },
+    {
+      "name": "SoftEther VPN",
+      "repository": "https://github.com/SoftEtherVPN/SoftEtherVPN",
+      "platforms": [
+        "server"
+      ],
+      "core": "sstp, l2tp, openvpn",
+      "status": [
+        "official"
+      ],
+      "license": "Apache-2.0",
+      "last_push": "2026-12-09",
+      "runbook": "guides/direct/openvpn-l2tp-ikev2-sstp.md",
+      "note": "Latest release 5.2.5192, 2026-11-23."
+    },
+    {
+      "name": "ocserv",
+      "repository": "https://gitlab.com/ocserv/ocserv",
+      "platforms": [
+        "server"
+      ],
+      "core": "anyconnect",
+      "status": [
+        "official"
+      ],
+      "license": "GPL-2.0-or-later",
+      "last_push": "2026-12-05",
+      "runbook": "guides/direct/openvpn-l2tp-ikev2-sstp.md",
+      "note": "Date is tag 1.6.1."
+    },
+    {
+      "name": "Dropbear",
+      "repository": "https://github.com/mkj/dropbear",
+      "platforms": [
+        "server"
+      ],
+      "core": "ssh",
+      "status": [
+        "official"
+      ],
+      "license": "see repository",
+      "last_push": "2026-12-11",
+      "runbook": "guides/direct/ssh-socks.md",
+      "note": "Latest release 2026.95, 2026-12-09."
+    },
+    {
+      "name": "badvpn udpgw",
+      "repository": "https://github.com/ambrop72/badvpn",
+      "platforms": [
+        "server"
+      ],
+      "core": "udpgw",
+      "status": [
+        "deprecated"
+      ],
+      "license": "BSD-3-Clause",
+      "last_push": "2021-08-22",
+      "runbook": "guides/direct/ssh-socks.md",
+      "note": "Archived."
+    },
+    {
+      "name": "BPB Worker Panel",
+      "repository": "https://github.com/bia-pain-bache/BPB-Worker-Panel",
+      "platforms": [
+        "cloudflare"
+      ],
+      "core": "workers",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-07-20",
+      "runbook": "guides/direct/serverless.md"
+    },
+    {
+      "name": "edgetunnel",
+      "repository": "https://github.com/cmliu/edgetunnel",
+      "platforms": [
+        "cloudflare"
+      ],
+      "core": "workers",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-2.0",
+      "last_push": "2026-12-15",
+      "runbook": "guides/direct/serverless.md"
+    },
+    {
+      "name": "edgetunnel (original)",
+      "repository": "https://github.com/zizifn/edgetunnel",
+      "platforms": [
+        "cloudflare"
+      ],
+      "core": "workers",
+      "status": [
+        "deprecated"
+      ],
+      "license": "GPL-2.0",
+      "last_push": "2024-11-27",
+      "runbook": "guides/direct/serverless.md",
+      "note": "Unmaintained."
+    },
+    {
+      "name": "mtg",
+      "repository": "https://github.com/9seconds/mtg",
+      "platforms": [
+        "server"
+      ],
+      "core": "mtproto",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-11-03",
+      "runbook": "guides/direct/censorship-tools.md",
+      "note": "Date is release 2.3.0."
+    },
+    {
+      "name": "telemt",
+      "repository": "https://github.com/telemt/telemt",
+      "platforms": [
+        "server"
+      ],
+      "core": "mtproto",
+      "status": [
+        "community"
+      ],
+      "license": "see repository",
+      "last_push": "2026-11-15",
+      "runbook": "guides/direct/censorship-tools.md",
+      "note": "Latest release 3.5.17, 2026-11-08."
+    },
+    {
+      "name": "MTProxy",
+      "repository": "https://github.com/TelegramMessenger/MTProxy",
+      "platforms": [
+        "server"
+      ],
+      "core": "mtproto",
+      "status": [
+        "official"
+      ],
+      "license": "see repository",
+      "last_push": "2026-11-26",
+      "runbook": "guides/direct/censorship-tools.md"
+    },
+    {
+      "name": "mtprotoproxy",
+      "repository": "https://github.com/alexbers/mtprotoproxy",
+      "platforms": [
+        "server"
+      ],
+      "core": "mtproto",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-03-16",
+      "runbook": "guides/direct/censorship-tools.md",
+      "note": "Date is release 1.1.2."
+    },
+    {
+      "name": "dnstt",
+      "site": "https://www.bamsoftware.com/software/dnstt/",
+      "platforms": [
+        "server"
+      ],
+      "core": "dns tunnel",
+      "status": [
+        "official"
+      ],
+      "license": "public domain",
+      "last_push": "2026-01-24",
+      "runbook": "guides/direct/censorship-tools.md",
+      "note": "Date is the net2share/dnstt mirror push."
+    },
+    {
+      "name": "Psiphon tunnel core",
+      "repository": "https://github.com/Psiphon-Labs/psiphon-tunnel-core",
+      "platforms": [
+        "android",
+        "ios",
+        "windows"
+      ],
+      "core": "psiphon",
+      "status": [
+        "official"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-03",
+      "runbook": "guides/direct/censorship-tools.md",
+      "note": "Date is release 2.0.44."
+    },
+    {
+      "name": "zapret",
+      "repository": "https://github.com/bol-van/zapret",
+      "platforms": [
+        "linux",
+        "windows",
+        "openwrt"
+      ],
+      "core": "local dpi tool",
+      "status": [
+        "community"
+      ],
+      "license": "see repository",
+      "last_push": "2026-12-06",
+      "runbook": "guides/direct/censorship-tools.md",
+      "note": "Latest release 72.13, 2026-07-21."
+    },
+    {
+      "name": "CloudflareSpeedTest",
+      "repository": "https://github.com/XIU2/CloudflareSpeedTest",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "core": "ip scanner",
+      "status": [
+        "third-party"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-04-29",
+      "runbook": "guides/direct/xhttp-ws-grpc-cdn.md",
+      "note": "Date is release 2.3.5."
+    },
+    {
+      "name": "Iran-v2ray-rules",
+      "repository": "https://github.com/Chocolate4U/Iran-v2ray-rules",
+      "platforms": [
+        "server"
+      ],
+      "core": "geo data",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/direct/routing-and-outbounds.md"
+    },
+    {
+      "name": "Iran-sing-box-rules",
+      "repository": "https://github.com/Chocolate4U/Iran-sing-box-rules",
+      "platforms": [
+        "server"
+      ],
+      "core": "geo data",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/direct/routing-and-outbounds.md"
+    },
+    {
+      "name": "Xray-rules-dat",
+      "repository": "https://github.com/XTLS/Xray-rules-dat",
+      "platforms": [
+        "server"
+      ],
+      "core": "geo data",
+      "status": [
+        "official"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/direct/routing-and-outbounds.md"
+    }
+  ]
+}

@@ -1,80 +1,664 @@
 {
   "schema_version": "1.0",
-  "reviewed_at": "2026-09-27",
+  "reviewed_at": "2026-12-16",
   "items": [
     {
       "name": "3x-ui",
-      "aliases": ["Sanaei", "x-ui", "3X-UI"],
+      "aliases": [
+        "Sanaei",
+        "x-ui",
+        "3X-UI"
+      ],
       "category": "panel",
-      "status": ["verified", "official"],
+      "status": [
+        "verified",
+        "official"
+      ],
       "repository": "https://github.com/MHSanaei/3x-ui",
       "docs": "https://docs.sanaei.dev",
-      "install": "bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh)",
+      "install": "VER=vX.Y.Z; curl -fsSLo 3x-ui-install.sh \"https://raw.githubusercontent.com/MHSanaei/3x-ui/${VER}/install.sh\" && less 3x-ui-install.sh && bash 3x-ui-install.sh \"$VER\"",
       "notes": [
         "Official README describes it as an Xray-core management panel.",
         "Installer generates random credentials and access path.",
         "Use pinned tags for reproducible installs when possible."
-      ]
+      ],
+      "family": "xray-panel",
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/3x-ui.md"
     },
     {
       "name": "PasarGuard node scripts",
-      "aliases": ["pg-node", "PasarGuard scripts"],
+      "aliases": [
+        "pg-node",
+        "PasarGuard scripts"
+      ],
       "category": "node-installer",
-      "status": ["verified"],
+      "status": [
+        "verified",
+        "official"
+      ],
       "repository": "https://github.com/PasarGuard/scripts",
       "install": "sudo bash -c \"$(curl -sL https://github.com/PasarGuard/scripts/raw/main/pg-node.sh)\" @ install --name node-eu-1",
       "notes": [
         "Script validates node names and fetches shared libraries.",
         "Review generated environment files and never expose API keys."
-      ]
+      ],
+      "family": "installer",
+      "last_push": "2026-12-14",
+      "runbook": "guides/panels/pasarguard.md"
     },
     {
       "name": "VPanel installer",
-      "aliases": ["vpanel-bash", "VPanel"],
+      "aliases": [
+        "vpanel-bash",
+        "VPanel"
+      ],
       "category": "panel-or-bot-installer",
-      "status": ["verified", "third-party"],
+      "status": [
+        "third-party"
+      ],
       "repository": "https://github.com/vpaneladmin/vpanel-bash",
       "install": "wget -O vpanel-installer.sh https://raw.githubusercontent.com/vpaneladmin/vpanel-bash/main/vpanel-installer.sh && chmod +x vpanel-installer.sh && sudo ./vpanel-installer.sh",
       "notes": [
         "Installer prompts for Telegram bot and panel credentials.",
         "Installer downloads an additional zip payload from vpanel.pluslimoo.de.",
         "Review before production use."
-      ]
+      ],
+      "family": "panel-or-bot-installer",
+      "last_push": "2025-10-21"
     },
     {
       "name": "Marzban",
       "category": "panel",
-      "status": ["known", "not-reviewed-in-this-pass"],
+      "status": [
+        "verified",
+        "official"
+      ],
       "repository": "https://github.com/Gozargah/Marzban",
-      "notes": ["Listed for routing; inspect upstream docs before using commands."]
+      "notes": [
+        "Read the runbook before using commands."
+      ],
+      "family": "xray-panel",
+      "license": "AGPL-3.0",
+      "last_push": "2026-11-02",
+      "runbook": "guides/panels/marzban.md"
     },
     {
       "name": "Marzneshin",
       "category": "panel",
-      "status": ["known", "not-reviewed-in-this-pass"],
+      "status": [
+        "verified",
+        "official"
+      ],
       "repository": "https://github.com/marzneshin/marzneshin",
-      "notes": ["Listed for routing; inspect upstream docs before using commands."]
+      "notes": [
+        "Read the runbook before using commands."
+      ],
+      "family": "xray-panel",
+      "license": "AGPL-3.0",
+      "last_push": "2025-10-04",
+      "runbook": "guides/panels/marzneshin.md"
     },
     {
       "name": "Hiddify Manager",
       "category": "panel",
-      "status": ["known", "not-reviewed-in-this-pass"],
-      "repository": "https://github.com/hiddify/hiddify-manager",
-      "notes": ["Listed for routing; inspect upstream docs before using commands."]
+      "status": [
+        "verified",
+        "official"
+      ],
+      "repository": "https://github.com/hiddify/Hiddify-Manager",
+      "notes": [
+        "Read the runbook before using commands."
+      ],
+      "family": "multi-core-panel",
+      "license": "GPL-3.0",
+      "last_push": "2026-12-14",
+      "runbook": "guides/panels/hiddify.md"
     },
     {
       "name": "Whale Panel",
       "category": "panel",
-      "status": ["community"],
+      "status": [
+        "community",
+        "unverified"
+      ],
       "repository": "https://github.com/primeZdev/whale-panel",
-      "notes": ["Community project found in primeZdev public repos."]
+      "notes": [
+        "Community project found in primeZdev public repos."
+      ],
+      "family": "reseller-panel",
+      "license": "MIT",
+      "last_push": "2026-11-28"
     },
     {
       "name": "ov-panel",
       "category": "openvpn-panel",
-      "status": ["community"],
+      "status": [
+        "community",
+        "unverified"
+      ],
       "repository": "https://github.com/primeZdev/ov-panel",
-      "notes": ["Community OpenVPN panel project found in primeZdev public repos."]
+      "notes": [
+        "Community OpenVPN panel project found in primeZdev public repos."
+      ],
+      "family": "openvpn",
+      "license": "MIT",
+      "last_push": "2026-12-15"
+    },
+    {
+      "name": "PasarGuard panel",
+      "repository": "https://github.com/PasarGuard/panel",
+      "family": "xray-panel",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/pasarguard.md"
+    },
+    {
+      "name": "PasarGuard node",
+      "repository": "https://github.com/PasarGuard/node",
+      "family": "panel-node",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/pasarguard.md"
+    },
+    {
+      "name": "PasarGuard migrations",
+      "repository": "https://github.com/PasarGuard/migrations",
+      "family": "migration-tool",
+      "status": [
+        "official"
+      ],
+      "license": null,
+      "last_push": "2026-05-31",
+      "runbook": "guides/panels/pasarguard.md"
+    },
+    {
+      "name": "PasarGuard db-migrations",
+      "repository": "https://github.com/PasarGuard/db-migrations",
+      "family": "migration-tool",
+      "status": [
+        "official"
+      ],
+      "license": null,
+      "last_push": "2026-06-16",
+      "runbook": "guides/panels/pasarguard.md"
+    },
+    {
+      "name": "marznode",
+      "repository": "https://github.com/marzneshin/marznode",
+      "family": "panel-node",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": null,
+      "last_push": "2025-10-03",
+      "runbook": "guides/panels/marzneshin.md"
+    },
+    {
+      "name": "Remnawave panel",
+      "repository": "https://github.com/remnawave/panel",
+      "family": "xray-panel",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-11-19",
+      "runbook": "guides/panels/remnawave.md"
+    },
+    {
+      "name": "Remnawave backend",
+      "repository": "https://github.com/remnawave/backend",
+      "family": "xray-panel",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-11-28",
+      "runbook": "guides/panels/remnawave.md"
+    },
+    {
+      "name": "Remnawave node",
+      "repository": "https://github.com/remnawave/node",
+      "family": "panel-node",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-12-06",
+      "runbook": "guides/panels/remnawave.md"
+    },
+    {
+      "name": "Remnawave migrate",
+      "repository": "https://github.com/remnawave/migrate",
+      "family": "migration-tool",
+      "status": [
+        "official"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-04-13",
+      "runbook": "guides/panels/remnawave.md"
+    },
+    {
+      "name": "S-UI",
+      "repository": "https://github.com/alireza0/s-ui",
+      "family": "sing-box-panel",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-12",
+      "runbook": "guides/panels/s-ui.md"
+    },
+    {
+      "name": "x-ui (alireza0)",
+      "repository": "https://github.com/alireza0/x-ui",
+      "family": "xray-panel",
+      "status": [
+        "official",
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-04",
+      "runbook": "guides/panels/x-ui.md"
+    },
+    {
+      "name": "TX-UI",
+      "repository": "https://github.com/Incognito-Coder/tx-ui",
+      "family": "xray-panel",
+      "status": [
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-15",
+      "runbook": "guides/panels/x-ui.md"
+    },
+    {
+      "name": "X-Panel",
+      "repository": "https://github.com/xeefei/X-Panel",
+      "family": "xray-panel",
+      "status": [
+        "community",
+        "unverified"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-05",
+      "runbook": "guides/panels/x-ui.md"
+    },
+    {
+      "name": "x-ui (vaxilu)",
+      "repository": "https://github.com/vaxilu/x-ui",
+      "family": "xray-panel",
+      "status": [
+        "deprecated"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2024-08-19",
+      "runbook": "guides/panels/x-ui.md"
+    },
+    {
+      "name": "x-ui (FranzKafkaYu, archived)",
+      "repository": "https://github.com/FranzKafkaYu/x-ui",
+      "family": "xray-panel",
+      "status": [
+        "deprecated"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2024-11-13",
+      "runbook": "guides/panels/x-ui.md"
+    },
+    {
+      "name": "x-ui (sing-web)",
+      "repository": "https://github.com/sing-web/x-ui",
+      "family": "xray-panel",
+      "status": [
+        "deprecated"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2024-05-29",
+      "runbook": "guides/panels/x-ui.md"
+    },
+    {
+      "name": "xXx-UI",
+      "repository": "https://github.com/MrCenTury/xXx-UI",
+      "family": "xray-panel",
+      "status": [
+        "deprecated"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2023-07-28",
+      "runbook": "guides/panels/x-ui.md"
+    },
+    {
+      "name": "Rebecca",
+      "repository": "https://github.com/rebeccapanel/Rebecca",
+      "family": "xray-panel",
+      "status": [
+        "verified",
+        "official",
+        "community"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/rebecca.md"
+    },
+    {
+      "name": "Rebecca node",
+      "repository": "https://github.com/rebeccapanel/Rebecca-node",
+      "family": "panel-node",
+      "status": [
+        "verified",
+        "official",
+        "community"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-12-15",
+      "runbook": "guides/panels/rebecca.md"
+    },
+    {
+      "name": "GoGuard",
+      "repository": null,
+      "family": "reseller-panel",
+      "status": [
+        "third-party",
+        "unverified"
+      ],
+      "license": null,
+      "last_push": null,
+      "runbook": "guides/panels/goguard.md"
+    },
+    {
+      "name": "Blitz (archived)",
+      "repository": "https://github.com/ReturnFI/Blitz",
+      "family": "hysteria2-panel",
+      "status": [
+        "deprecated",
+        "community"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-11-24",
+      "runbook": "guides/panels/blitz.md"
+    },
+    {
+      "name": "WGDashboard",
+      "repository": "https://github.com/WGDashboard/WGDashboard",
+      "family": "wireguard-panel",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "Apache-2.0",
+      "last_push": "2026-12-10",
+      "runbook": "guides/panels/wgdashboard.md"
+    },
+    {
+      "name": "wg-easy",
+      "repository": "https://github.com/wg-easy/wg-easy",
+      "family": "wireguard-panel",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "AGPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/wg-easy.md"
+    },
+    {
+      "name": "Amnezia client (self-hosted installer)",
+      "repository": "https://github.com/amnezia-vpn/amnezia-client",
+      "family": "amneziawg",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "GPL-3.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/amneziawg.md"
+    },
+    {
+      "name": "AmneziaWG kernel module",
+      "repository": "https://github.com/amnezia-vpn/amneziawg-linux-kernel-module",
+      "family": "amneziawg",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "GPL-2.0",
+      "last_push": "2026-11-13",
+      "runbook": "guides/panels/amneziawg.md"
+    },
+    {
+      "name": "amneziawg-go",
+      "repository": "https://github.com/amnezia-vpn/amneziawg-go",
+      "family": "amneziawg",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-09",
+      "runbook": "guides/panels/amneziawg.md"
+    },
+    {
+      "name": "openvpn-install (angristan)",
+      "repository": "https://github.com/angristan/openvpn-install",
+      "family": "openvpn",
+      "status": [
+        "verified",
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-08",
+      "runbook": "guides/panels/openvpn.md"
+    },
+    {
+      "name": "openvpn-install (hwdsl2)",
+      "repository": "https://github.com/hwdsl2/openvpn-install",
+      "family": "openvpn",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-12-15",
+      "runbook": "guides/panels/openvpn.md"
+    },
+    {
+      "name": "openvpn-install (Nyr)",
+      "repository": "https://github.com/Nyr/openvpn-install",
+      "family": "openvpn",
+      "status": [
+        "community"
+      ],
+      "license": "MIT",
+      "last_push": "2026-09-22",
+      "runbook": "guides/panels/openvpn.md"
+    },
+    {
+      "name": "OpenVPN Access Server",
+      "repository": "https://openvpn.net/as-docs/",
+      "family": "openvpn",
+      "status": [
+        "official"
+      ],
+      "license": "proprietary",
+      "last_push": null,
+      "runbook": "guides/panels/openvpn.md"
+    },
+    {
+      "name": "SoftEther VPN (stable)",
+      "repository": "https://github.com/SoftEtherVPN/SoftEtherVPN_Stable",
+      "family": "classic-vpn",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "Apache-2.0",
+      "last_push": "2025-04-16",
+      "runbook": "guides/panels/softether.md"
+    },
+    {
+      "name": "SoftEther VPN (developer edition)",
+      "repository": "https://github.com/SoftEtherVPN/SoftEtherVPN",
+      "family": "classic-vpn",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "Apache-2.0",
+      "last_push": "2026-12-09",
+      "runbook": "guides/panels/softether.md"
+    },
+    {
+      "name": "MikroTik RouterOS User Manager",
+      "repository": "https://manual.mikrotik.com/docs",
+      "family": "router-aaa",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "proprietary",
+      "last_push": null,
+      "runbook": "guides/panels/mikrotik.md"
+    },
+    {
+      "name": "IBSng docs (vendor)",
+      "repository": "https://github.com/ParspooyeshFanavar/ibsng-docs",
+      "family": "radius-billing",
+      "status": [
+        "third-party"
+      ],
+      "license": null,
+      "last_push": "2026-02-02",
+      "runbook": "guides/panels/ibsng.md"
+    },
+    {
+      "name": "IBSng (AfazTech)",
+      "repository": "https://github.com/AfazTech/IBSng",
+      "family": "radius-billing",
+      "status": [
+        "community",
+        "unverified"
+      ],
+      "license": null,
+      "last_push": "2026-12-08",
+      "runbook": "guides/panels/ibsng.md"
+    },
+    {
+      "name": "iBSng-Installer",
+      "repository": "https://github.com/ArashAfkandeh/iBsng-Installer",
+      "family": "radius-billing",
+      "status": [
+        "community",
+        "unverified"
+      ],
+      "license": "MIT",
+      "last_push": "2026-07-23",
+      "runbook": "guides/panels/ibsng.md"
+    },
+    {
+      "name": "IBSng-manager",
+      "repository": "https://github.com/aliamg1356/IBSng-manager",
+      "family": "radius-billing",
+      "status": [
+        "community",
+        "unverified"
+      ],
+      "license": null,
+      "last_push": "2025-07-11",
+      "runbook": "guides/panels/ibsng.md"
+    },
+    {
+      "name": "IBSng (pouyadarabi, archived)",
+      "repository": "https://github.com/pouyadarabi/IBSng",
+      "family": "radius-billing",
+      "status": [
+        "deprecated"
+      ],
+      "license": null,
+      "last_push": "2022-09-25",
+      "runbook": "guides/panels/ibsng.md"
+    },
+    {
+      "name": "IBSng (epsil0n0)",
+      "repository": "https://github.com/epsil0n0/ibsng",
+      "family": "radius-billing",
+      "status": [
+        "deprecated"
+      ],
+      "license": null,
+      "last_push": "2024-04-12",
+      "runbook": "guides/panels/ibsng.md"
+    },
+    {
+      "name": "EylanPanel (OVPN Manager)",
+      "repository": "https://github.com/eylandoo/openvpn_webpanel_manager",
+      "family": "classic-vpn",
+      "status": [
+        "third-party"
+      ],
+      "license": "proprietary",
+      "last_push": "2026-12-14",
+      "runbook": "guides/panels/eylanpanel.md"
+    },
+    {
+      "name": "Outline Server",
+      "repository": "https://github.com/OutlineFoundation/outline-server",
+      "family": "shadowsocks",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "Apache-2.0",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/outline.md"
+    },
+    {
+      "name": "Headscale",
+      "repository": "https://github.com/juanfont/headscale",
+      "family": "overlay-network",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": "BSD-3-Clause",
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/overlay-networks.md"
+    },
+    {
+      "name": "NetBird",
+      "repository": "https://github.com/netbirdio/netbird",
+      "family": "overlay-network",
+      "status": [
+        "verified",
+        "official"
+      ],
+      "license": null,
+      "last_push": "2026-12-16",
+      "runbook": "guides/panels/overlay-networks.md"
+    },
+    {
+      "name": "Marzneshin migration (erfjab, archived)",
+      "repository": "https://github.com/erfjab/migration",
+      "family": "migration-tool",
+      "status": [
+        "deprecated"
+      ],
+      "license": null,
+      "last_push": "2025-02-23",
+      "runbook": "guides/panels/marzban.md"
     }
   ]
 }

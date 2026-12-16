@@ -13,6 +13,7 @@
 # REVERSE direction (exit dials relay): run ROLE=listen ADDR=0.0.0.0:PORT on the RELAY and ROLE=dial
 #      ADDR=RELAY_IP:PORT on the EXIT, then DNAT the relay's public port to the exit's tunnel IP. Use it when
 #      the relay->exit ICMP path is filtered; see references/tunnels.md §15 (one dialed xdi link per exit host).
+# CARRIER=pck writes the v1.x form. BackPack v2.0.0 changed pck into a port forwarder: use xdi there.
 # BIN=/usr/local/bin/backpack-X  run a second BackPack version side by side (both ends should match).
 # Undo: systemctl disable --now backpack-NAME   (config kept for re-enable)
 set -e

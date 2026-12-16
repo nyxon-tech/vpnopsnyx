@@ -1,6 +1,7 @@
 # Source Review
 
-Review date: 2026-09-27
+Review dates: 2026-09-27 (ecosystem inventory), 2026-12-16 (panels, tunnels, direct methods, client apps and bot APIs).
+The December checks are recorded where they are used: each runbook names the version and the source it was read from.
 
 This file records what was checked before adding commands and community references. The review confirms public availability, not security, project quality, or suitability for any particular legal context.
 

@@ -9,6 +9,7 @@ datacenters and ISPs, so treat this as a list of hypotheses to test, not as fact
 3. Diagnostic procedure (three vantage points)
 4. Mitigation catalog
 5. Measurement pitfalls
+6. A blacklisted exit address is not a dead location
 
 ## 1. Signature table
 
@@ -16,7 +17,7 @@ datacenters and ISPs, so treat this as a list of hypotheses to test, not as fact
 |---|---|---|
 | Reverse tunnels show "established", users on that relay drop to ~0, and 0 bytes move in either direction | The relay's DC drops **data** on flows that were opened **from abroad** (the handshake still passes) | From a foreign server: TLS to a relay port gives `000` while TCP connects; `tcpdump` shows only retransmits |
 | UDP "works" in a quick echo test, but WireGuard, KCP and QUIC tunnels die | **Per-flow UDP allowance**: the first ~3 packets of each 5-tuple pass, then the flow is dropped. An idle gap resets the allowance | Send 20+ packets on one flow and count arrivals with `tcpdump` on the far side |
-| One exit IP fails from **all** in-country servers (100% ping loss, TLS `000`) but works from abroad | **Destination-IP blacklist.** Seen after an exit received ~60–80 GB/h directly from in-country DCs for ~8 hours | `path_test.sh` from 2–3 in-country relays and from one foreign server |
+| One exit IP fails from **all** in-country servers (100% ping loss, TLS `000`) but works from abroad | **Destination-IP blacklist.** Seen after an exit received ~60–80 GB/h directly from in-country DCs for ~8 hours | bulk TCP test (`guides/tunnels/README.md`, F2) from 2–3 in-country relays and from one foreign server. Users on GRE or exit-dialed tunnels may be fine: section 6 |
 | A relay reaches only some foreign providers or ranges; others show an SSH banner, then stall | **DC egress allow-list** | The same target set from a relay in a different DC |
 | Users of one or two mobile carriers cannot connect, fixed-line users can; the relay answers from servers | **Carrier-specific block of the relay's address** | Probe the relay's ports from a phone hotspot of each carrier; compare with a neighbouring address (incident 76) |
 | Flows **started abroad toward the country** are slow (~1.2–1.5 Mbit/s each), even from unrelated providers | **Per-flow throttle** on foreign-initiated flows | Compare single-flow speed from two different foreign servers into the same relay. If both are equally slow, it is the throttle, not the server |
@@ -28,6 +29,8 @@ datacenters and ISPs, so treat this as a list of hypotheses to test, not as fact
 | An exit downloads at line rate from the internet but sends only a few Mbit to anyone, plus loss to its panel | **Provider caps the exit's upload or network**, not censorship | `curl` a large file on the exit vs from the exit to a foreign server; ping exit↔panel |
 | After the provider rotated a relay's IP: GRE to every exit carries nothing, relay-to-exit ICMP 85–100% loss, bulk TCP from the relay to foreign hosts stalls at 0 bytes (even TLS) while small requests work | The new address range is filtered harder than the old one | `scripts/relay/gretest.sh` and a direct download from the relay; reverse xDi (`scripts/local/bp_matrix.sh`) may still pass, see `tunnels.md` §17 |
 | Panel pages and subscriptions load through a relay, but bot orders and renewals fail; the panel log shows `400` on `POST`/`PUT` after ~16 minutes | Request bodies stall on an ICMP-carried (xDi) path | `POST` a login with a wrong password through each address of the panel domain; see `pasarguard.md` §16 |
+| A relay answers ping, refuses every VPN port, rejects your SSH key with the known host key, and its own logs show none of the attempts | Connections do not reach that machine: duplicate address or a filter in front of it (suspected, not proven) | From the console: `tcpdump` for your test connection; ask the provider for the ARP table (`incidents.md` 103) |
+| GRE to one exit is dead from one relay, alive from others, and the exit's public address answers ping and TCP | Loss of protocol 47 on that route only | `tcpdump 'ip proto 47'` on the exit shows nothing from that relay; `tunnels.md` §22 |
 | Every relay of one datacenter loses its reverse xDi links in the same night; ping from abroad to that range 50–100% loss | ICMP from abroad to that datacenter is filtered | Ping the relay from several exits; restarting the links does not help |
 
 ## 2. Pattern details
@@ -75,7 +78,7 @@ For each failing (relay, location), run the same three probes toward the **exit 
 | Relay → exit | Other in-country → exit | Abroad → exit | Conclusion |
 |---|---|---|---|
 | ❌ | ❌ | ❌ | Exit down (Xray, ports, disk, keep-alive) |
-| ❌ | ❌ | ✅ | Exit IP blacklisted in-country |
+| ❌ | ❌ | ✅ | Exit IP blacklisted in-country; test the relay ports before calling the location down (section 6) |
 | ❌ | ✅ | ✅ | This relay's egress is filtered toward that IP |
 | ✅ | ✅ | ✅, but users fail | Check the relay's forwarding (DNAT map, tunnel forward port), DNS, and the host/port in the panel |
 
@@ -115,3 +118,37 @@ in-country clients succeed, the relay can no longer host reverse tunnels.
   mid-command; know which path your workstation uses.
 - Record the time (UTC and local) of every change of state. The per-node user history in the panel DB
   is often the only precise clock you have for when a block started.
+
+## 6. A Blacklisted Exit Address Is Not A Dead Location
+
+`operator-observed`, December 2026. A monitor reported one exit as blacklisted from all five relays. That was true:
+direct TCP to its public address failed from each of them. Its users were fine, with 19 to 20 of 20 data probes passing
+on the location ports that the relays advertise.
+
+| Path from relay to exit | Uses the exit's public address as destination | With a destination blacklist |
+|---|---|---|
+| Direct TCP DNAT | yes | dead |
+| GRE or other kernel tunnel | yes, protocol 47 | may live or die, seen both ways; test it |
+| Reverse tunnel, exit dials the relay (TCP mux, reverse xDi) | no, the exit opens it | usually lives |
+| Through a second foreign exit | no | lives |
+
+So read such an alert in this order:
+
+1. Probe the **advertised relay ports** of that location from another in-country server, 20 times each.
+2. All good: no user impact. Lower the alert, and note that this exit has no direct fallback now.
+3. Some relays fail: those relays used direct DNAT or a path that shares the block. Move them to a reverse tunnel.
+4. Look for names that point straight at the exit (direct configurations). They **are** broken for users in the
+   country. Remove or re-point them.
+
+A block is not permanent. One address blocked at the end of November was open on the next day and still open ten days
+later, while other addresses were blocked in the same period. Re-test blocked exits daily from two relays, and do not buy a new address on
+the first day. The opposite also holds: an exit that a relay reached directly one day can be blocked the next, so
+every direct DNAT leg needs its own check.
+
+For the monitor: alert the operator at night on "advertised port fails", and only log "direct path fails".
+
+**A complaint limited to one carrier.** Compare open connections per carrier on the relay (share, median and 90th
+percentile round trip, retransmits). In one case the reported carrier had 29 to 30% of the connections and a median of 62
+ms, like the others. This cannot show connections that never open, so add a phone test on that carrier, and ask for the
+failure type, the location and the time. The complaints matched the hours in which one relay was dead in DNS, which was
+the likelier cause.

@@ -401,3 +401,124 @@ do not describe the workload.
     accepted password logins whose source was an exit with no matching interactive session: someone came
     through the VPN. The owner confirmed it was the team. Lesson: a familiar source address is not identity.
     Review accepted logins, ask before removing anything, and move to keys once every team key is in place.
+
+93. **Every location failed within a minute while every tunnel, relay and exit was healthy.** The panel host
+    had lost its network (its uptime did not change, so it had not rebooted). Nodes logged `disconnect
+    automatically due to keep alive timeout`, then `xray core stopped`, about a minute later. All relay x
+    location cells read 0/10 for about 100 minutes. The monitoring panel was silent, because its own host was
+    down too. Check: when **all** locations die together, read one node's log for the keep-alive line and ping
+    the panel host before touching a tunnel. Fix: bring up a panel on another host from the latest backup.
+    Prevention: a larger `keep_alive`, a rehearsed standby, the panel address hidden behind relays, and a
+    monitor on a host that shares nothing with the panel. `pasarguard.md` §3 and §24, `architecture.md` §7.
+94. **The only backup was in a chat, and parts of it were missing.** The archive was one zip cut into raw
+    pieces, and the SQL dump ran through all of them. The operator first had 2 of 6 pieces, then 5 of 6, while
+    users were offline. A piece from another hour does not fit. Fix: all pieces of one timestamp, joined in
+    order, checksum, import, then **count users and nodes before starting the panel**. About 25,000 users
+    (1.2 GB of SQL) imported in about 6 minutes. Accounts created after the backup hour were missing, so sales
+    bots got 404 for them. Prevention: keep the last archives on disk and on a second server, and rehearse a
+    restore. `pasarguard.md` §25.
+95. **Two panels drove the same nodes.** After a move, the old panel host came back by itself and its panel
+    container was still set to restart. In 20 minutes one node took about 650 calls from the new panel and 370
+    from the old one, each with a different user list, so accounts could appear and vanish. Check: list the
+    distinct panel addresses in a node's log. Fix: stop the old container and
+    `docker update --restart=no CONTAINER`. Prevention: the nodes' firewall accepts the node ports from the live
+    panel address only, in the running rules and in the persisted file. `pasarguard.md` §26.
+96. **A panel ran on the wrong database for 2.5 hours after `.env` had been corrected.** The operator edited
+    the database address in `.env` and ran `docker start`. That starts the old container with the environment
+    it was **created** with. 99 users were missing, 42 edits were reverted and bots got 404. Fix: recreate with
+    `docker compose up -d`, then prove which database is in use by counting users through the API and in the
+    database. The two copies had to be merged by hand. `docker start` and `docker compose restart` never apply
+    an `.env` change. `pasarguard.md` §26.
+97. **Off-site backups were incomplete for hours and nobody saw it.** A temporary database left after a
+    restore doubled the hourly archive from 6 to 12 pieces, because the backup script dumps **every** database
+    in the container. Telegram then answered HTTP 429 (`retry after` about 40 s) and the script, which does not
+    retry, dropped the rest: some hours 0 of 7 pieces arrived, others 3 of 6. Check: grep the backup log for
+    `successfully sent` and `Failed` and compare the number with the pieces. Fix: drop the temporary database
+    after a last dump, and retry on 429. The next run delivered 7 of 7; whether a retry was needed in that run
+    was not established. `pasarguard.md` §25.
+98. **GRE links died one relay-exit pair at a time, with every unit `active`.** Over about a week a relay lost
+    three of its six GRE links to new exits, later a fourth, while other relays kept GRE to the same exits. GRE
+    packets left the relay and never arrived; the exit's public address still answered ping. A weighted split
+    kept sending the dead leg its exact share: a dead 30% leg gave 28/40, a dead 65% leg 11/40. One link passed
+    ping and still lost half of the data tests. Another died within minutes of getting 50% of a location. Check
+    **each leg**, from both ends, with at least 20 data probes. Fix: take the dead leg out of the map, then give
+    its share to live legs, or use a direct DNAT or a reverse ICMP link to the same exit. `tunnels.md` §22.
+99. **A second exit passed the connection test 10/10 and delivered 1 to 12 Mbit.** It was added to repair a
+    split. The success ratio went from 11/40 to 40/40, the change was reported as fixed, and users stayed slow.
+    From the same relay three other exits gave 40 to 54 Mbit, and from another relay the same exit gave 36 to
+    48. The defect belonged to one relay-exit pair. Lesson: a connect ratio proves reachability only. Measure
+    throughput on every candidate leg, several times, before it gets weight. `capacity.md` §15.
+100. **Monitoring said an exit was blacklisted from every relay, and its users were fine.** The monitor tested
+    direct TCP from each relay to the exit's public address, and all of them failed. The relays reach that exit
+    over GRE or through tunnels the exit dials, and the advertised location ports answered 19 to 20 of 20.
+    Lesson: the direct test describes the exit's address, not the service. Judge the location by its advertised
+    relay ports. The alert still matters for names that point straight at the exit and for DNAT failover.
+    Blocks also end: one address blocked in late November was open again by the next day, and stayed open.
+    `iran-filtering.md` §6.
+101. **Reverse tunnels wedged on three days out of six.** Each unit was `active`, one with a connection nearly
+    two days old, while a local test on the relay (`127.0.0.1` and the tunnel's own port) passed 0 to 2 of 10.
+    Restarting only the relay-side server unit of that link restored it in seconds (10/10, then 30/30). One link
+    broke again two days later and one recovered alone. The cause was not found. Prevention: run the local per-leg test on a timer and alert
+    on the ratio; a unit state cannot show this. `tunnels.md` §20.
+102. **A relay killed its own connections, then froze, and the sibling was blamed.** A 6-core relay with about
+    24,000 connections logged `TCP: too many orphaned sockets` 142 times in a minute. Then its log was empty for
+    40 minutes and every timer fired at once, with no reboot: the virtual machine had been frozen. Its users
+    moved to a sibling, which then looked like the sick one. The first diagnosis (TCP memory) was wrong; the
+    limit was `net.ipv4.tcp_max_orphans`. Fix: raise the limit and move load away. Lesson: compare the traffic
+    graphs of siblings. The one that jumps **up** received the users; the one that drops is the patient.
+    `capacity.md` §16.
+103. **A relay answered ping and refused every VPN port, with the right SSH host key and a rejected key.** It
+    happened twice in three days; its own services had not stopped, its logs held none of the failed logins,
+    and its CPU fell. The connections never reached that machine. Suspected, not proven: another machine on the
+    same address, or a filter in front of it. Providers ship templates with a fixed host key (incident 87), so a
+    matching host key does not prove identity. Both times it ended with a reboot of the relay. Fix: take it out of
+    DNS, open a ticket with times in UTC and ask about a duplicate address (ARP), an anti-DDoS filter and the
+    switch. Return it to DNS only after 10/10 on every location **and** a working key login.
+104. **Users reported "bad ping everywhere" after a relay was removed from two names.** Days later another
+    relay died and stayed in DNS. The third relay now carried both shares: load 26 to 28 on 6 cores, with about
+    60% softirq. About one connection in N also timed out on the dead address, and people call that bad ping.
+    Load fell by half when the dead relay returned. Prevention: before removing a relay from a name, compute the
+    load if one more relay dies; remove dead relays within minutes. `capacity.md` §15, `cloudflare.md` §7.
+105. **Two exits of two locations went dark for about 90 minutes.** Their shares were moved to sibling exits in
+    the **live** nft table only, with the files untouched, so restarting the DNAT unit was the rollback. The
+    surviving exit passed 10/10 and delivered 1 to 3 Mbit, because it carried everything. After the return each
+    leg was tested alone: one was still blocked from that relay, so only that change was written to the file. A
+    web server and one tunnel had failed at boot because their address was not up yet. Lesson: use live-only rules
+    for a short outage, persist only what must survive, and run `systemctl --failed` on every returned host.
+106. **Sales bots timed out on "add volume" and the panel looked healthy.** The panel's 4-core virtual machine
+    had 50 to 72% CPU steal for more than a day at only 60 Mbit. On top of it came full user lists
+    (`limit=100000`, 20 to 62 s each), usage reports of 43 to 68 s, about 4,500 administrator logins in 6 hours
+    and 45 pool timeouts. A bot read timeout says nothing about the result: the change may have been applied.
+    Fix: ask the provider to move the machine, cache tokens, page the lists, and re-read the user before any
+    retry. `pasarguard.md` §27.
+107. **356 failed logins in every half hour, always the same number.** It looked like brute force. It was one
+    bot with an old administrator password on a timer, and the same source also made valid calls. A real attack
+    is irregular and tries many names. The many `404` answers on user lookups were bots polling deleted users.
+    Lesson: count by source, name and interval before blocking anything. `pasarguard.md` §17.
+108. **An exit hit its port limit and the VPN was not the main user.** About 870 Mbit in each direction, 1.2
+    to 1.5% retransmits, load 13 to 19 on 8 cores. By listening port, the VPN's own inbound was 12% of the
+    traffic and another tenant about 40%. After 40% of the location moved to new exits the load read about 4,
+    although that reading was taken in a quiet hour. Lesson: split traffic by port before buying hardware. `capacity.md` §15.
+109. **A relay was dead and could not be removed from DNS.** The Cloudflare API answered with error 10502 (too
+    many authentication failures), then `Invalid API Token`. One of two token files on the workstation held a
+    revoked token, and repeated tries had caused a lockout. The relay returned before a working token was found.
+    Prevention: one token file per account, a weekly read-only call with each, and a person who can use the
+    dashboard. Never loop on an authentication error. `cloudflare.md` §7.
+110. **An exit could not deliver requests to a service hosted in Iran: 24% timed out.** The path from that exit
+    was filtered. Routing only that address through the reverse tunnel to a relay, with masquerade there, fixed
+    it, after the tunnel address was added to the relay's source allowlist. It failed again later, because the
+    name had two A records and only one was routed. Lesson: route every address of the name and re-check when
+    DNS changes. `tunnels.md` §24.
+111. **A container restarted 766 times because its address did not exist.** The provider had assigned the
+    server a second (floating) address, but nobody had configured it on the interface. A web server and a
+    forwarder bound to it and failed, after weeks of "the server has two addresses" in the notes. Check:
+    `ip -br addr` before using an extra address, and again after a reboot. The VPN on the first address was
+    healthy throughout.
+112. **Alerts about servers that had been changed on purpose hid the real one.** After an SSH port move, several
+    rebuilds and retired tunnels, 84 stale listener baselines were open, plus path alerts for locations a relay
+    never carried. Lesson: resetting baselines and the expected relay x location list is part of every planned
+    change, not a later cleanup. Extends 81.
+113. **A new DNS record existed in Cloudflare and nowhere else.** The subdomain was delegated with NS records to
+    other name servers, so records under it in the parent zone are never served. A lookup made too early also
+    cached the negative answer for about 5 minutes. Check: `dig +trace NAME`, then add the record on the servers
+    that own the subdomain. `cloudflare.md` §7.

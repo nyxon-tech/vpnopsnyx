@@ -38,5 +38,5 @@ Before tagging a release:
 5. keep unperformed lab or benchmark work marked `not-run`;
 6. tag the exact reviewed commit and publish release notes with evidence limits.
 
-Do not reserve or publish `v0.7.0` until these gates are satisfied.
+Do not publish a version until these gates are satisfied.
 

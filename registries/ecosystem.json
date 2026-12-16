@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "reviewed_at": "2026-09-27",
+  "reviewed_at": "2026-12-16",
   "purpose": "Master discovery inventory. Read the focused registries and upstream documentation before changing a system.",
   "panels_and_control_planes": [
     {"name":"3x-ui","repository":"https://github.com/MHSanaei/3x-ui","family":"xray","status":["verified","official"]},
@@ -77,8 +77,8 @@
   "clients_and_dashboards": [
     {"name":"Hiddify App","repository":"https://github.com/hiddify/Hiddify-app","status":["verified","official"]},
     {"name":"v2rayN","repository":"https://github.com/2dust/v2rayN","status":["verified","official"]},
-    {"name":"NekoBox for Android","repository":"https://github.com/MatsuriDayo/NekoBoxForAndroid","status":["verified","official"]},
-    {"name":"nekoray","repository":"https://github.com/MatsuriDayo/nekoray","status":["verified","legacy-review"]},
+    {"name":"NekoBox for Android","repository":"https://github.com/MatsuriDayo/NekoBoxForAndroid","status":["deprecated","archived"]},
+    {"name":"nekoray","repository":"https://github.com/MatsuriDayo/nekoray","status":["deprecated","archived"]},
     {"name":"Clash Verge Rev","repository":"https://github.com/Clash-Verge-rev/clash-verge-rev","status":["verified","official"]},
     {"name":"MetaCubeXD","repository":"https://github.com/MetaCubeX/metacubexd","status":["verified","official"]},
     {"name":"WireGuard Windows","repository":"https://github.com/WireGuard/wireguard-windows","status":["verified","official"]},

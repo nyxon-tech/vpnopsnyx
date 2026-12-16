@@ -15,11 +15,13 @@
 12. Relay quota exhaustion and single-relay dependency
 13. Host tuning baseline: BBR, conntrack on every exit, RPS, and reading the survey
 14. Judging a new split
+15. Giving weight to an exit, and what moves when you change a relay
+16. TCP orphans and frozen relays
 
 ## 1. The one-line snapshot
 
-`scripts/node/fleet_quick.sh` prints cores, load, CPU busy and steal over 5 s, RAM, swap, NIC rx/tx over
-5 s, today's volume (if vnstat is installed), and free download capacity. Run it on every server in
+`scripts/node/health.sh` prints cores, CPU busy and steal, NIC rx/tx, retransmits, free download capacity, RAM,
+disk, dead units and stopped containers. Run it on every server in
 parallel, one call per host, and compare the lines side by side.
 
 ## 2. CPU steal
@@ -28,10 +30,14 @@ parallel, one call per host, and compare the lines side by side.
 slow down, and health checks start timing out (`DeadlineExceeded` in node logs). Collect evidence for a
 provider ticket:
 - the share of steal since boot (`/proc/stat`), three live 20 s samples, and load (`scripts/node/steal.sh`);
-- daily averages and the worst 10-minute window from the sar archive (`scripts/node/sarhist.sh`). In
+- daily averages and the worst 10-minute window from the sar archive (same script). In
   `sar -u`, `%steal` is column 7 and `%idle` is column 8.
 Also look for other admins' containers burning CPU on the same box (`docker stats`). One of them took
 119% CPU on a 4-core node that was also suffering 50–70% steal.
+
+Steal does not follow your own load. A panel host showed 50 to 72% for more than a day while it moved only 60
+Mbit, and every bot call slowed down (`incidents.md` 106). Put the traffic figure beside the steal figure in the
+ticket: it proves that the load is not yours.
 
 ## 3. Bandwidth ceilings under load
 
@@ -64,7 +70,7 @@ that window. Size nodes for peak: in one fleet a 2-core exit ran at 35% CPU on ~
 
 - Backhaul clients with 4 MiB mux buffers grew to ~1–2 GB each after reconnect storms, and the kernel
   OOM-killed them. With 1 MiB buffers and a swap cushion, RSS stayed under ~300 MB.
-- On relays, compare users with tunnel connections per tunnel (`relay_conns.sh`). A pool several times
+- On relays, compare users with tunnel connections per tunnel (`scripts/relay/relay_conns.sh`). A pool several times
   larger than the user count is left over from a reconnect burst; a coordinated restart reclaims it.
 - `unacc` memory (RAM owned by no process, cache or slab) over 1 GB usually means the hypervisor
   ballooned it back (`health.sh`).
@@ -93,7 +99,7 @@ the host or its uplink, not at the censor.
 
 - Relay NICs see each user byte twice. Typical numbers: 2–3 TB/day per relay, 70–80 TB/month.
 - In-country DCs often have monthly caps, and hitting one takes the relay offline mid-evening. Track
-  daily volume (`sar_traffic.sh`, `vnstat -d`) against the cap and drop that relay from some DNS names
+  daily volume (`sar -n DEV`, `vnstat -d`) against the cap and drop that relay from some DNS names
   before it runs out.
 - Foreign clouds often include ~20 TB/month and charge per TB after that. A foreign gateway hop doubles
   that server's volume, so estimate it before proposing one.
@@ -104,6 +110,9 @@ Assign relays to exits (relays A and B → exit 1, relay C → exit 2) rather th
 inside one relay. Check that each relay can actually reach its exit, and keep checking: a direct DNAT
 path can get the exit IP blacklisted after hours of heavy traffic (`iran-filtering.md`). A reverse
 tunnel from the second exit into one relay is the most robust way to split.
+
+Splitting inside one relay with a weighted map also works and allows finer steps, at the price of a hidden failure
+mode: one dead leg breaks exactly its share. Use it with a per-leg check (section 15, `tunnels.md` §22 and §23).
 
 `operator-observed`, October 2026: one exit carried a whole location (~15,000 connections, load 4.8 on 4 cores)
 through two relays while its sibling exit sat idle. Re-pointing only the second relay's DNAT for the
@@ -195,3 +204,91 @@ applies the missing ones without restarting anything.
 - Disk pressure on a small host: save a tail of container logs and truncate them, vacuum and cap the journal,
   clear the package cache, add size-limited rotation, and on a build host prune only unused build cache.
   Re-check the growth rate the same day.
+
+## 15. Giving Weight To An Exit, And What Moves When You Change A Relay
+
+`operator-observed`, December 2026, six exits added to four live locations.
+
+**Before an exit gets weight**, from **each** relay that will use it:
+
+1. Reach: 10 of 10 data probes through that leg alone.
+2. Throughput: one stream and four streams, three times each, next to a leg that is already live. A leg below about half
+   of its siblings does not go in. One exit passed step 1 at 10/10 and then gave 1 to 12 Mbit where its siblings gave 40
+   to 54 (`incidents.md` 99).
+3. Headroom at the evening peak, not at noon. Evening speeds were 2 to 5 times lower on the same legs, so compare
+   only readings of the same hour.
+
+One relay's single-stream and four-stream results, as an example of the spread:
+
+| Exit region | 1 stream, Mbit/s | 4 streams, Mbit/s |
+|---|---|---|
+| Central Europe | about 270 | about 1050 |
+| Northern Europe | 150 to 215 | 820 to 860 |
+| US East | 115 | 447 |
+| South-East Asia | 77 | 290 |
+
+**Steps.** Start at 10 to 30%, watch for an hour, then raise by 10 to 15 points (40, 55, 65%). The new exit's CPU rises
+within minutes (58 to 83% in one step). The old exits fall only after one or two hours, because open connections stay.
+Judge the old exit by hourly volume: it fell from 172 to 107 GB.
+
+**Effective share.** The share on one relay is not the share of the location. With equal relays, effective share =
+the sum of each relay's share divided by the number of relays in DNS. An exit at 60% on two relays and 100% on a third
+still gets about 73%.
+
+**Before a relay leaves a name**, write the table for "this relay is out" and for "this relay is out and one more
+dies". If the second case puts a relay above its known ceiling, add a relay first. After an offload the freed traffic went
+to the sibling that was already busier (+180 Mbit) and not to the idle one (+74 Mbit): resolvers and clients choose, you do
+not. Measure each receiver again after 30 minutes and after a few hours. A relay that is in no name at all still gets
+users with cached or hand-written addresses.
+
+**Find the user of a full port before buying.** Sum traffic per listening port, not per host. On one saturated exit the
+VPN's inbound was 12% and another tenant 40% (`incidents.md` 108).
+
+```bash
+# cumulative bytes per local port of open TCP connections (a share, not a rate)
+ss -tinH state established | awk 'NR%2{n=split($3,a,":"); p=a[n]; next}
+  {for(i=1;i<=NF;i++) if($i ~ /^bytes_(acked|received):/){split($i,b,":"); s[p]+=b[2]}}
+  END{for(p in s) printf "%s %.1f MB\n", p, s[p]/1e6}' | sort -k2 -nr | head
+```
+
+**Small exits.** 2-core exits ran out at 57 to 73 Mbit with 88 to 100% CPU on resold hosts with 18 to 24% steal. A 6-core
+shared exit at 96% CPU with its swap full gave 3 to 5 Mbit per stream while an unloaded sibling gave 16 to 21. Use such
+hosts for redundancy at 10 to 15%, not for capacity.
+
+**Numbers that look like an attack and are not.** About 1,200 half-open connections from mobile ranges on a relay, and
+about 3,500 from the fleet's own relays on an exit, were normal at peak. Compare with the same hour of another day and
+look at the source ranges before enabling a filter.
+
+## 16. TCP Orphans And Frozen Relays
+
+A relay that terminates tunnels in user space (a reverse tunnel server) owns the users' TCP sockets. A DNAT relay does
+not, and this section does not apply to it.
+
+**Signature.** `TCP: too many orphaned sockets` in the kernel log, connections reset while services are `active`, users
+moving to the other relays.
+
+```bash
+journalctl -k --since -1h | grep -c 'too many orphaned sockets'
+sysctl net.ipv4.tcp_max_orphans net.ipv4.tcp_mem
+awk '/^TCP:/{print}' /proc/net/sockstat            # orphan N, mem N (pages)
+```
+
+Above `tcp_max_orphans` the kernel resets orphaned connections at once. The kernel documentation allows raising the
+limit and warns that each orphan can hold up to about 64 KB of memory that cannot be swapped, so size it to the RAM.
+On a relay with 8 GB these values stopped the messages:
+
+```text
+net.ipv4.tcp_max_orphans = 131072
+net.ipv4.tcp_mem = 262144 393216 524288
+```
+
+`tcp_mem` counts pages, so with 4 KB pages this is 1, 1.5 and 2 GB. Do not copy it to a 2 GB host. Impact: none on open
+connections. Rollback: write the old values back. It is relief, not capacity: the relay also ran at 93% CPU, and load had
+to move away.
+
+**A frozen virtual machine** looks different: a gap with no log lines at all, then every timer firing in the same second,
+and an unchanged boot time. Nothing inside the machine can cause or fix that. Check `journalctl --since ... --until ...`
+for the gap and send the two timestamps to the provider.
+
+**Which relay is sick?** Put the traffic graphs of all siblings side by side. The sick one drops, the others rise at the
+same minute. The one users complain about may only be the one that took the load.
