@@ -4,6 +4,10 @@ All notable changes to VPNOpsNyx are documented here.
 
 ## Unreleased
 
+### Added
+
+- `docs/field-observations-2026-12b.md`: late field lessons on mass tunnel upgrades, `accept_udp` connection leaks, watchdog blind spots, ports shared between tunnel sessions, peak-hour exit capacity, address-block latency, large-packet loss, and retiring a panel.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
