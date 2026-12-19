@@ -696,3 +696,16 @@ the same 40 to 60 Mbit, so the limit is the path and not the transport; the UDP-
 also stalls after the handshake. A transport benchmark that stops at the first working transport hides this: run all of them before
 choosing, and try a GRE or other non-TCP encapsulation next when everything TCP sits at the same low number.
 
+The same ten transports over a GRE link between the two hosts (client dials the GRE inner address, own key and /30, MTU 1400):
+
+| Path | pure TCP 1 / 8 streams | tcp | tcpmux | stealth | wss | wssmux | quic | kcp | udp |
+|---|---|---|---|---|---|---|---|---|---|
+| direct | 38 / 77 Mbit | 61 / 50 | 44 / 37 | 29 / 43 | 7 / 40 | 14 / 52 | no | 0.2 / 1.2 | no |
+| GRE | 287 / 1190 Mbit | 1142 / 1167 | 1090 / 1297 | 284 / 1204 | 156 / 1149 | 224 / 1269 | 373 / 407 | 1.5 / 14 | no |
+
+GRE removed the TCP limit completely: the host that carried 38 Mbit of plain TCP carried 1.19 Gbit through GRE, and even plain WebSocket
+(`ws`, zero on the direct path) reached 1.17 Gbit with 8 connections. Inside GRE, plain `tcp` and `tcpmux` are the fastest and need no TLS;
+`ws`, `wss`, `wsmux`, `wssmux` and `stealth` start slow on a single connection (150 to 290 Mbit) and catch up only with several. Before
+building Hysteria or any UDP tunnel for a throttled TCP path, check whether the host already accepts GRE (protocol 47) from the relay:
+it is one `ip tunnel add` on each side, needs no new software, and keeps TCP semantics for the panel and the node.
+
