@@ -709,3 +709,11 @@ GRE removed the TCP limit completely: the host that carried 38 Mbit of plain TCP
 building Hysteria or any UDP tunnel for a throttled TCP path, check whether the host already accepts GRE (protocol 47) from the relay:
 it is one `ip tunnel add` on each side, needs no new software, and keeps TCP semantics for the panel and the node.
 
+GRE was then built from the Iranian VM to every foreign exit and each link measured against the direct path (exit sends, 1 / 8 streams):
+the two throttled Hetzner exits went from 5 to 38 Mbit (1 stream) to about 285 Mbit and from 47 to 60 Mbit (8 streams) to 1.2 to 1.4 Gbit;
+three non-throttled exits gave the same speed either way; one exit in another region was worse over GRE (24 / 133 against 64 / 523 Mbit); and
+one exit whose only Iranian-reachable address is a secondary IP received the GRE packets and answered, but the replies were lost on the way
+back, so that link could not be used. Decide per exit by measuring both paths: use GRE only where it wins, leave the rest direct, and delete
+the links that are not used. Weights used afterwards for that location: 80 / 20 over the two GRE exits through one `numgen` DNAT with a masquerade
+on the inner /30 addresses.
+
