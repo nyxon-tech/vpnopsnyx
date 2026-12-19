@@ -25,6 +25,7 @@
 22. GRE links that die one pair at a time
 23. Weighted splits in nftables: forms that load, and what a dead leg costs
 24. An exit that must reach an address inside the country
+25. A path where only TCP is throttled: Hysteria2 port forward with relay fallback
 
 ## 1. Backhaul reverse tunnels
 
@@ -622,3 +623,50 @@ lossy (24% timeouts in one case, `incidents.md` 110). Send only that address thr
 5. Make the route survive: an `ExecStartPost=` line in a drop-in for the tunnel unit. A route bound to the tunnel
    interface disappears when the interface is recreated.
 6. Test 20 requests, and put the resolved addresses into a check, because the route goes stale when DNS changes.
+
+## 25. A Path Where Only TCP Is Throttled: Hysteria2 Port Forward With Relay Fallback
+
+`operator-observed`, December 2026. A new dedicated server in an Iranian datacenter was to carry one reseller's
+location directly to its exit in Germany. Ping was clean (72 ms, 0% loss) and upload to the exit ran at 3 Gbit, yet
+every download from that German provider was near zero. Measure each layer before picking a tunnel; the obvious
+choices all failed here:
+
+| Test from the Iranian server (exit sends, Iran receives) | Result |
+|---|---|
+| TCP, 1 stream / 8 / 32 streams (`iperf3 -R -P N`) | 2 / 3.8 / 3.2 Mbit in total: a per-host-pair TCP policer, so more streams or a connection pool do not help |
+| Plain DNAT, GRE or Backhaul over TCP to the exit | same TCP path, same ~2 Mbit (checked with a real VLESS client: 1 Mbit down) |
+| CDN in front of the exit | ~0 down |
+| UDP (`iperf3 -R -u -b 500M -l 1300`) | 460 Mbit, at 900M about 800: UDP was not throttled |
+| Plain WireGuard | the handshake left Iran and the exit answered, but the reply never arrived (captured on both ends): DPI drops WireGuard replies |
+| Hysteria2 with `salamander` obfs, TCP forwarded through it | 842 Mbit down on 1 stream, 920 on 4, 672 up |
+| Through two in-country relays instead (DNAT, earlier design) | 160 to 220 Mbit down, ~100 up |
+
+Also check other foreign hosts from the same server: here other European providers gave ~55 Mbit, so the policer was
+on the route to that one provider, not all international traffic. A download test from public speed files
+(`curl -o /dev/null -w '%{speed_download}'`) against the provider's own speed servers shows this in a minute and is
+the quickest relay-candidate test: near zero from the exit's provider means the server cannot be a relay for it by TCP.
+
+Build (official `apernet/hysteria` release, SHA-256 checked against the release digest):
+
+- Exit: `hysteria server` on a spare UDP port, self-signed certificate, `obfs: {type: salamander}`, password auth,
+  and `acl: inline: [direct(127.0.0.1/32), reject(all)]` so the tunnel can only reach local services.
+- Iranian server: `hysteria client` with `tls.insecure: true` plus `pinSHA256` of that certificate, and
+  `tcpForwarding: [{listen: ENTRY_IP:PORT, remote: 127.0.0.1:PORT}]`. The user's Xray traffic passes through unchanged.
+- Raise `net.core.rmem_max`/`wmem_max` to 32 MiB and the QUIC receive windows to 16/32 MiB; the defaults cap a single
+  stream well below the link.
+- A local listener goes through the host's `input` chain, unlike DNAT, which goes through `forward`. On a host with an
+  input policy of drop, add an accept for exactly that address and port, or users time out while every test run on the
+  host itself passes.
+
+Cutover without dropping anyone: start the client on a spare local port and test it, then move it to the real port while
+the old DNAT still catches new flows, then delete the DNAT table. Conntrack keeps existing flows on the old path.
+
+Keep the old path as an automatic fallback. A timer every 20 seconds makes a TLS request to the entry port from the
+host itself (locally generated traffic skips the prerouting DNAT, so it reaches the tunnel listener): after 3 failures
+it loads the old DNAT table, which takes new connections ahead of the listener; after one success it deletes it.
+Tested: tunnel stopped, fallback on in about 60 seconds and users served through the relays; tunnel started, fallback off
+within 20 seconds. The entry still counts as one relay, so keep a second relay in DNS for the location.
+
+The UDP path is new and unproven: re-check its speed and real-user bytes after 24 hours, since some paths are
+filtered soon after they start carrying traffic.
+

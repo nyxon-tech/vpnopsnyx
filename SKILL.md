@@ -45,6 +45,9 @@ Assume the operator may run a paid VPN/proxy service where one bad command can d
 9. Keep at least two working relays behind every location name, also while moving load or testing.
 10. Answer in the operator's language, lead with the answer, and say plainly what customers feel. Most operators sell the
    service and are not system administrators: do the approved work yourself instead of handing over commands.
+11. Treat this skill as advice, not as the final word. It can be wrong, out of date, or silent about what the servers
+   show today. Use it for options and traps, then decide by measuring on the real servers. When a measurement shows
+   something the skill does not know or gets wrong, add that lesson to the skill (sanitized) so the next run knows it.
 
 ## Live Fleet Data (optional: a DowntimeLess panel)
 
@@ -108,8 +111,9 @@ Load one file for the problem, then follow its links. Do not load the whole repo
 |---|---|---|
 | "check everything" | Live Fleet Data, then `scripts/node/health.sh` and `scripts/relay/data_matrix.sh` | `guides/server/README.md` §11 |
 | "every location died at once" | panel host and its keep-alive, before any tunnel | `references/incidents.md` 93, `references/pasarguard.md` §24 |
-| "a location is slow or dead" | Real Data Test through every advertised relay | `references/tunnels.md` §20 to §24, `references/incidents.md` |
+| "a location is slow or dead" | Real Data Test through every advertised relay | `references/tunnels.md` §20 to §25, `references/incidents.md` |
 | "it works for some and fails for others" | `scripts/relay/split_legs.sh`, then the customer's carrier | `references/tunnels.md` §23, the country's filtering page |
+| "a new Iranian server: upload fine, download from the exit near zero" | `iperf3 -R` over TCP and UDP, and a download from the exit provider's speed files, before choosing any tunnel | `references/tunnels.md` §25 |
 | "everything through one relay is dead" | quota, then international path, then tunnel | `references/capacity.md` §12, the country's filtering page |
 | "the IP is blocked" | test from two in-country probes and one abroad | the country's filtering page, `guides/direct/README.md` |
 | "a customer cannot connect" | app, operator, time, one or all configs | `guides/clients/support-playbook.md` (Russia: `-ru`, China: `-zh`) |
