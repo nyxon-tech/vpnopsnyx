@@ -676,3 +676,23 @@ filtered soon after they start carrying traffic.
 A seller or another operator may say a given TCP tunnel is the best on their network. Measure it with the real client first; here the
 recommended one carried ~80 Mbit in total against 755 for Hysteria2 on the same VM. Keep the entry a single hop: the Iranian VM
 runs the Hysteria2 client and listens on the user port, so no relay sits in the user path.
+
+All ten BackPack transports were also measured one at a time between an Iranian VM and a Hetzner exit whose TCP is throttled (a Python
+server sending zeros through `ports = ["LOCAL=127.0.0.1:PORT"]`, 1 and 8 parallel connections, direct path, no GRE):
+
+| Transport | 1 connection | 8 connections |
+|---|---|---|
+| tcp | 61 Mbit | 50 Mbit |
+| tcpmux | 44 | 37 |
+| stealth | 29 | 43 |
+| wss | 7 | 40 |
+| wssmux | 14 | 52 |
+| ws, wsmux (no TLS) | 0 | 0 |
+| kcp | 0.2 | 1.2 |
+| udp, quic | never connected | never connected |
+
+Reading: plain WebSocket is dropped on that path while the same WebSocket inside TLS passes; every TCP-based transport is stuck near
+the same 40 to 60 Mbit, so the limit is the path and not the transport; the UDP-based ones fail on exactly the hosts where a QUIC tunnel
+also stalls after the handshake. A transport benchmark that stops at the first working transport hides this: run all of them before
+choosing, and try a GRE or other non-TCP encapsulation next when everything TCP sits at the same low number.
+
