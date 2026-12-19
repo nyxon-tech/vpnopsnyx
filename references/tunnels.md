@@ -635,6 +635,7 @@ choices all failed here:
 |---|---|
 | TCP, 1 stream / 8 / 32 streams (`iperf3 -R -P N`) | 2 / 3.8 / 3.2 Mbit in total: a per-host-pair TCP policer, so more streams or a connection pool do not help |
 | Plain DNAT, GRE or Backhaul over TCP to the exit | same TCP path, same ~2 Mbit (checked with a real VLESS client: 1 Mbit down) |
+| Backhaul v0.7.2, pool 8, measured with `iperf3 -R` through the tunnel (1 / 8 streams) | `tcp` 0.3 / 3.5 Mbit, `tcpmux` 1.7 / 8.4 Mbit, `wsmux` 0: mux spreads a little load, but the policer still wins |
 | CDN in front of the exit | ~0 down |
 | UDP (`iperf3 -R -u -b 500M -l 1300`) | 460 Mbit, at 900M about 800: UDP was not throttled |
 | Plain WireGuard | the handshake left Iran and the exit answered, but the reply never arrived (captured on both ends): DPI drops WireGuard replies |
