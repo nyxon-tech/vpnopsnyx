@@ -641,6 +641,8 @@ choices all failed here:
 | Plain WireGuard | the handshake left Iran and the exit answered, but the reply never arrived (captured on both ends): DPI drops WireGuard replies |
 | Hysteria2 with `salamander` obfs, TCP forwarded through it | 842 Mbit down on 1 stream, 920 on 4, 672 up |
 | Through two in-country relays instead (DNAT, earlier design) | 160 to 220 Mbit down, ~100 up |
+| BackPack `wss` (stealth+, pool 32) to a VM in the same datacenter, real VLESS through it | 21 to 35 Mbit on one stream, ~80 Mbit in total with 16 parallel downloads |
+| Hysteria2 to that VM, same real VLESS test | 115 Mbit on one stream, 755 Mbit in total with 16 streams; 385 to 510 Mbit measured from two in-country relays (one relay gave 90) |
 
 Also check other foreign hosts from the same server: here other European providers gave ~55 Mbit, so the policer was
 on the route to that one provider, not all international traffic. A download test from public speed files
@@ -671,3 +673,6 @@ within 20 seconds. The entry still counts as one relay, so keep a second relay i
 The UDP path is new and unproven: re-check its speed and real-user bytes after 24 hours, since some paths are
 filtered soon after they start carrying traffic.
 
+A seller or another operator may say a given TCP tunnel is the best on their network. Measure it with the real client first; here the
+recommended one carried ~80 Mbit in total against 755 for Hysteria2 on the same VM. Keep the entry a single hop: the Iranian VM
+runs the Hysteria2 client and listens on the user port, so no relay sits in the user path.
