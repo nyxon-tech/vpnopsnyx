@@ -726,3 +726,12 @@ DNAT for that location at the bounce port instead of the blocked IP (masquerade 
 exit's established connections went from 8 to about 860 within a minute. Check every location by ping and TLS from two in-country vantage
 points after each day with a quiet user count, not only after a change.
 
+When an exit's IP is blocked from Iran, a reverse tunnel removes the problem and the bounce through another exit: the exit dials the Iranian entry
+(server side in Iran listens on the control port and on the user port, client side on the exit forwards to the local inbound), and the block only
+touches the Iran-to-exit direction. TCP from the four blocked or bounced exits to the entry still completed (even with ping failing). Measured
+(Mbit, 1 / 8 connections) from each exit to the entry: tcp 640 to 1130 / 740 to 3400, tcpmux 650 to 1020 / 780 to 2900, wssmux 60 to 220 / 500 to 1400,
+wss 40 to 135 / 290 to 810. tcpmux was chosen: single-connection speed of tcp with far fewer sockets for thousands of users. A TLS test on the
+entry's loopback before removing the old DNAT, then removing it, left the location working at once (handshake 0.10 to 0.24 s instead of 0.19 to
+0.46 s through a bounce). UDP tunnels like Hysteria cannot do this, because they need the Iranian side to start the session. The Hetzner
+Germany exits were the exception: even reverse TCP from them was throttled, so those stay on the GRE path.
+
