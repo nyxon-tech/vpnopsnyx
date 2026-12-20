@@ -750,3 +750,7 @@ set and others used `flow=xtls-rprx-vision`), and a client that leaves such a fi
 site and a Google address separately through every exit: sites that the core sends through a shared WARP outbound can be dead on two exits while
 the node is `connected`, TLS probes pass and everything else loads. Give such a rule a fallback to the direct outbound.
 
+A path can complete every handshake and still be useless. Two locations that an entry forwarded with plain DNAT passed TLS probes and small pages
+10 of 10, but real downloads stopped at about 0.1 MB, while the same exits through a reverse tunnel kept going. Include a download of several MB
+in every path check, record the HTTP code (a 429 from the test site also shows as zero speed), and repeat it, alternating the two paths.
+
