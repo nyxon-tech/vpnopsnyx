@@ -754,3 +754,8 @@ A path can complete every handshake and still be useless. Two locations that an 
 10 of 10, but real downloads stopped at about 0.1 MB, while the same exits through a reverse tunnel kept going. Include a download of several MB
 in every path check, record the HTTP code (a 429 from the test site also shows as zero speed), and repeat it, alternating the two paths.
 
+A failover watchdog can be the instability. One that restarted the primary tunnel on each alarm and switched back after three good minutes kept a
+failing tunnel in rotation and cut every user twelve times in five hours, while each single check looked healthy. Fail over once and stay there,
+tell the operator, and let a person decide about going back; never restart a tunnel that still carries users just because a probe failed. When a
+customer says "not stable", count the failovers and tunnel reconnects in the logs before running another speed test.
+
