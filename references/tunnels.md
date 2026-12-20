@@ -735,3 +735,13 @@ entry's loopback before removing the old DNAT, then removing it, left the locati
 0.46 s through a bounce). UDP tunnels like Hysteria cannot do this, because they need the Iranian side to start the session. The Hetzner
 Germany exits were the exception: even reverse TCP from them was throttled, so those stay on the GRE path.
 
+Set `quic.maxIncomingStreams` when Hysteria2 carries a TCP port forward for many users. The server default is 1024 and every user connection is
+one stream, so the tunnel works for a day and then fails for everyone at once when the connection count passes it: both services stay `active`,
+the log fills with `too many open streams`, and TLS through the entry returns 000. A restart only helps until the count climbs back (about two
+minutes here); raising the limit to 16384 on the server fixed it at about 1,700 connections. Alert on that log line, and probe the forwarded
+port itself instead of the service state.
+
+Same path, all candidates measured side by side on spare ports (Mbit, 1 / 16 connections): Hysteria2 845 / 921; direct wss 5 / 47, wssmux 107 / 130,
+tcpmux 45 / 79; inside a GRE link wss 145 / 2219, wssmux 278 / 1964, tcpmux 1345 / 3237. These are short synthetic downloads, so use them to rank
+the options, not as a promise. WebSocket is worth choosing here only inside GRE.
+
