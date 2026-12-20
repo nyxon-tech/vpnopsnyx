@@ -745,3 +745,8 @@ Same path, all candidates measured side by side on spare ports (Mbit, 1 / 16 con
 tcpmux 45 / 79; inside a GRE link wss 145 / 2219, wssmux 278 / 1964, tcpmux 1345 / 3237. These are short synthetic downloads, so use them to rank
 the options, not as a promise. WebSocket is worth choosing here only inside GRE.
 
+Build an end-to-end check from the customer's own subscription link, not from the core config. Locations can differ (one had VLESS `encryption`
+set and others used `flow=xtls-rprx-vision`), and a client that leaves such a field out fails in a way that looks like a dead exit. Open a normal
+site and a Google address separately through every exit: sites that the core sends through a shared WARP outbound can be dead on two exits while
+the node is `connected`, TLS probes pass and everything else loads. Give such a rule a fallback to the direct outbound.
+
