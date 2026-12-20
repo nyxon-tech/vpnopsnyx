@@ -717,3 +717,12 @@ back, so that link could not be used. Decide per exit by measuring both paths: u
 the links that are not used. Weights used afterwards for that location: 80 / 20 over the two GRE exits through one `numgen` DNAT with a masquerade
 on the inner /30 addresses.
 
+An exit can disappear from the whole country in a few hours without any change on our side: one Hetzner exit outside Europe answered
+nothing from every Iranian vantage point (ping, TLS and even the GRE links to it) while it was fine from abroad and from a European exit, and
+its port saw almost no new connections. A relay-side TLS test that passed the evening before had hidden nothing; the block simply came later.
+The quick fix that worked is a bounce: pick a European exit that still reaches it, give that exit a DNAT on a spare port (own nft table, a
+`DOCKER-USER` accept for the pair because Docker hosts drop forwards, a small systemd unit so it survives a reboot), then point every entry's
+DNAT for that location at the bounce port instead of the blocked IP (masquerade on each entry, one backup and one `nft -c` per file). The
+exit's established connections went from 8 to about 860 within a minute. Check every location by ping and TLS from two in-country vantage
+points after each day with a quiet user count, not only after a change.
+
