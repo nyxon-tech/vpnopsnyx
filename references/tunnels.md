@@ -766,3 +766,10 @@ through the customer's config were 0 MB in eight tries; an hour earlier, with ab
 A GRE link between the same two hosts with plain DNAT and MSS clamping, tested on a spare port in the same run, gave 86 to 126 Mbit, and after
 users moved to it they pulled about 525 Mbit. Re-test with a real download when a location's connection count grows several times, compare a GRE
 path on a spare port before moving users, and keep the old tunnel listening on another port as the standby.
+
+The same evening a direct BackPack wssmux tunnel between the same hosts was tried under the full load: it was as fast as GRE while empty
+(92 to 152 Mbit), but with the same 25,000 user connections the entry's total traffic fell from about 620 to 340 Mbit, the tunnel process used
+more than three cores and its memory grew from 1.5 to 3.2 GB in twelve minutes, and real downloads through it gave 0 to 2 Mbit while GRE on a
+spare port gave 103 to 167 Mbit. Users went back to GRE after twelve minutes and traffic recovered within one. A multiplexing user-space
+tunnel that wins an empty test can still lose under load: switch under real load for a few minutes, watch total traffic and the tunnel's CPU
+and memory, and have the return script ready before the switch.
