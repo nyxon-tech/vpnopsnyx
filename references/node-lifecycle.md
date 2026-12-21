@@ -166,7 +166,9 @@ its startup is relied upon to resynchronize nodes.
 
 ## 11. Moving A Whole Server (Several Nodes, Tunnels And Other Tenants)
 
-`operator-observed` checklist from moving two exits that each hosted nodes of two panels:
+`operator-observed` checklist from moving two exits that each hosted nodes of two panels. For relay or entry VMs moving
+between KVM hosts (new address inside the disk, Virtualizor, VM traffic accounting) see
+[virtualization.md](../guides/server/virtualization.md).
 
 1. **Inventory the old server**: every node container with its `.env` ports, its panel and node id;
    every tunnel client and BackPack link and whether it carries users (`scripts/node/realuse.sh`); every

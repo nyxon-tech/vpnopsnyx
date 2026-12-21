@@ -4,6 +4,10 @@ All notable changes to VPNOpsNyx are documented here.
 
 ## Unreleased
 
+### Added
+
+- `guides/server/virtualization.md`: checking a new dedicated server, base preparation of a KVM host, network changes with an automatic rollback, what a Virtualizor install changes (bridge, DNS, VM network, storage), moving VMs with plain libvirt and a new address, bringing running VMs into the panel, traffic accounting and billing, reseller licences and time-limited vendor keys, tunnels and conntrack after a move.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added

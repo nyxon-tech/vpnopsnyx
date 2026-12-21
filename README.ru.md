@@ -68,7 +68,7 @@ git clone https://github.com/nyxon-tech/vpnopsnyx ~/.codex/skills/vpnopsnyx
 | **[Прямые методы](guides/direct/README.md)** | Подключение без релея: Reality, XHTTP и WebSocket за CDN, Hysteria2, TUIC, Trojan, Shadowsocks, WireGuard, AmneziaWG, OpenVPN, L2TP, IKEv2, SSTP, SSH, Workers, WARP и правила маршрутизации. |
 | **[Клиенты](guides/clients/README.md)** | Какое приложение для какого телефона, ссылки импорта, форматы и заголовки подписок, готовые ответы клиентам. Happ, Hiddify, v2rayNG, v2rayN, Streisand, V2Box, Throne, sing-box, семейство Clash, WireGuard и другие. |
 | **[DDoS и безопасность](guides/security/README.md)** | Как отличить атаку от вечернего пика, ограничить источники, не отрезав мобильных операторов, перейти на SSH по ключам с автоматическим откатом, что делать при взломе, утечке секретов и жалобах abuse. |
-| **[Серверы](guides/server/README.md)** | Повседневные команды, полезные инструменты, резервные копии, которые восстанавливаются, мониторинг, ёмкость, квоты, безопасные обновления, перенос и вывод серверов. |
+| **[Серверы](guides/server/README.md)** | Повседневные команды, полезные инструменты, резервные копии, которые восстанавливаются, мониторинг, ёмкость, квоты, безопасные обновления, перенос и вывод серверов, выделенные KVM-хосты и Virtualizor. |
 
 Также внутри: [Cloudflare и DNS](references/cloudflare.md), [игры и smart DNS](references/gaming-and-dns.md), [связь ботов продаж с панелями](references/bot-panel-integration.md) и [113 реальных инцидентов](references/incidents.md) с описанием, как каждый нашли.
 

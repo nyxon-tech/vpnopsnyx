@@ -168,6 +168,7 @@ so never carry a finding from one country to another without a test there.
 | Everyday server commands, tools, weekly routine | `guides/server/README.md` |
 | Backups that restore, Telegram upload limits | `guides/server/backup.md` |
 | Monitoring and alarms | `guides/server/monitoring.md` |
+| Accepting a dedicated server, KVM/Virtualizor hosts, moving VMs, VM traffic billing | `guides/server/virtualization.md` |
 | Helper scripts, what each one changes | `scripts/README.md` |
 
 ### Sources and evidence

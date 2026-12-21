@@ -68,7 +68,7 @@ git clone https://github.com/nyxon-tech/vpnopsnyx ~/.codex/skills/vpnopsnyx
 | **[直连方式](guides/direct/README.md)** | 不经中继的连接：Reality、CDN 后的 XHTTP 与 WebSocket、Hysteria2、TUIC、Trojan、Shadowsocks、WireGuard、AmneziaWG、OpenVPN、L2TP、IKEv2、SSTP、SSH、Workers、WARP 和路由规则。 |
 | **[客户端](guides/clients/README.md)** | 什么手机用什么应用、导入链接、订阅格式与响应头，以及可直接发给客户的答复。Happ、Hiddify、v2rayNG、v2rayN、Streisand、V2Box、Throne、sing-box、Clash 系列、WireGuard 等。 |
 | **[DDoS 与安全](guides/security/README.md)** | 区分攻击和晚高峰，按来源限速而不误伤移动运营商，带自动撤销的纯密钥 SSH，以及入侵、密钥泄露和滥用投诉的处理。 |
-| **[服务器](guides/server/README.md)** | 日常命令、值得安装的工具、真正能恢复的备份、能送达的监控告警、容量、流量配额、安全升级、服务器迁移与下线。 |
+| **[服务器](guides/server/README.md)** | 日常命令、值得安装的工具、真正能恢复的备份、能送达的监控告警、容量、流量配额、安全升级、服务器迁移与下线、独立 KVM 宿主机与 Virtualizor。 |
 
 还包括：[Cloudflare 与 DNS](references/cloudflare.md)、[游戏与智能 DNS](references/gaming-and-dns.md)、[销售机器人与面板对接](references/bot-panel-integration.md)，以及 [113 起真实故障](references/incidents.md)和各自的排查过程。
 

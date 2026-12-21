@@ -64,7 +64,7 @@ move the panel to a new server without losing users
 | **[Direct methods](guides/direct/README.md)** | Connections without a relay: Reality, XHTTP and WebSocket behind a CDN, Hysteria2, TUIC, Trojan, Shadowsocks, WireGuard, AmneziaWG, OpenVPN, L2TP, IKEv2, SSTP, SSH, Workers, WARP and routing rules. |
 | **[Client apps](guides/clients/README.md)** | Which app for which phone, import links, subscription formats and headers, and ready answers for customers. Happ, Hiddify, v2rayNG, v2rayN, Streisand, V2Box, Throne, sing-box, Clash family, WireGuard and more. |
 | **[DDoS and security](guides/security/README.md)** | Tell an attack from a busy evening, limit per source without cutting mobile carriers, key-only SSH with an automatic undo, break-ins, leaked secrets and abuse tickets. |
-| **[Servers](guides/server/README.md)** | Everyday commands, tools worth installing, backups that really restore, monitoring that reaches you, capacity, quotas, safe upgrades, moving and retiring servers. |
+| **[Servers](guides/server/README.md)** | Everyday commands, tools worth installing, backups that really restore, monitoring that reaches you, capacity, quotas, safe upgrades, moving and retiring servers, dedicated KVM hosts and Virtualizor. |
 
 Also inside: [Cloudflare and DNS](references/cloudflare.md), [gaming and smart DNS](references/gaming-and-dns.md), [connecting sales bots to panels](references/bot-panel-integration.md), and [113 real incidents](references/incidents.md) with how each one was found.
 

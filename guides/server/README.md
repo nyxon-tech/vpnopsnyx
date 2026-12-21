@@ -5,6 +5,7 @@ The commands an operator needs every day on a relay, exit, panel or bot server, 
 | More detail | File |
 |---|---|
 | Backups that restore | [backup.md](backup.md) |
+| Dedicated hosts, KVM, Virtualizor, moving VMs, billing from the hypervisor | [virtualization.md](virtualization.md) |
 | Monitoring and alerts | [monitoring.md](monitoring.md) |
 | Attacks, firewall, hardening, abuse tickets | [guides/security](../security/README.md) |
 | Capacity, CPU steal, quotas, conntrack, BBR | [capacity.md](../../references/capacity.md) |

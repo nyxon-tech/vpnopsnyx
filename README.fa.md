@@ -68,7 +68,7 @@ git clone https://github.com/nyxon-tech/vpnopsnyx ~/.codex/skills/vpnopsnyx
 | **[روش‌های مستقیم](guides/direct/README.md)** | اتصال بدون رله: Reality، XHTTP و WebSocket پشت CDN، Hysteria2، TUIC، Trojan، Shadowsocks، WireGuard، AmneziaWG، OpenVPN، L2TP، IKEv2، SSTP، SSH، Workers، WARP و قانون‌های مسیریابی. |
 | **[برنامه‌های کاربر](guides/clients/README.md)** | کدام برنامه برای کدام گوشی، لینک‌های ورود خودکار، قالب و هدر ساب، و جواب آماده برای مشتری. Happ، Hiddify، v2rayNG، v2rayN، Streisand، V2Box، Throne، sing-box، خانوادهٔ Clash، WireGuard و بیشتر. |
 | **[دیداس و امنیت](guides/security/README.md)** | تشخیص حمله از شلوغی شب، محدودیت برای هر مبدأ بدون قطع کردن اپراتورهای موبایل، SSH فقط با کلید و با برگشت خودکار، نفوذ، لو رفتن رمز و تیکت abuse. |
-| **[سرورها](guides/server/README.md)** | دستورهای روزمره، ابزارهایی که ارزش نصب دارند، بکاپی که واقعاً برمی‌گردد، پایشی که به دست شما می‌رسد، ظرفیت، سهمیه، به‌روزرسانی امن، جابه‌جایی و کنار گذاشتن سرور. |
+| **[سرورها](guides/server/README.md)** | دستورهای روزمره، ابزارهایی که ارزش نصب دارند، بکاپی که واقعاً برمی‌گردد، پایشی که به دست شما می‌رسد، ظرفیت، سهمیه، به‌روزرسانی امن، جابه‌جایی و کنار گذاشتن سرور، سرور اختصاصی KVM و Virtualizor. |
 
 این‌ها هم داخلش هست: [Cloudflare و DNS](references/cloudflare.md)، [گیمینگ و DNS هوشمند](references/gaming-and-dns.md)، [وصل کردن ربات فروش به پنل](references/bot-panel-integration.md)، و [۱۱۳ حادثهٔ واقعی](references/incidents.md) با توضیح این که هر کدام چطور پیدا شد.
 
