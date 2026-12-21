@@ -759,3 +759,10 @@ failing tunnel in rotation and cut every user twelve times in five hours, while 
 tell the operator, and let a person decide about going back; never restart a tunnel that still carries users just because a probe failed. When a
 customer says "not stable", count the failovers and tunnel reconnects in the logs before running another speed test.
 
+
+A reverse tcpmux tunnel that was fast for a few thousand connections can stall once one location carries far more. With about 19,000 user
+connections over 2,600 pooled tunnel connections to a Hetzner Germany exit, every handshake and small page still passed, but real downloads
+through the customer's config were 0 MB in eight tries; an hour earlier, with about 4,000 connections, the same tunnel gave 53 to 193 Mbit.
+A GRE link between the same two hosts with plain DNAT and MSS clamping, tested on a spare port in the same run, gave 86 to 126 Mbit, and after
+users moved to it they pulled about 525 Mbit. Re-test with a real download when a location's connection count grows several times, compare a GRE
+path on a spare port before moving users, and keep the old tunnel listening on another port as the standby.
