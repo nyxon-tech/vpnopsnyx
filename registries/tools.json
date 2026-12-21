@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "reviewed_at": "2026-09-27",
+  "reviewed_at": "2026-12-21",
   "items": [
     {
       "name": "certbot",
@@ -101,6 +101,70 @@
       "status": ["verified-reachable", "third-party", "informational"],
       "url": "https://mahsaalert.com",
       "notes": ["No stable VPNOps API or installation contract was established during review."]
+    },
+    {
+      "name": "libvirt / virsh",
+      "category": "virtualization",
+      "status": ["official"],
+      "repository": "https://libvirt.org/",
+      "commands": [
+        "virsh list --all",
+        "virsh dumpxml --inactive VM",
+        "virsh domiflist VM"
+      ],
+      "notes": [
+        "Plain KVM management. No customer panel or billing.",
+        "Use the clean-traffic nwfilter to lock customer VMs to their MAC and address."
+      ]
+    },
+    {
+      "name": "Proxmox VE",
+      "category": "virtualization",
+      "status": ["official"],
+      "repository": "https://www.proxmox.com/proxmox-ve",
+      "notes": [
+        "Open-source KVM/LXC platform with clustering, ZFS and built-in backups; replaces the host OS.",
+        "No reseller billing out of the box. Some providers need one MAC per additional address or a routed setup."
+      ]
+    },
+    {
+      "name": "Virtualizor",
+      "category": "virtualization",
+      "status": ["official"],
+      "repository": "https://www.virtualizor.com/docs/",
+      "notes": [
+        "Commercial VPS panel, licence bound to the host's primary address. End-user panel, plans, bandwidth limits, WHMCS module.",
+        "The installer builds bridge viifbr0 and can drop host DNS and the network of VMs that used macvtap; see guides/server/virtualization.md section 4.",
+        "Traffic is counted on taps named viif<vps name>."
+      ]
+    },
+    {
+      "name": "VirtFusion",
+      "category": "virtualization",
+      "status": ["third-party"],
+      "repository": "https://virtfusion.com/",
+      "notes": ["Commercial KVM VPS panel. Compare licence and billing module before choosing."]
+    },
+    {
+      "name": "SolusVM 2",
+      "category": "virtualization",
+      "status": ["third-party"],
+      "repository": "https://docs.solusvm.com/",
+      "notes": ["Commercial VPS panel with per-user traffic and bandwidth limits."]
+    },
+    {
+      "name": "Incus",
+      "category": "virtualization",
+      "status": ["official"],
+      "repository": "https://github.com/lxc/incus",
+      "notes": ["Open-source system containers and VMs on one host. Not a billing panel."]
+    },
+    {
+      "name": "community-scripts/ProxmoxVE",
+      "category": "virtualization",
+      "status": ["community"],
+      "repository": "https://github.com/community-scripts/ProxmoxVE",
+      "notes": ["Continuation of tteck's Proxmox helper scripts. Runs as root on the hypervisor: read each script; beware copycat sites."]
     }
   ]
 }

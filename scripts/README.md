@@ -18,6 +18,7 @@ operator tools.
 | `node/steal.sh` | any host | CPU steal live, since boot, and per day from sysstat, ready for a provider ticket. |
 | `relay/split_legs.sh` | relay | Every exit behind every DNAT port with its weight and ok-ratio. Finds the dead leg of a split location that a single test passes. |
 | `relay/relay_conns.sh` | relay | Users per port, and memory and sockets of each tunnel process. |
+| `node/kvm_host_audit.sh` | KVM host | Read-only: host DNS, bridges and ports, storage, Virtualizor licence, and per VM state, autostart, NIC type, tap name, virtio, queues, CPU pinning, RAM; marks VMs on macvtap behind a bridge and taps the panel cannot count. |
 | `node/health.sh` | any host | One-line snapshot: CPU busy/steal, NIC rx/tx, TCP retransmits, free download headroom, RAM, disk, failed units, inactive tunnel/DNAT units, stopped containers. |
 | `panel/node_usage.py` | PasarGuard panel container | Users and GB per node per hour (MySQL/MariaDB or PostgreSQL), in a read-only transaction. |
 | `relay/data_matrix.sh` | an in-country probe that is not one of the relays | TLS/Reality fallback test of every relay × location port. `TRIES=N` repeats each cell and prints the ok-ratio (use 6, or 20 for a location split over two exits, to catch a half-dead tunnel). Proves the listener path only (see `SKILL.md`, Real Data Test). |

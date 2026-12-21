@@ -8,7 +8,8 @@ description: >
   Reality, XHTTP, Hysteria2, TUIC, AnyTLS, Shadowsocks, WireGuard, AmneziaWG, Backhaul, rathole, FRP, GOST,
   realm, GRE, DNAT or IEPL relays, Cloudflare, DPI, TSPU, GFW or Iran filtering, apps such as Happ, Hiddify,
   v2rayNG or Clash, a customer who cannot connect, a slow or dead location, DDoS, firewall, SSH hardening,
-  abuse tickets, backups, monitoring, capacity, or moving a server.
+  abuse tickets, backups, monitoring, capacity, moving a server, or a dedicated server running KVM, Proxmox
+  or Virtualizor VMs.
 license: MIT
 metadata:
   short-description: AI skill for VPN and network operations
@@ -168,7 +169,7 @@ so never carry a finding from one country to another without a test there.
 | Everyday server commands, tools, weekly routine | `guides/server/README.md` |
 | Backups that restore, Telegram upload limits | `guides/server/backup.md` |
 | Monitoring and alarms | `guides/server/monitoring.md` |
-| Accepting a dedicated server, KVM/Virtualizor hosts, moving VMs, VM traffic billing | `guides/server/virtualization.md` |
+| Accepting a dedicated server, KVM/Proxmox/Virtualizor hosts, moving VMs, VM traffic billing, selling VMs | `guides/server/virtualization.md`, `scripts/node/kvm_host_audit.sh` |
 | Helper scripts, what each one changes | `scripts/README.md` |
 
 ### Sources and evidence

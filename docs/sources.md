@@ -63,6 +63,22 @@ These profiles were checked through the complete public-repository listing retur
 | https://github.com/ppouria | Public repositories include Backuper, kabootar, 3xuiMirror, ping-tunnel, and marzhelp. | `community` |
 | https://github.com/MHSanaei | Public repositories include 3x-ui, HLS-Proxy-Worker, mtg-multi, and profile/sponsor repos. | `community`, `official-for-3x-ui` |
 
+## Virtualization And Dedicated Hosts
+
+Reviewed 2026-12-21 for `guides/server/virtualization.md`.
+
+| Source | Used for | Label |
+|---|---|---|
+| https://www.virtualizor.com/docs/ | Virtualizor install, network settings, bandwidth calculation (both directions by default), billing modules | `official` |
+| https://docs.whmcs.com/Virtualizor | WHMCS module: create, suspend, unsuspend, terminate | `official` |
+| https://www.proxmox.com/proxmox-ve | Proxmox VE scope and licence | `official` |
+| https://community.hetzner.com/tutorials/install-and-configure-proxmox_ve | Bridged and routed setups, one MAC per additional single address | `third-party` (provider) |
+| https://www.libvirt.org/formatnwfilter.html | `clean-traffic` anti-spoofing filter | `official` |
+| https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_virtualization/optimizing-virtual-machine-network-performance_optimizing-virtual-machine-performance-in-rhel | vhost_net, multi-queue virtio-net and its caveat for small sends | `official` (vendor) |
+| https://docs.openstack.org/ironic/latest/admin/hardware-burn-in.html | Burn-in with fio, SMART and network tests | `official` |
+| https://github.com/community-scripts/ProxmoxVE | Proxmox helper scripts, continuation of tteck/Proxmox | `community` |
+| Virtualizor module for Paymenter (BuiltByBit listing) | Billing integration for Paymenter | `unverified`, paid third-party |
+
 ## Unverified Or Not Included As Commands
 
 - Any installer command not tied to an upstream URL in this repository is not included.

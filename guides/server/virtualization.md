@@ -17,7 +17,12 @@ Read sections 1 and 2 before you buy or accept a host. Every network change on a
 | 7 | Traffic accounting and billing from the panel |
 | 8 | Licences bought from resellers, and giving a vendor temporary access |
 | 9 | Relays and tunnels inside VMs after a move |
-| 10 | Checklist after any change on the host |
+| 10 | Choosing a platform: plain libvirt, Proxmox VE, Virtualizor and others |
+| 11 | Burn-in before the first VM |
+| 12 | VM sizing and network performance for relays |
+| 13 | Selling VMs: abuse protection, provider address rules, billing modules |
+| 14 | Backups of VMs and of the panel |
+| 15 | Checklist after any change on the host |
 
 ## 1. Checking a New Dedicated Server
 
@@ -184,6 +189,9 @@ T=$(virsh domiflist VM | awk 'NR>2 && $1{print $1; exit}')
 ip link set dev $T down && ip link set dev $T name viifVM && ip link set dev viifVM up   # sub-second blip, TCP survives
 ```
 
+After a live rename libvirt's live XML and `virsh domiflist` still show the old `vnetN` name until the VM restarts. Check
+the bridge ports (`ls /sys/class/net/BRIDGE/brif`) and the saved definition (`virsh dumpxml --inactive VM`) instead.
+
 ## 7. Traffic Accounting and Billing
 
 - The bandwidth table holds minute counter rows and one daily summary row per VM (`time = 0`, `date = YYYYMMDD`).
@@ -243,7 +251,97 @@ ip link set dev $T down && ip link set dev $T name viifVM && ip link set dev vii
   stalled at about 19,000; a GRE link between the same hosts gave 83-154 Mbit in tests with the users on it
   ([tunnels.md](../../references/tunnels.md) §25).
 
-## 10. Checklist After Any Change on the Host
+## 10. Choosing a Platform
+
+| Platform | Label | Fits | Watch out |
+|---|---|---|---|
+| Plain KVM + libvirt (`virsh`) | `official` (libvirt project) | a few VMs of your own; moving VMs before a panel licence exists | no customer panel, no billing; you keep the XML, IPs and traffic counting yourself |
+| [Proxmox VE](https://www.proxmox.com/proxmox-ve) | `official`, open source, paid support optional | your own fleet, clusters, ZFS, built-in backups, LXC and KVM | no reseller billing out of the box; it replaces the OS (Debian based), so install it on a clean host |
+| [Virtualizor](https://www.virtualizor.com/docs/) | `official`, commercial licence bound to the host's main address | selling VMs: end-user panel, plans, bandwidth limits, suspend, billing modules | needs a licence that installs cleanly; the installer changes the host network (section 4) |
+| VirtFusion, SolusVM 2 | `third-party` commercial | selling KVM VMs at scale | compare licence price and the billing module you use before choosing |
+| [Incus](https://linuxcontainers.org/incus/) | `official`, open source | many system containers and some VMs on one host | not a billing panel |
+
+Helper collections such as [community-scripts/ProxmoxVE](https://github.com/community-scripts/ProxmoxVE) (`community`, the
+continuation of the original tteck scripts) save time on a lab host. They run as root on the hypervisor: read each script,
+and beware of copycat sites that publish modified copies.
+
+Whichever you choose, the relay itself does not care: a VM with a public address, virtio network and enough CPU behaves
+like any VPS. Choose by who manages it (only you, or customers too) and by how you bill.
+
+## 11. Burn-in Before the First VM
+
+Run on the empty host; a fault found now costs nothing, the same fault under customers costs a migration.
+
+```bash
+smartctl -a /dev/sdX; smartctl -t long /dev/sdX        # behind a RAID controller: smartctl -d cciss,0 (HP) / -d megaraid,0
+grep -r . /sys/devices/system/edac/mc/mc*/ce_count 2>/dev/null   # corrected memory errors: should stay 0
+ipmitool sdr type temperature 2>/dev/null; journalctl -k | grep -iE 'mce|edac|hardware error'
+fio --name=rr --filename=/vz/fio.tmp --size=4G --rw=randrw --bs=4k --iodepth=32 --direct=1 --runtime=60 --time_based; rm /vz/fio.tmp
+iperf3 -c EXIT -P 4 -t 60; iperf3 -c EXIT -P 4 -t 60 -R   # both directions, several streams
+ip -s link show dev NIC                                    # errors and drops after the run
+```
+
+- A memory module that already reports corrected errors on day one is a ticket to the provider, not something to watch.
+- A run of `stress-ng --cpu 0 --timeout 30m` while reading temperatures shows throttling (a 1U server with failed fans
+  throttles under load and looks like "slow tunnels" later).
+- Keep the numbers. One dual-socket host from 2016 measured: 4k random read 62k IOPS, 4k random write 9k IOPS, sequential
+  write 285 MB/s on a hardware RAID volume, AES-GCM about 3 GB/s per core. That is plenty for relays: a relay VM is limited
+  by the line and the packet rate, not the disk.
+- Benchmark before VMs exist. With VMs running the numbers mean nothing.
+
+## 12. VM Sizing and Network Performance for Relays
+
+- **RAM is not overcommitted on KVM.** Leave 10-12 GB to the host on a 128 GB machine; sell the rest. CPU can be overcommitted
+  (2:1 to 4:1) for customers, never for your own busy relay.
+- **No accidental CPU pinning.** A panel or an engineer may pin a 4-vCPU VM to two host cores, which halves it. Check
+  `virsh vcpupin VM` and `virsh dumpxml VM | grep -E 'cputune|vcpupin'`; remove pinning unless you planned it per NUMA node.
+- **virtio and vhost.** Every relay VM should use `model type='virtio'`, and the host should have `vhost_net` loaded
+  (`lsmod | grep vhost`). Never the emulated `e1000`/`rtl8139` models.
+- **Multi-queue** spreads one NIC over several vCPUs: `<driver name='vhost' queues='N'/>` with N = vCPUs (up to 16), then a
+  VM restart and `ethtool -L eth0 combined N` inside. Red Hat notes it can slow small TCP sends, so measure a real
+  download through the relay before and after instead of assuming it helps.
+- **conntrack and sysctl inside the VM** follow the same rules as any relay ([capacity.md](../../references/capacity.md));
+  the host's own conntrack does not matter for bridged VMs unless the host firewall tracks bridged traffic
+  (`net.bridge.bridge-nf-call-iptables=1` makes every VM packet pass the host's netfilter: keep it 0 on a VM host unless you
+  filter VMs there on purpose).
+- **One host is one failure domain.** Two entry VMs of the same location on the same host do not satisfy "at least two
+  relays per location": a host reboot or a panel install takes both away.
+
+## 13. Selling VMs: Abuse Protection, Provider Address Rules, Billing
+
+- **Spoofing.** A customer who sets another customer's address takes it over. libvirt's `clean-traffic` filter locks a VM to
+  its MAC and address (`<filterref filter='clean-traffic'><parameter name='IP' value='ADDRESS'/></filterref>`); panels
+  such as Virtualizor apply their own equivalent. Test it: change the address inside a test VM and confirm traffic stops.
+- **Outbound mail.** Block destination port 25 from customer VMs unless a customer asks and is checked; spam from one VM gets
+  the whole block listed or the server suspended by the datacenter. Answer abuse mail fast.
+- **Rate limits per plan.** Set port speed and monthly traffic in the plan, and decide what happens at the limit (suspend, or
+  cap the speed). Count one direction or both, and write it in the terms (section 7).
+- **Provider address rules.** Some providers (Hetzner is the known example) accept traffic for an additional single address
+  only from the MAC they assign to it: order a virtual MAC per address and put it on the VM, or use a routed setup (bridge
+  not attached to the NIC, `ip_forward=1`, a `/32` route per VM address on the bridge, and the host as the VM's gateway).
+  Subnets routed to the main address do not need per-address MACs. Read your provider's current guide before the first VM.
+- **Billing modules.** Virtualizor's WHMCS module creates, suspends, unsuspends and terminates VMs and sets plan bandwidth.
+  Modules for other billing systems (for example Paymenter) exist as third-party paid add-ons (`unverified`): test suspend,
+  unsuspend and the traffic limit on a test VM before selling.
+- **Root password and panel login.** Customers log in to the panel, not to the host. Keep host SSH key-only for staff, and
+  rotate any password that a vendor or a chat has seen.
+
+## 14. Backups of VMs and of the Panel
+
+- **Panel database** every night (`mysqldump` of the panel database to another server) and before every import or upgrade.
+- **VM disks:** a crash-consistent copy needs no downtime with libvirt's `virsh backup-begin` (libvirt 7.2+) or an external
+  snapshot (`virsh snapshot-create-as VM tmp --disk-only --atomic --no-metadata`, copy the base file, then `virsh blockcommit
+  VM vda --active --pivot`). Panels have their own scheduled backup to SFTP/NFS; point it at a server in another datacenter.
+- **Inside relay VMs** back up what is small and precious: tunnel configs, nft files, unit files, panel/node `.env` and
+  databases ([backup.md](backup.md)). A relay is rebuilt in minutes from those; a 30 GB disk image is the slow fallback.
+- **Restore test:** define a restored VM under a new name with its NIC disconnected (`<link state='down'/>`), boot it, check
+  the files, delete it. Never boot a copy with the same address on the same segment as the live VM.
+- On a single-disk or RAID 0 host, these backups are the only redundancy.
+
+## 15. Checklist After Any Change on the Host
+
+`scripts/node/kvm_host_audit.sh` runs the host-side part read-only and marks what needs a look
+(`ssh HOST 'bash -s' < scripts/node/kvm_host_audit.sh`). By hand:
 
 ```bash
 virsh list --all                                     # every VM running and autostart on

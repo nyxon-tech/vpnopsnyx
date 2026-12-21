@@ -1,7 +1,7 @@
 {
   "name": "vpnopsnyx",
   "title": "VPNOpsNyx",
-  "description": "AI skill for running VPN and proxy fleets: panels, tunnels, relays, direct methods, client apps, DNS, security and servers, for Claude, Codex, ChatGPT and other AI coding agents.",
+  "description": "AI skill for running VPN and proxy fleets: panels, tunnels, relays, direct methods, client apps, DNS, security, servers and KVM/Virtualizor hosts, for Claude, Codex, ChatGPT and other AI coding agents.",
   "repository": "https://github.com/nyxon-tech/vpnopsnyx",
   "license": "MIT",
   "version": "1.0.0",
@@ -10,7 +10,8 @@
     "vpn",
     "proxy",
     "network-operations",
-    "devops"
+    "devops",
+    "virtualization"
   ],
   "primary_entrypoint": "SKILL.md",
   "contains_secrets": false,
