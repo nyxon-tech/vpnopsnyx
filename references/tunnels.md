@@ -773,3 +773,34 @@ more than three cores and its memory grew from 1.5 to 3.2 GB in twelve minutes, 
 spare port gave 103 to 167 Mbit. Users went back to GRE after twelve minutes and traffic recovered within one. A multiplexing user-space
 tunnel that wins an empty test can still lose under load: switch under real load for a few minutes, watch total traffic and the tunnel's CPU
 and memory, and have the return script ready before the switch.
+
+## 26. Backup Relays That Pass Health Checks But Carry Nothing
+
+A failover design is only as good as its backups. In one review every backup relay answered the TCP health check on every
+location port, so the DNS failover groups showed all backups "up", yet a real client through them downloaded 0 to 5 Mbit for
+the busiest locations. Causes found on the same day:
+
+- Weighted `numgen` splits still sent a share to exits that had been retired, so some connections died at random (see §23).
+- Rules still pointed at GRE inner addresses of links that had 100% loss for weeks; the port stayed open on the relay because
+  the DNAT accepted the SYN, so a port check cannot see it.
+- Direct DNAT from the backup relay to some cloud exits was throttled at peak hours while the main entry's own tunnels were fine.
+
+What worked: let one healthy exit dial a reverse multiplexed tunnel into each backup relay and expose one relay-local port per
+location; that exit serves its own location locally and forwards the others to their exits over its fast datacenter links.
+Point the backup relay's location ports at those local ports with `redirect`, keep the old rules commented in the file, and
+keep the direct paths that measured well. Through the backups, sites then loaded 10/10 for every location (before: 0/10 to
+7/10 on several), and the worst locations went from 0 to tens of Mbit. Each relay-location pair still needs its own measurement:
+the same reverse tunnel was slower than the main entry's own paths, and one location was faster direct on one backup and
+faster through the tunnel on the other.
+
+Rules for the next review:
+
+- Test backups with a real client on the real location port, never with the health check alone, and repeat at peak hours.
+- Run the client inside the country. A test client on a foreign server measured the same backup paths at 100 to 150 Mbit
+  while an in-country client saw 2 to 20 Mbit at the same hour; only the in-country result predicts what users get.
+- A temporary test user with a small data limit runs out halfway through a large matrix and every later path reads 0: give it
+  enough quota, or check its status when all results suddenly drop to zero.
+- After a cleanup, disable dead GRE units and retired reverse tunnels (keep their files and a rollback note); dead links make
+  monitoring noisy and hide the alerts that matter.
+- Monitoring that compares live firewall rules with the boot file should ignore commented lines; a file full of `# moved ...`
+  notes looked like drift although the live rules matched the file exactly.
