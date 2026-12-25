@@ -9,6 +9,7 @@ All notable changes to VPNOpsNyx are documented here.
 - `guides/server/virtualization.md`: checking a new dedicated server, base preparation of a KVM host, network changes with an automatic rollback, what a Virtualizor install changes (bridge, DNS, VM network, storage), moving VMs with plain libvirt and a new address, bringing running VMs into the panel, traffic accounting and billing, reseller licences and time-limited vendor keys, tunnels and conntrack after a move; choosing a platform (libvirt, Proxmox VE, Virtualizor, VirtFusion, SolusVM, Incus), burn-in tests, VM sizing and virtio multi-queue, abuse protection and provider address rules for selling VMs, VM and panel backups.
 - `scripts/node/kvm_host_audit.sh`: read-only audit of a KVM host and its VMs.
 - `registries/tools.json`: virtualization platforms and helper scripts.
+- `references/iran-filtering.md`: a relay provider that drops all inbound UDP from abroad, and the two-way echo test that tells it apart from WireGuard fingerprinting.
 
 ## [1.0.0] - 2026-12-16
 
